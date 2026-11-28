@@ -11,7 +11,7 @@ const CONFIG = {
   // Agoda のサイトID（cid）
   AGODA_CID: '',
   // Klook アフィリエイトID（aid）
-  KLOOK_AID: '',
+  KLOOK_AID: '145406',   // 白馬スノーコンパスと同じKlookアカウント
   // Amazon アソシエイトタグ（例: yourtag-20）
   AMAZON_TAG: '',
 
@@ -41,8 +41,11 @@ const hotelUrl = (name) => withParam(
   `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(name)}`, 'aid', CONFIG.BOOKING_AID);
 const agodaUrl = (q) => withParam(
   `https://www.agoda.com/search?textToSearch=${encodeURIComponent(q)}`, 'cid', CONFIG.AGODA_CID);
-const klookUrl = (q) => withParam(
-  `https://www.klook.com/search/result/?query=${encodeURIComponent(q + ' onsen')}`, 'aid', CONFIG.KLOOK_AID);
+// Klook はアフィリエイト用リダイレクト経由で計測
+const klookWrap = (url) => CONFIG.KLOOK_AID
+  ? `https://affiliate.klook.com/redirect?aid=${CONFIG.KLOOK_AID}&k_site=${encodeURIComponent(url)}` : url;
+const klookUrl = (q) => klookWrap(
+  `https://www.klook.com/search/result/?query=${encodeURIComponent(q + ' onsen')}`);
 const amazonUrl = (url) => withParam(url, 'tag', CONFIG.AMAZON_TAG);
 const mapsUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
@@ -55,7 +58,7 @@ function applyAffiliateLinks(root = document) {
   });
   root.querySelectorAll('[data-link]').forEach(a => {
     const url = CONFIG.LINKS[a.dataset.link];
-    if (url) a.href = a.hasAttribute('data-amazon') ? amazonUrl(url) : url;
+    if (url) a.href = a.hasAttribute('data-amazon') ? amazonUrl(url) : (url.includes('klook.com') ? klookWrap(url) : url);
   });
   root.querySelectorAll('[data-verified]').forEach(e => e.textContent = CONFIG.LAST_VERIFIED);
   root.querySelectorAll('[data-sitename]').forEach(e => e.textContent = CONFIG.SITE_NAME);
