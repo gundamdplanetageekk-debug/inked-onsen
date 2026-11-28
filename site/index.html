@@ -121,7 +121,7 @@
   <div id="results" class="mt-4 grid gap-4 sm:grid-cols-2"></div>
 
   <!-- Gumroad upsell -->
-  <div class="mt-8 rounded-2xl bg-sumi text-washi p-6 sm:flex items-center gap-6">
+  <div id="gumroadBanner" style="display:none" class="mt-8 rounded-2xl bg-sumi text-washi p-6 sm:flex items-center gap-6">
     <div class="flex-1">
       <p class="text-hinoki text-xs tracking-widest uppercase">Full database</p>
       <p class="font-serif text-xl mt-1">Every tattoo-friendly bath we track, saved to your Google Maps</p>
@@ -145,6 +145,16 @@
     <a href="/hakuba/" class="rounded-xl bg-white border border-sumi/10 p-4 hover:border-hinoki"><span class="block font-semibold">Hakuba / Nozawa</span><span class="block text-xs text-sumi/50 mt-1">3 places →</span></a>
     <a href="/beppu/" class="rounded-xl bg-white border border-sumi/10 p-4 hover:border-hinoki"><span class="block font-semibold">Beppu / Yufuin</span><span class="block text-xs text-sumi/50 mt-1">5 places →</span></a>
     <a href="/hokkaido/" class="rounded-xl bg-white border border-sumi/10 p-4 hover:border-hinoki"><span class="block font-semibold">Sapporo / Noboribetsu</span><span class="block text-xs text-sumi/50 mt-1">2 places →</span></a>
+  </div>
+</section>
+
+<!-- ============================ HOW-TO GUIDES ============================ -->
+<section class="pt-10">
+  <h2 class="font-serif text-xl">How-to guides</h2>
+  <div class="mt-4 grid gap-3 sm:grid-cols-3 text-sm">
+    <a href="/guides/private-onsen-kashikiri/" class="rounded-xl bg-white border border-sumi/10 p-4 hover:border-hinoki">🔑 <strong>How to Use a Private Onsen (Kashikiri) in Japan</strong></a>
+    <a href="/guides/tattoo-cover-stickers-onsen/" class="rounded-xl bg-white border border-sumi/10 p-4 hover:border-hinoki">🩹 <strong>Tattoo Cover Stickers for Onsen: What Works and What Doesn&#x27;t</strong></a>
+    <a href="/guides/onsen-etiquette-first-timers/" class="rounded-xl bg-white border border-sumi/10 p-4 hover:border-hinoki">♨️ <strong>Onsen Etiquette for First-Timers (Including Tattoo Tips)</strong></a>
   </div>
 </section>
 
@@ -493,6 +503,7 @@ document.addEventListener('keydown', e => {
 
 // ---------- init ----------
 function renderAll() { renderChips(); renderResults(); }
+if (CONFIG.SHOW_GUMROAD) { $('#gumroadBanner').style.display = ''; }
 renderAll(); renderCheck(); renderEtiquette();
 // deep links: /#phrases opens the cards, /?area=kyoto pre-filters
 const qp = new URLSearchParams(location.search);

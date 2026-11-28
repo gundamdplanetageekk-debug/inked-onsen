@@ -4,6 +4,7 @@ SITE_URL は公開URL（独自ドメイン取得後はそれに変更して再�
 import json, os, shutil, html
 from datetime import date
 from areas import AREAS_CONTENT
+from guides import GUIDES
 
 SITE_URL = os.environ.get("SITE_URL", "https://inked-onsen.japan-travel-lab.workers.dev").rstrip("/")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -174,12 +175,66 @@ def area_page(aid, c):
   </section>
 
   <section class="pt-10">
+    <h2 class="font-serif text-xl">Before you go</h2>
+    <div class="mt-3 grid gap-3">{''.join(f'<a href="/guides/{g["slug"]}/" class="block rounded-xl bg-white border border-sumi/10 p-4 hover:border-hinoki">{g["emoji"]} <strong>{esc(g["title"])}</strong></a>' for g in GUIDES)}</div>
+  </section>
+
+  <section class="pt-10">
     <h2 class="font-serif text-xl">More area guides</h2>
     <div class="mt-3 flex flex-wrap gap-2">{others}</div>
   </section>
 </main>
 """
     return HEAD.format(title=esc(c["title"]), meta=esc(c["meta"]), url=url, jsonld=jsonld) + body + FOOT.format(year=date.today().year)
+
+def guide_page(g):
+    url = f"{SITE_URL}/guides/{g['slug']}/"
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": qq, "acceptedAnswer": {"@type": "Answer", "text": aa}} for qq, aa in g["faq"]]}
+    art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["meta"],
+              "dateModified": date.today().isoformat(), "mainEntityOfPage": url,
+              "publisher": {"@type": "Organization", "name": "Inked Onsen Japan"}}
+    jsonld = "".join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>\n' for o in (art_ld, faq_ld))
+    secs = "".join(f'<section class="pt-8"><h2 class="font-serif text-2xl">{esc(h)}</h2><div class="mt-3 space-y-3 text-[15px] leading-relaxed text-sumi/85">{b}</div></section>' for h, b in g["body"])
+    area_links = "".join(f'<a href="/{a}/" class="px-3 py-2 rounded-full border border-sumi/20 bg-white text-sm">{esc(AREA_LABEL[a])}</a>' for a in g.get("areas", []))
+    gear = ('<a data-link="tattooSticker" data-amazon href="https://www.amazon.com/" target="_blank" rel="sponsored noopener" '
+            'class="block mt-8 rounded-2xl bg-white border border-sumi/10 p-5 hover:border-hinoki">🩹 <strong>Waterproof tattoo cover patches</strong>'
+            '<br><span class="text-sm text-sumi/60">Skin-tone, sweat-proof — pack spares.</span></a>') if g.get("gear") else ""
+    others = "".join(f'<a href="/guides/{o["slug"]}/" class="block rounded-xl bg-white border border-sumi/10 p-4 hover:border-hinoki">{o["emoji"]} <strong>{esc(o["title"])}</strong></a>'
+                     for o in GUIDES if o["slug"] != g["slug"])
+    body = f"""
+<header class="seigaiha text-washi">
+  <div class="max-w-3xl mx-auto px-5 pt-6 pb-10">
+    <nav class="text-xs text-washi/60"><a href="/" class="underline">Inked Onsen Japan</a> / Guides</nav>
+    <h1 class="font-serif text-3xl sm:text-4xl leading-tight mt-6">{esc(g['h1'])}</h1>
+    <p class="mt-4 text-washi/80 text-[15px] leading-relaxed">{esc(g['lead'])}</p>
+  </div>
+</header>
+<div class="bg-beni/10 border-b border-beni/20">
+  <p class="max-w-3xl mx-auto px-5 py-3 text-[13px] text-beni leading-snug"><strong>Policies change.</strong> Rules differ by facility — always check the official website or ask staff before you visit.</p>
+</div>
+<main class="max-w-3xl mx-auto px-5">
+  {secs}
+  {gear}
+  <section class="pt-10">
+    <div class="rounded-2xl bg-sumi text-washi p-6">
+      <p class="font-serif text-xl">Find a tattoo-friendly bath</p>
+      <p class="text-washi/70 text-sm mt-2">Filter by area and policy, or jump to an area guide.</p>
+      <div class="mt-4 flex flex-wrap gap-2 text-sm"><a href="/#finder" class="px-4 py-2.5 rounded-full bg-hinoki text-sumi font-semibold">Open the finder</a>
+      <a data-aff="booking" data-q="Japan" href="https://www.booking.com/" target="_blank" rel="sponsored noopener" class="px-4 py-2.5 rounded-full border border-washi/30">Ryokan with private baths</a></div>
+    </div>
+    <div class="mt-4 flex flex-wrap gap-2">{area_links}</div>
+  </section>
+  <section class="pt-10">
+    <h2 class="font-serif text-2xl">FAQ</h2>
+    <div class="mt-4 divide-y divide-sumi/10 rounded-2xl bg-white border border-sumi/10">
+      {''.join(f'<details class="p-4"><summary class="font-semibold cursor-pointer">{esc(qq)}</summary><p class="text-sm text-sumi/75 mt-2 leading-relaxed">{esc(aa)}</p></details>' for qq, aa in g['faq'])}
+    </div>
+  </section>
+  <section class="pt-10"><h2 class="font-serif text-xl">More guides</h2><div class="mt-3 grid gap-3">{others}</div></section>
+</main>
+"""
+    return HEAD.format(title=esc(g["title"]), meta=esc(g["meta"]), url=url, jsonld=jsonld) + body + FOOT.format(year=date.today().year)
 
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
@@ -196,19 +251,23 @@ def main():
         f'    <a href="/{a["id"]}/" class="rounded-xl bg-white border border-sumi/10 p-4 hover:border-hinoki"><span class="block font-semibold">{esc(a["label"])}</span>'
         f'<span class="block text-xs text-sumi/50 mt-1">{sum(1 for f in FAC if f["area"]==a["id"])} places →</span></a>' for a in AREAS)
     home = open(os.path.join(HERE, "index.template.html"), encoding="utf-8").read()
-    home = home.replace("{{SITE_URL}}", SITE_URL).replace("{{AREA_GUIDE_LINKS}}", links)
+    glinks = "\n".join(f'    <a href="/guides/{g["slug"]}/" class="rounded-xl bg-white border border-sumi/10 p-4 hover:border-hinoki">{g["emoji"]} <strong>{esc(g["title"])}</strong></a>' for g in GUIDES)
+    home = home.replace("{{SITE_URL}}", SITE_URL).replace("{{AREA_GUIDE_LINKS}}", links).replace("{{GUIDE_LINKS}}", glinks)
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(home)
     # areas
     for aid, c in AREAS_CONTENT.items():
         os.makedirs(os.path.join(OUT, aid))
         open(os.path.join(OUT, aid, "index.html"), "w", encoding="utf-8").write(area_page(aid, c))
+    for g in GUIDES:
+        d = os.path.join(OUT, "guides", g["slug"]); os.makedirs(d)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(guide_page(g))
     # 404, sitemap, robots
     open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(
         HEAD.format(title="Page not found", meta="Page not found", url=SITE_URL + "/", jsonld="") +
         '<main class="max-w-3xl mx-auto px-5 py-24 text-center"><p class="font-serif text-3xl">Page not found</p>'
         '<a href="/" class="inline-block mt-6 px-5 py-3 rounded-full bg-sumi text-washi">Back to the finder</a></main>' + FOOT.format(year=date.today().year))
     today = date.today().isoformat()
-    urls = [SITE_URL + "/"] + [f"{SITE_URL}/{aid}/" for aid in AREAS_CONTENT]
+    urls = [SITE_URL + "/"] + [f"{SITE_URL}/{aid}/" for aid in AREAS_CONTENT] + [f"{SITE_URL}/guides/{g['slug']}/" for g in GUIDES]
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")

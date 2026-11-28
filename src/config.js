@@ -5,6 +5,8 @@
 const CONFIG = {
   SITE_NAME: 'Inked Onsen Japan',
   LAST_VERIFIED: 'November 2026',
+  // Gumroad商品ができたら true にして gumroadDatabase のURLを設定
+  SHOW_GUMROAD: false,
 
   // Booking.com アフィリエイトID（aid）。未取得なら空文字のままで通常リンクになります
   BOOKING_AID: '',

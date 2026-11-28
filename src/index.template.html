@@ -121,7 +121,7 @@
   <div id="results" class="mt-4 grid gap-4 sm:grid-cols-2"></div>
 
   <!-- Gumroad upsell -->
-  <div class="mt-8 rounded-2xl bg-sumi text-washi p-6 sm:flex items-center gap-6">
+  <div id="gumroadBanner" style="display:none" class="mt-8 rounded-2xl bg-sumi text-washi p-6 sm:flex items-center gap-6">
     <div class="flex-1">
       <p class="text-hinoki text-xs tracking-widest uppercase">Full database</p>
       <p class="font-serif text-xl mt-1">Every tattoo-friendly bath we track, saved to your Google Maps</p>
@@ -137,6 +137,14 @@
   <p class="text-sumi/60 text-sm mt-1">In-depth tips, access and the best strategy for each destination.</p>
   <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3">
 {{AREA_GUIDE_LINKS}}
+  </div>
+</section>
+
+<!-- ============================ HOW-TO GUIDES ============================ -->
+<section class="pt-10">
+  <h2 class="font-serif text-xl">How-to guides</h2>
+  <div class="mt-4 grid gap-3 sm:grid-cols-3 text-sm">
+{{GUIDE_LINKS}}
   </div>
 </section>
 
@@ -485,6 +493,7 @@ document.addEventListener('keydown', e => {
 
 // ---------- init ----------
 function renderAll() { renderChips(); renderResults(); }
+if (CONFIG.SHOW_GUMROAD) { $('#gumroadBanner').style.display = ''; }
 renderAll(); renderCheck(); renderEtiquette();
 // deep links: /#phrases opens the cards, /?area=kyoto pre-filters
 const qp = new URLSearchParams(location.search);
