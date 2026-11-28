@@ -21,8 +21,6 @@ const CONFIG = {
     tattooSticker: 'https://www.amazon.com/s?k=waterproof+tattoo+cover+patch',
     rashGuard: 'https://www.amazon.com/s?k=long+sleeve+rash+guard',
     gumroadDatabase: 'https://gumroad.com/',
-    // 問い合わせ用Googleフォームの共有URL（https://forms.gle/... ）
-    contactForm: '',
     klookOnsen: 'https://www.klook.com/search/result/?query=private%20onsen%20japan',
     esim: 'https://www.klook.com/search/result/?query=japan%20esim',
     pocketWifi: 'https://www.klook.com/search/result/?query=japan%20pocket%20wifi',

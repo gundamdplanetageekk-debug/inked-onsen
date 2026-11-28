@@ -254,20 +254,20 @@ STATIC_PAGES = {
   <ul class="list-disc pl-5 space-y-2">
    <li><strong>Fonts and styling:</strong> pages load fonts from Google Fonts and styles from a third-party CDN, which receive your IP address when the page loads.</li>
    <li><strong>Affiliate partners:</strong> when you click a link to Booking.com, Agoda, Klook, Amazon or similar partners, those sites may set cookies to record that you came from us. Their own privacy policies apply.</li>
-   <li><strong>Contact form:</strong> our contact form is provided by Google Forms. Anything you submit is handled under Google's privacy policy and used only to reply to you or fix the site.</li>
+   <li><strong>Email:</strong> if you email us, we use your address and message only to reply to you or to fix the site, and we don't share them.</li>
   </ul>
   <h2 class="font-serif text-2xl pt-6">Affiliate disclosure</h2>
   <p>Some links on this site are affiliate links. As an Amazon Associate we may earn from qualifying purchases. This never changes the price you pay.</p>
   <h2 class="font-serif text-2xl pt-6">Contact</h2>
-  <p>Questions about this policy? Use our <a href="/contact/" class="text-ai underline">contact form</a>.</p>"""),
- "contact": ("Contact", "Contact Inked Onsen Japan: report a changed tattoo policy, suggest a tattoo-friendly onsen, or ask about partnerships.", """
+  <p>Questions about this policy? See our <a href="/contact/" class="text-ai underline">contact page</a>.</p>"""),
+ "contact": ("Contact", "Contact Inked Onsen Japan by email: report a changed tattoo policy, suggest a tattoo-friendly onsen, or ask about partnerships.", """
   <p>We usually reply within a few days.</p>
-  <div id="contactBox" class="mt-6 rounded-2xl bg-white border border-sumi/10 p-6">
-   <p class="font-semibold">Send us a message</p>
-   <p class="text-sm text-sumi/70 mt-1">Opens a short Google Form in a new tab.</p>
-   <a data-link="contactForm" href="#" target="_blank" rel="noopener" class="inline-block mt-4 px-5 py-3 rounded-full bg-sumi text-washi font-semibold">Open the contact form</a>
+  <div class="mt-6 rounded-2xl bg-white border border-sumi/10 p-6">
+   <p class="font-semibold">Email us</p>
+   <p class="mt-2 font-mono text-[15px]">contact.hakubasnow [at] gmail.com</p>
+   <a id="mailBtn" href="#" class="inline-block mt-4 px-5 py-3 rounded-full bg-sumi text-washi font-semibold">Write an email</a>
+   <p class="text-xs text-sumi/50 mt-3">This inbox is shared by our Japan Travel Lab sites (Inked Onsen, Hakuba Snow Compass, Gachapon Finder). Please mention "Inked Onsen" in the subject.</p>
   </div>
-  <p id="contactSoon" class="hidden mt-6 text-sm text-sumi/60">The contact form is coming soon.</p>
   <h2 class="font-serif text-2xl pt-8">Good reasons to write</h2>
   <ul class="list-disc pl-5 space-y-2">
    <li>A facility's tattoo policy has changed, or it has closed.</li>
@@ -276,7 +276,7 @@ STATIC_PAGES = {
   </ul>
   <h2 class="font-serif text-2xl pt-8">Not for bookings or emergencies</h2>
   <p>We can't help with reservations, refunds or lost property — please contact the facility or booking site directly. In an emergency in Japan, call 110 (police) or 119 (fire and ambulance).</p>
-  <script>document.addEventListener('DOMContentLoaded',()=>{if(!CONFIG.LINKS.contactForm){document.getElementById('contactBox').style.display='none';document.getElementById('contactSoon').classList.remove('hidden');}});</script>"""),
+  <script>(function(){var u='contact.hakubasnow',d='gmail.com';document.getElementById('mailBtn').href='mailto:'+u+'@'+d+'?subject='+encodeURIComponent('Inked Onsen: ');})();</script>"""),
 }
 
 def static_page(slug, title, meta, inner):
