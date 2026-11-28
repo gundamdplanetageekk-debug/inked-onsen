@@ -5,7 +5,7 @@ import json, os, shutil, html
 from datetime import date
 from areas import AREAS_CONTENT
 
-SITE_URL = os.environ.get("SITE_URL", "https://inkedonsen.pages.dev").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://inked-onsen.gundamd-planeta-geek-k.workers.dev").rstrip("/")
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "site")
 
