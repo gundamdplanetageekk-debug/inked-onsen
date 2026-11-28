@@ -93,6 +93,10 @@ def area_page(aid, c):
     others = "".join(f'<a href="/{a["id"]}/" class="px-3 py-2 rounded-full border border-sumi/20 bg-white text-sm whitespace-nowrap">{esc(a["label"])}</a>'
                      for a in AREAS if a["id"] != aid)
     s = c["strategy"]
+    ski_cta = ('<section class="pt-10"><a href="https://hakuba-snow-compass.pages.dev/" target="_blank" rel="noopener" '
+               'class="block rounded-2xl border border-ai/30 bg-white p-5 hover:border-ai"><p class="font-semibold">🎿 Skiing first?</p>'
+               '<p class="text-sm text-sumi/70 mt-1">Hakuba Snow Compass ranks all 10 Hakuba resorts for today\'s weather — then come back for your soak.</p></a></section>'
+               ) if aid == "hakuba" else ""
     body = f"""
 <header class="seigaiha text-washi">
   <div class="max-w-3xl mx-auto px-5 pt-6 pb-10">
@@ -142,6 +146,7 @@ def area_page(aid, c):
     </div>
   </section>
 
+{ski_cta}
   <section class="pt-10">
     <h2 class="font-serif text-2xl">Getting there &amp; tips</h2>
     <p class="mt-3 text-[15px] leading-relaxed text-sumi/85">{esc(c['access'])}</p>
