@@ -46,7 +46,7 @@ FOOT = """
   <div class="max-w-3xl mx-auto px-5 py-8 text-xs text-sumi/60 leading-relaxed">
     <p><strong>Disclaimer:</strong> Tattoo policies are set by each facility and can change without notice. Please check the official website or contact the facility for the latest rules before visiting. Staff decisions on the day are final. This site is not affiliated with any listed facility.</p>
     <p class="mt-3">Some links are affiliate links (Booking.com, Agoda, Klook, Amazon, etc.). We may earn a commission at no extra cost to you.</p>
-    <p class="mt-3">© {year} <span data-sitename>Inked Onsen Japan</span> · <a href="/" class="underline">Home</a></p>
+    <p class="mt-3">© {year} <span data-sitename>Inked Onsen Japan</span> · <a href="/" class="underline">Home</a> · <a href="/about/" class="underline">About</a> · <a href="/privacy/" class="underline">Privacy</a> · <a href="/contact/" class="underline">Contact</a></p>
   </div>
 </footer>
 <a href="/#phrases" class="fixed bottom-5 right-5 z-40 rounded-full bg-beni text-white shadow-lg px-5 py-4 font-semibold text-sm"><span class="font-serif">日本語</span> cards</a>
@@ -236,6 +236,59 @@ def guide_page(g):
 """
     return HEAD.format(title=esc(g["title"]), meta=esc(g["meta"]), url=url, jsonld=jsonld) + body + FOOT.format(year=date.today().year)
 
+STATIC_PAGES = {
+ "about": ("About", "About Inked Onsen Japan: an independent English guide to tattoo-friendly onsen, sento and private hot springs in Japan.", """
+  <p>Inked Onsen Japan is an independent, free guide for travelers who want to enjoy Japan's hot springs and bathhouses with tattoos. It is run by Japan Travel Lab, a small team based in Japan that also makes Hakuba Snow Compass and Gachapon Finder.</p>
+  <h2 class="font-serif text-2xl pt-6">How we research</h2>
+  <p>Listings are compiled from official facility websites, official tourism sites and recent reports from visitors. We review listings every week, re-check tattoo policies on a rolling basis, and remove or relabel places when their rules change.</p>
+  <p>Tattoo policies are decided by each facility and can change without notice, and staff have the final say on the day. Please check the official website or ask before you visit.</p>
+  <h2 class="font-serif text-2xl pt-6">How the site is funded</h2>
+  <p>Some links are affiliate links (for example Booking.com, Agoda, Klook and Amazon). If you book or buy through them we may earn a commission at no extra cost to you. Listings are never paid for and do not depend on affiliate partnerships.</p>
+  <p>We are not affiliated with any facility listed on this site.</p>
+  <p class="pt-4">Spotted an error or a policy change? <a href="/contact/" class="text-ai underline">Let us know</a>.</p>"""),
+ "privacy": ("Privacy Policy", "Privacy policy for Inked Onsen Japan: what data is collected, cookies from affiliate partners, and how to contact us.", """
+  <p><em>Last updated: {today}</em></p>
+  <h2 class="font-serif text-2xl pt-6">What we collect</h2>
+  <p>This site has no user accounts and does not ask for personal information. Our hosting provider (Cloudflare) processes standard technical data such as IP addresses and request logs to deliver and secure the site.</p>
+  <h2 class="font-serif text-2xl pt-6">Third-party services</h2>
+  <ul class="list-disc pl-5 space-y-2">
+   <li><strong>Fonts and styling:</strong> pages load fonts from Google Fonts and styles from a third-party CDN, which receive your IP address when the page loads.</li>
+   <li><strong>Affiliate partners:</strong> when you click a link to Booking.com, Agoda, Klook, Amazon or similar partners, those sites may set cookies to record that you came from us. Their own privacy policies apply.</li>
+   <li><strong>Contact form:</strong> our contact form is provided by Google Forms. Anything you submit is handled under Google's privacy policy and used only to reply to you or fix the site.</li>
+  </ul>
+  <h2 class="font-serif text-2xl pt-6">Affiliate disclosure</h2>
+  <p>Some links on this site are affiliate links. As an Amazon Associate we may earn from qualifying purchases. This never changes the price you pay.</p>
+  <h2 class="font-serif text-2xl pt-6">Contact</h2>
+  <p>Questions about this policy? Use our <a href="/contact/" class="text-ai underline">contact form</a>.</p>"""),
+ "contact": ("Contact", "Contact Inked Onsen Japan: report a changed tattoo policy, suggest a tattoo-friendly onsen, or ask about partnerships.", """
+  <p>We usually reply within a few days.</p>
+  <div id="contactBox" class="mt-6 rounded-2xl bg-white border border-sumi/10 p-6">
+   <p class="font-semibold">Send us a message</p>
+   <p class="text-sm text-sumi/70 mt-1">Opens a short Google Form in a new tab.</p>
+   <a data-link="contactForm" href="#" target="_blank" rel="noopener" class="inline-block mt-4 px-5 py-3 rounded-full bg-sumi text-washi font-semibold">Open the contact form</a>
+  </div>
+  <p id="contactSoon" class="hidden mt-6 text-sm text-sumi/60">The contact form is coming soon.</p>
+  <h2 class="font-serif text-2xl pt-8">Good reasons to write</h2>
+  <ul class="list-disc pl-5 space-y-2">
+   <li>A facility's tattoo policy has changed, or it has closed.</li>
+   <li>You know a tattoo-friendly onsen or sento we should add.</li>
+   <li>Partnerships with ryokan, tour operators and travel brands.</li>
+  </ul>
+  <h2 class="font-serif text-2xl pt-8">Not for bookings or emergencies</h2>
+  <p>We can't help with reservations, refunds or lost property — please contact the facility or booking site directly. In an emergency in Japan, call 110 (police) or 119 (fire and ambulance).</p>
+  <script>document.addEventListener('DOMContentLoaded',()=>{if(!CONFIG.LINKS.contactForm){document.getElementById('contactBox').style.display='none';document.getElementById('contactSoon').classList.remove('hidden');}});</script>"""),
+}
+
+def static_page(slug, title, meta, inner):
+    url = f"{SITE_URL}/{slug}/"
+    body = f"""
+<header class="seigaiha text-washi"><div class="max-w-3xl mx-auto px-5 pt-6 pb-10">
+  <nav class="text-xs text-washi/60"><a href="/" class="underline">Inked Onsen Japan</a> / {esc(title)}</nav>
+  <h1 class="font-serif text-3xl sm:text-4xl leading-tight mt-6">{esc(title)}</h1></div></header>
+<main class="max-w-3xl mx-auto px-5 pt-8 space-y-4 text-[15px] leading-relaxed text-sumi/85">{inner.replace('{today}', date.today().strftime('%B %d, %Y'))}</main>
+"""
+    return HEAD.format(title=esc(title), meta=esc(meta), url=url, jsonld="") + body + FOOT.format(year=date.today().year)
+
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, "assets"))
@@ -261,13 +314,16 @@ def main():
     for g in GUIDES:
         d = os.path.join(OUT, "guides", g["slug"]); os.makedirs(d)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(guide_page(g))
+    for slug, (t, m, inner) in STATIC_PAGES.items():
+        os.makedirs(os.path.join(OUT, slug))
+        open(os.path.join(OUT, slug, "index.html"), "w", encoding="utf-8").write(static_page(slug, t, m, inner))
     # 404, sitemap, robots
     open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(
         HEAD.format(title="Page not found", meta="Page not found", url=SITE_URL + "/", jsonld="") +
         '<main class="max-w-3xl mx-auto px-5 py-24 text-center"><p class="font-serif text-3xl">Page not found</p>'
         '<a href="/" class="inline-block mt-6 px-5 py-3 rounded-full bg-sumi text-washi">Back to the finder</a></main>' + FOOT.format(year=date.today().year))
     today = date.today().isoformat()
-    urls = [SITE_URL + "/"] + [f"{SITE_URL}/{aid}/" for aid in AREAS_CONTENT] + [f"{SITE_URL}/guides/{g['slug']}/" for g in GUIDES]
+    urls = [SITE_URL + "/"] + [f"{SITE_URL}/{aid}/" for aid in AREAS_CONTENT] + [f"{SITE_URL}/guides/{g['slug']}/" for g in GUIDES] + [f"{SITE_URL}/{s}/" for s in STATIC_PAGES]
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
