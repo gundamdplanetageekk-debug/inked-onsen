@@ -1,6 +1,7 @@
 # エリア別ページの本文（英語）。文章を直したいときはここを編集して build.py を実行。
 AREAS_CONTENT = {
  "tokyo": {
+  "transport": ('Tokyo airport transfers & subway passes', 'Tokyo subway ticket'),
   "title": "Tattoo-Friendly Onsen & Sento in Tokyo",
   "h1": "Tokyo with tattoos: where to bathe",
   "meta": "The best tattoo-friendly sento and onsen in Tokyo — Asakusa, Ginza, Ueno, Ebisu and more. Tips, etiquette and Japanese phrases for reception.",
@@ -22,6 +23,7 @@ AREAS_CONTENT = {
   ]
  },
  "hakone": {
+  "transport": ('Hakone Freepass & Romancecar tickets', 'Hakone Freepass'),
   "title": "Tattoo-Friendly Onsen in Hakone (incl. Private Baths)",
   "h1": "Hakone with tattoos: private baths & welcoming ryokan",
   "meta": "Where to enjoy Hakone's hot springs with tattoos: hourly private open-air baths, tattoo-friendly ryokan and day-use onsen near Hakone-Yumoto and Gora.",
@@ -43,6 +45,7 @@ AREAS_CONTENT = {
   ]
  },
  "fuji": {
+  "transport": ('Tokyo ⇄ Kawaguchiko buses & Mt. Fuji tours', 'Kawaguchiko bus'),
   "title": "Tattoo-Friendly Onsen near Mt. Fuji (Kawaguchiko)",
   "h1": "Mt. Fuji & the Five Lakes with tattoos",
   "meta": "Soak with a view of Mt. Fuji even with tattoos: Kawaguchiko ryokan with private open-air baths and in-room onsen, plus tips for tattooed travelers.",
@@ -64,6 +67,7 @@ AREAS_CONTENT = {
   ]
  },
  "kyoto": {
+  "transport": ('Shinkansen tickets to Kyoto', 'Shinkansen Tokyo Kyoto'),
   "title": "Tattoo-Friendly Sento & Onsen in Kyoto",
   "h1": "Kyoto with tattoos: historic sento & mountain baths",
   "meta": "Kyoto's best tattoo-friendly bathhouses: Funaoka Onsen, retro sento near Kawaramachi and Kurama's mountain onsen. Tips, access and etiquette.",
@@ -85,6 +89,7 @@ AREAS_CONTENT = {
   ]
  },
  "osaka": {
+  "transport": ('Osaka passes & Kansai airport transfers', 'Osaka Amazing Pass'),
   "title": "Tattoo-Friendly Onsen & Sento in Osaka",
   "h1": "Osaka with tattoos: local sento that welcome ink",
   "meta": "Tattoo-friendly bathing in Osaka: neighborhood sento, a community hot spring, and which big spa parks to avoid. Tips for tattooed travelers.",
@@ -106,6 +111,7 @@ AREAS_CONTENT = {
   ]
  },
  "takayama": {
+  "transport": ('Takayama & Shirakawa-go buses and tours', 'Takayama Shirakawa-go'),
   "title": "Tattoo-Friendly Onsen in Takayama & Okuhida",
   "h1": "Takayama & Okuhida with tattoos",
   "meta": "Tattoo-friendly hot springs in Takayama town and the Okuhida mountains: forest open-air baths, local bathhouses and ryokan with private baths.",
@@ -127,6 +133,7 @@ AREAS_CONTENT = {
   ]
  },
  "hakuba": {
+  "transport": ('Hakuba transfers & ski rentals', 'Hakuba transfer'),
   "title": "Tattoo-Friendly Onsen in Hakuba & Nozawa Onsen",
   "h1": "Hakuba & Nozawa with tattoos: après-ski soaking",
   "meta": "Tattoo-friendly onsen for skiers in Hakuba and Nozawa Onsen: Happo no Yu, Mimizuku no Yu and Nozawa's 13 free village baths. Tips and etiquette.",
@@ -148,6 +155,7 @@ AREAS_CONTENT = {
   ]
  },
  "beppu": {
+  "transport": ('Beppu & Yufuin tours and passes', 'Beppu Yufuin'),
   "title": "Tattoo-Friendly Onsen in Beppu & Yufuin",
   "h1": "Beppu & Yufuin: Japan's easiest onsen trip with tattoos",
   "meta": "Beppu and Yufuin are among the most tattoo-friendly onsen areas in Japan: historic public baths, sand baths, steam baths and private family baths.",
@@ -169,6 +177,7 @@ AREAS_CONTENT = {
   ]
  },
  "hokkaido": {
+  "transport": ('Hokkaido rail passes & Noboribetsu tours', 'Hokkaido rail pass'),
   "title": "Tattoo-Friendly Onsen near Sapporo & Noboribetsu",
   "h1": "Sapporo, Jozankei & Noboribetsu with tattoos",
   "meta": "Tattoo-friendly hot springs in Hokkaido: Hoheikyo Onsen in Jozankei and private-bath ryokan in Noboribetsu. Snowy open-air baths without the worry.",

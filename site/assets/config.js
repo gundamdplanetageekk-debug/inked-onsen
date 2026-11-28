@@ -19,7 +19,11 @@ const CONFIG = {
     tattooSticker: 'https://www.amazon.com/s?k=waterproof+tattoo+cover+patch',
     rashGuard: 'https://www.amazon.com/s?k=long+sleeve+rash+guard',
     gumroadDatabase: 'https://gumroad.com/',
-    klookOnsen: 'https://www.klook.com/search/result/?query=private%20onsen%20japan'
+    klookOnsen: 'https://www.klook.com/search/result/?query=private%20onsen%20japan',
+    esim: 'https://www.klook.com/search/result/?query=japan%20esim',
+    pocketWifi: 'https://www.klook.com/search/result/?query=japan%20pocket%20wifi',
+    airportTransfer: 'https://www.klook.com/search/result/?query=japan%20airport%20transfer',
+    shinkansen: 'https://www.klook.com/search/result/?query=shinkansen%20ticket'
   },
 
   // エリアごとの宿検索キーワード
@@ -44,6 +48,7 @@ const agodaUrl = (q) => withParam(
 // Klook はアフィリエイト用リダイレクト経由で計測
 const klookWrap = (url) => CONFIG.KLOOK_AID
   ? `https://affiliate.klook.com/redirect?aid=${CONFIG.KLOOK_AID}&k_site=${encodeURIComponent(url)}` : url;
+const klookSearch = (q) => klookWrap(`https://www.klook.com/search/result/?query=${encodeURIComponent(q)}`);
 const klookUrl = (q) => klookWrap(
   `https://www.klook.com/search/result/?query=${encodeURIComponent(q + ' onsen')}`);
 const amazonUrl = (url) => withParam(url, 'tag', CONFIG.AMAZON_TAG);
@@ -54,7 +59,7 @@ const mapsUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encode
 function applyAffiliateLinks(root = document) {
   root.querySelectorAll('[data-aff]').forEach(a => {
     const q = a.dataset.q || 'Japan';
-    a.href = { booking: bookingUrl, hotel: hotelUrl, agoda: agodaUrl, klook: klookUrl }[a.dataset.aff](q);
+    a.href = { booking: bookingUrl, hotel: hotelUrl, klooksearch: klookSearch, agoda: agodaUrl, klook: klookUrl }[a.dataset.aff](q);
   });
   root.querySelectorAll('[data-link]').forEach(a => {
     const url = CONFIG.LINKS[a.dataset.link];
