@@ -1,0 +1,10 @@
+// Cloudflare Workers の設定：site/ フォルダを静的サイトとして配信する
+{
+  "name": "inked-onsen",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
