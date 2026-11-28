@@ -1,0 +1,12 @@
+
+  body { -webkit-tap-highlight-color: transparent; }
+  .chip[aria-pressed="true"] { background:#1f2a2e; color:#f7f4ee; border-color:#1f2a2e; }
+  ruby rt { font-size: 0.42em; letter-spacing: 0.02em; color:#5f7a5b; }
+  .no-scrollbar::-webkit-scrollbar { display:none; }
+  .no-scrollbar { scrollbar-width:none; }
+  .seigaiha {
+    background-color:#1f2a2e;
+    background-image: radial-gradient(circle at 100% 150%, #1f2a2e 24%, #2a3a3f 24%, #2a3a3f 28%, #1f2a2e 28%, #1f2a2e 36%, #2a3a3f 36%, #2a3a3f 40%, transparent 40%),
+                      radial-gradient(circle at 0 150%, #1f2a2e 24%, #2a3a3f 24%, #2a3a3f 28%, #1f2a2e 28%, #1f2a2e 36%, #2a3a3f 36%, #2a3a3f 40%, transparent 40%);
+    background-size: 48px 24px;
+  }

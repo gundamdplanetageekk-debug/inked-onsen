@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Inked Onsen Japan — Tattoo-Friendly Onsen & Sento Finder</title>
+<meta name="description" content="Find tattoo-friendly onsen, sento and private hot springs in Japan. Tattoo check tool, onsen etiquette, and Japanese phrase cards to show reception staff." />
+<meta property="og:title" content="Inked Onsen Japan — Tattoo-Friendly Onsen Finder" />
+<meta property="og:description" content="Where can you bathe with tattoos in Japan? Area filters, a tattoo check tool and show-the-staff Japanese cards." />
+<meta name="theme-color" content="#1f2a2e" />
+<link rel="canonical" href="{{SITE_URL}}/" />
+<meta property="og:url" content="{{SITE_URL}}/" />
+<meta property="og:type" content="website" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          sumi: '#1f2a2e',      // ink
+          washi: '#f7f4ee',     // paper
+          hinoki: '#c9a66b',    // cypress wood
+          matcha: '#5f7a5b',
+          beni: '#b5483b',      // vermilion
+          ai: '#2f4f6f'         // indigo
+        },
+        fontFamily: {
+          serif: ['"Noto Serif JP"', 'Georgia', 'serif'],
+          sans: ['Inter', '"Noto Sans JP"', 'system-ui', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  body { -webkit-tap-highlight-color: transparent; }
+  .chip[aria-pressed="true"] { background:#1f2a2e; color:#f7f4ee; border-color:#1f2a2e; }
+  ruby rt { font-size: 0.42em; letter-spacing: 0.02em; color:#5f7a5b; }
+  .no-scrollbar::-webkit-scrollbar { display:none; }
+  .no-scrollbar { scrollbar-width:none; }
+  .seigaiha {
+    background-color:#1f2a2e;
+    background-image: radial-gradient(circle at 100% 150%, #1f2a2e 24%, #2a3a3f 24%, #2a3a3f 28%, #1f2a2e 28%, #1f2a2e 36%, #2a3a3f 36%, #2a3a3f 40%, transparent 40%),
+                      radial-gradient(circle at 0 150%, #1f2a2e 24%, #2a3a3f 24%, #2a3a3f 28%, #1f2a2e 28%, #1f2a2e 36%, #2a3a3f 36%, #2a3a3f 40%, transparent 40%);
+    background-size: 48px 24px;
+  }
+</style>
+</head>
+<body class="bg-washi text-sumi font-sans antialiased">
+
+<script src="/assets/config.js"></script>
+
+<script src="/assets/data.js"></script>
+
+<!-- ============================ HEADER ============================ -->
+<header class="seigaiha text-washi">
+  <div class="max-w-5xl mx-auto px-5 pt-10 pb-12">
+    <p class="text-hinoki text-xs tracking-[0.3em] uppercase mb-3">刺青と温泉 · Tattoos & Onsen</p>
+    <h1 class="font-serif text-3xl sm:text-5xl leading-tight">Soak in Japan,<br/>ink and all.</h1>
+    <p class="mt-4 text-washi/80 max-w-xl text-[15px] leading-relaxed">
+      Find tattoo-friendly onsen, sento and private hot springs by area, check what your tattoo needs,
+      and show reception staff exactly what you mean — in Japanese.
+    </p>
+    <nav class="mt-7 flex gap-2 flex-wrap text-sm">
+      <a href="#finder" class="px-4 py-2 rounded-full bg-hinoki text-sumi font-semibold">Find a bath</a>
+      <a href="#check" class="px-4 py-2 rounded-full border border-washi/30">Tattoo check</a>
+      <button onclick="openPhrases()" class="px-4 py-2 rounded-full border border-washi/30">日本語 cards</button>
+      <a href="#etiquette" class="px-4 py-2 rounded-full border border-washi/30">Etiquette</a>
+    </nav>
+  </div>
+</header>
+
+<!-- disclaimer bar -->
+<div class="bg-beni/10 border-b border-beni/20">
+  <p class="max-w-5xl mx-auto px-5 py-3 text-[13px] text-beni leading-snug">
+    <strong>Policies change.</strong> Information was compiled from public sources (last reviewed <span data-verified></span>).
+    Always check the facility's official website or call before you visit — staff have the final say.
+  </p>
+</div>
+
+<main class="max-w-5xl mx-auto px-5">
+
+<!-- ============================ LEGEND ============================ -->
+<section class="pt-8 grid sm:grid-cols-3 gap-3 text-sm">
+  <div class="rounded-xl border border-matcha/30 bg-white p-4">
+    <p class="font-semibold text-matcha">Fully allowed</p>
+    <p class="text-sumi/70 mt-1">Tattoos of any size are OK in the shared baths.</p>
+  </div>
+  <div class="rounded-xl border border-hinoki/40 bg-white p-4">
+    <p class="font-semibold text-[#8a6a2f]">Cover required</p>
+    <p class="text-sumi/70 mt-1">Small tattoos OK if fully hidden with a waterproof patch.</p>
+  </div>
+  <div class="rounded-xl border border-ai/30 bg-white p-4">
+    <p class="font-semibold text-ai">Private onsen</p>
+    <p class="text-sumi/70 mt-1">A bath just for you (kashikiri / in-room). No tattoo rules apply.</p>
+  </div>
+</section>
+
+<!-- ============================ FINDER ============================ -->
+<section id="finder" class="pt-10 scroll-mt-4">
+  <h2 class="font-serif text-2xl">Find a bath</h2>
+  <p class="text-sumi/60 text-sm mt-1">Pick an area and a policy. Results update instantly.</p>
+
+  <div class="mt-5">
+    <p class="text-xs uppercase tracking-wider text-sumi/50 mb-2">Area</p>
+    <div id="areaChips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-5 px-5"></div>
+  </div>
+  <div class="mt-4">
+    <p class="text-xs uppercase tracking-wider text-sumi/50 mb-2">Policy</p>
+    <div id="typeChips" class="flex gap-2 flex-wrap"></div>
+  </div>
+
+  <div class="mt-5 flex items-center justify-between">
+    <p id="resultCount" class="text-sm text-sumi/60"></p>
+    <a id="areaBooking" target="_blank" rel="sponsored noopener" class="hidden text-sm font-semibold text-ai underline underline-offset-4"></a>
+  </div>
+
+  <div id="results" class="mt-4 grid gap-4 sm:grid-cols-2"></div>
+
+  <!-- Gumroad upsell -->
+  <div class="mt-8 rounded-2xl bg-sumi text-washi p-6 sm:flex items-center gap-6">
+    <div class="flex-1">
+      <p class="text-hinoki text-xs tracking-widest uppercase">Full database</p>
+      <p class="font-serif text-xl mt-1">300+ tattoo-friendly baths, saved to your Google Maps</p>
+      <p class="text-washi/70 text-sm mt-2">Every listing with policy notes, prices and hours — one tap to navigate offline-ready lists.</p>
+    </div>
+    <a data-link="gumroadDatabase" target="_blank" rel="noopener" class="mt-4 sm:mt-0 inline-block px-5 py-3 rounded-full bg-hinoki text-sumi font-semibold whitespace-nowrap">Get the list →</a>
+  </div>
+</section>
+
+<!-- ============================ AREA GUIDES ============================ -->
+<section id="guides" class="pt-14 scroll-mt-4">
+  <h2 class="font-serif text-2xl">Area guides</h2>
+  <p class="text-sumi/60 text-sm mt-1">In-depth tips, access and the best strategy for each destination.</p>
+  <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3">
+{{AREA_GUIDE_LINKS}}
+  </div>
+</section>
+
+<!-- ============================ TATTOO CHECK ============================ -->
+<section id="check" class="pt-14 scroll-mt-4">
+  <h2 class="font-serif text-2xl">Tattoo check</h2>
+  <p class="text-sumi/60 text-sm mt-1">Two quick questions → what you should do.</p>
+
+  <div class="mt-5 rounded-2xl bg-white border border-sumi/10 p-5">
+    <p class="font-semibold">1. How big is your largest tattoo?</p>
+    <div id="sizeOpts" class="mt-3 grid grid-cols-2 gap-2 text-sm"></div>
+
+    <p class="font-semibold mt-6">2. Where are your tattoos?</p>
+    <div id="placeOpts" class="mt-3 grid grid-cols-2 gap-2 text-sm"></div>
+
+    <div id="checkResult" class="mt-6 hidden"></div>
+  </div>
+</section>
+
+<!-- ============================ ETIQUETTE ============================ -->
+<section id="etiquette" class="pt-14 scroll-mt-4">
+  <h2 class="font-serif text-2xl">Onsen etiquette checklist</h2>
+  <p class="text-sumi/60 text-sm mt-1">Tap each item to tick it off. The ✕ items are the classic first-timer mistakes.</p>
+  <ol id="etiquetteList" class="mt-5 grid gap-3 sm:grid-cols-2"></ol>
+  <p id="etiquetteDone" class="hidden mt-4 text-matcha font-semibold">You're ready. いってらっしゃい — enjoy your soak!</p>
+</section>
+
+<!-- ============================ GEAR ============================ -->
+<section class="pt-14">
+  <h2 class="font-serif text-2xl">Pack before you go</h2>
+  <div class="mt-5 grid gap-4 sm:grid-cols-3">
+    <a data-link="tattooSticker" data-amazon target="_blank" rel="sponsored noopener" class="block rounded-2xl bg-white border border-sumi/10 p-5 hover:border-hinoki">
+      <p class="text-2xl">🩹</p>
+      <p class="font-semibold mt-2">Waterproof cover patches</p>
+      <p class="text-sm text-sumi/60 mt-1">Skin-tone, sweat-proof. Bring them from home — they can be hard to find at the onsen.</p>
+    </a>
+    <a data-link="rashGuard" data-amazon target="_blank" rel="sponsored noopener" class="block rounded-2xl bg-white border border-sumi/10 p-5 hover:border-hinoki">
+      <p class="text-2xl">👕</p>
+      <p class="font-semibold mt-2">Long-sleeve rash guard</p>
+      <p class="text-sm text-sumi/60 mt-1">For swimsuit-OK spa parks, beaches and hotel pools. Not allowed in regular onsen baths.</p>
+    </a>
+    <a data-link="klookOnsen" target="_blank" rel="sponsored noopener" class="block rounded-2xl bg-white border border-sumi/10 p-5 hover:border-hinoki">
+      <p class="text-2xl">♨️</p>
+      <p class="font-semibold mt-2">Private onsen experiences</p>
+      <p class="text-sm text-sumi/60 mt-1">Pre-book a private bath or guided onsen day trip — tattoo worries solved in advance.</p>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer class="mt-16 border-t border-sumi/10">
+  <div class="max-w-5xl mx-auto px-5 py-8 text-xs text-sumi/60 leading-relaxed">
+    <p><strong>Disclaimer:</strong> Tattoo policies are set by each facility and can change without notice. Please check the official website or contact the facility for the latest rules before visiting. Staff decisions on the day are final. This site is not affiliated with any listed facility.</p>
+    <p class="mt-3">Some links are affiliate links (Booking.com, Agoda, Klook, Amazon, etc.). We may earn a commission at no extra cost to you.</p>
+    <p class="mt-3">© <span id="yr"></span> <span data-sitename></span></p>
+  </div>
+</footer>
+
+<!-- ============================ PHRASE MODAL ============================ -->
+<div id="phraseModal" class="fixed inset-0 z-50 hidden bg-washi flex flex-col" role="dialog" aria-modal="true" aria-label="Japanese phrase cards">
+  <div class="flex items-center justify-between px-4 py-3 border-b border-sumi/10">
+    <p class="text-sm font-semibold">Show this to the staff</p>
+    <button onclick="closePhrases()" class="w-10 h-10 rounded-full bg-sumi text-washi text-lg" aria-label="Close">✕</button>
+  </div>
+  <div id="phraseTabs" class="flex gap-2 overflow-x-auto no-scrollbar px-4 py-3 border-b border-sumi/10"></div>
+  <div class="flex-1 flex flex-col items-center justify-center px-6 text-center">
+    <p id="phraseJa" class="font-serif text-[2.1rem] sm:text-6xl leading-[2.2] text-sumi"></p>
+    <p id="phraseRomaji" class="mt-6 text-sumi/50 text-sm italic"></p>
+    <p id="phraseEn" class="mt-2 text-sumi/80 text-base"></p>
+  </div>
+  <div class="flex items-center justify-between px-4 py-4 border-t border-sumi/10">
+    <button onclick="stepPhrase(-1)" class="px-5 py-3 rounded-full border border-sumi/20">← Prev</button>
+    <p id="phraseIdx" class="text-sm text-sumi/50"></p>
+    <button onclick="stepPhrase(1)" class="px-5 py-3 rounded-full bg-sumi text-washi">Next →</button>
+  </div>
+</div>
+
+<!-- floating phrase button -->
+<button onclick="openPhrases()" class="fixed bottom-5 right-5 z-40 rounded-full bg-beni text-white shadow-lg px-5 py-4 font-semibold text-sm">
+  <span class="font-serif">日本語</span> cards
+</button>
+
+<!-- ============================ APP LOGIC ============================ -->
+<script>
+const $ = (s) => document.querySelector(s);
+const state = { area:'all', type:'all', size:null, place:null, etiq:new Set() };
+
+// ---------- static bindings ----------
+document.querySelectorAll('[data-verified]').forEach(e => e.textContent = CONFIG.LAST_VERIFIED);
+document.querySelectorAll('[data-sitename]').forEach(e => e.textContent = CONFIG.SITE_NAME);
+$('#yr').textContent = new Date().getFullYear();
+document.querySelectorAll('[data-link]').forEach(a => {
+  const url = CONFIG.LINKS[a.dataset.link];
+  a.href = a.hasAttribute('data-amazon') ? amazonUrl(url) : url;
+});
+
+// ---------- finder ----------
+function chip(label, active, onClick) {
+  const b = document.createElement('button');
+  b.className = 'chip whitespace-nowrap px-4 py-2 rounded-full border border-sumi/20 bg-white text-sm transition';
+  b.textContent = label;
+  b.setAttribute('aria-pressed', active);
+  b.onclick = onClick;
+  return b;
+}
+function renderChips() {
+  const ac = $('#areaChips'); ac.innerHTML = '';
+  AREAS.forEach(a => ac.appendChild(chip(a.label, state.area === a.id, () => { state.area = a.id; renderAll(); })));
+  const tc = $('#typeChips'); tc.innerHTML = '';
+  tc.appendChild(chip('Any policy', state.type === 'all', () => { state.type = 'all'; renderAll(); }));
+  Object.entries(TYPES).forEach(([k, t]) => tc.appendChild(chip(t.label, state.type === k, () => { state.type = k; renderAll(); })));
+}
+function card(f) {
+  const t = TYPES[f.type];
+  const q = CONFIG.AREA_SEARCH[f.area];
+  const official = f.url
+    ? `<a href="${f.url}" target="_blank" rel="noopener" class="px-3 py-2 rounded-full border border-sumi/20">Official site</a>` : '';
+  const book = f.bookable
+    ? `<a href="${hotelUrl(f.name_en)}" target="_blank" rel="sponsored noopener" class="px-3 py-2 rounded-full bg-ai text-white">Check rooms</a>` : '';
+  return `
+  <article class="rounded-2xl bg-white border border-sumi/10 p-5 flex flex-col">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <h3 class="font-semibold text-lg leading-tight">${f.name_en}</h3>
+        <p class="font-serif text-sumi/60 text-sm mt-0.5">${f.name_ja}</p>
+      </div>
+      <span class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full border ${t.cls}">${t.short}</span>
+    </div>
+    <p class="text-xs text-sumi/50 mt-2">${f.kind} · ${f.place}</p>
+    <p class="text-sm text-sumi/80 mt-3 leading-relaxed flex-1">${f.note}</p>
+    <div class="mt-4 flex flex-wrap gap-2 text-sm">
+      <a href="${mapsUrl(f.maps)}" target="_blank" rel="noopener" class="px-3 py-2 rounded-full border border-sumi/20">Map</a>
+      ${official}${book}
+      <a href="/${f.area}/#${f.id}" class="px-3 py-2 rounded-full text-ai underline underline-offset-4">Area guide</a>
+    </div>
+  </article>`;
+}
+function renderResults() {
+  const list = FACILITIES.filter(f =>
+    (state.area === 'all' || f.area === state.area) &&
+    (state.type === 'all' || f.type === state.type));
+  $('#resultCount').textContent = `${list.length} place${list.length === 1 ? '' : 's'}`;
+  $('#results').innerHTML = list.length ? list.map(card).join('') :
+    `<div class="sm:col-span-2 rounded-2xl border border-dashed border-sumi/20 p-6 text-center text-sm text-sumi/60">
+       No matches here yet. Try <strong>Private onsen</strong> — booking a ryokan with a private bath works in every area.
+     </div>`;
+  const ab = $('#areaBooking');
+  if (state.area !== 'all') {
+    const area = AREAS.find(a => a.id === state.area).label;
+    ab.textContent = `Private-onsen stays in ${area} →`;
+    ab.href = bookingUrl(CONFIG.AREA_SEARCH[state.area]);
+    ab.classList.remove('hidden');
+  } else ab.classList.add('hidden');
+}
+
+// ---------- tattoo check ----------
+const SIZES = [
+  { id:'xs', label:'Tiny (≤ 5 cm)', hint:'Fits under a bandage' },
+  { id:'s',  label:'Small (≤ 10 cm)', hint:'Phone-screen size' },
+  { id:'m',  label:'Medium (palm–A5)', hint:'Half sleeve, calf piece' },
+  { id:'l',  label:'Large / many', hint:'Sleeve, back, chest' }
+];
+const PLACES = [
+  { id:'hidden', label:'Usually hidden', hint:'Ribs, hip, upper thigh' },
+  { id:'limb',   label:'Arm / leg', hint:'Forearm, ankle, calf' },
+  { id:'torso',  label:'Back / chest', hint:'Large visible areas' },
+  { id:'multi',  label:'Several places', hint:'More than 2 spots' }
+];
+function optBtn(o, active, onClick) {
+  const b = document.createElement('button');
+  b.className = 'chip text-left rounded-xl border border-sumi/20 bg-washi p-3 transition';
+  b.setAttribute('aria-pressed', active);
+  b.innerHTML = `<span class="block font-semibold">${o.label}</span><span class="block text-xs opacity-70 mt-0.5">${o.hint}</span>`;
+  b.onclick = onClick;
+  return b;
+}
+function renderCheck() {
+  const so = $('#sizeOpts'); so.innerHTML = '';
+  SIZES.forEach(o => so.appendChild(optBtn(o, state.size === o.id, () => { state.size = o.id; renderCheck(); })));
+  const po = $('#placeOpts'); po.innerHTML = '';
+  PLACES.forEach(o => po.appendChild(optBtn(o, state.place === o.id, () => { state.place = o.id; renderCheck(); })));
+  if (!state.size || !state.place) return;
+
+  let level, title, actions, filterType;
+  const coverable = (state.size === 'xs' || state.size === 's') && state.place !== 'multi' && state.place !== 'torso';
+  if (coverable) {
+    level = 'good'; filterType = 'sticker_ok';
+    title = 'You can likely cover up';
+    actions = [
+      'Use 1–2 skin-tone waterproof patches that hide the tattoo completely (many places cap it around 8 × 10 cm).',
+      'Most "cover required" baths and many hotels will accept you — "Fully allowed" baths need nothing at all.',
+      'Bring spare patches: they can peel in hot water. Re-check before entering the bath.',
+      'Avoid places with a total ban: some (e.g. Spa World Osaka) refuse even covered tattoos.'
+    ];
+  } else if (state.size === 'm' && state.place !== 'multi') {
+    level = 'mid'; filterType = 'fully_allowed';
+    title = 'Go for fully tattoo-friendly baths or a private onsen';
+    actions = [
+      'Patches usually can\'t hide this size — don\'t rely on them.',
+      'Choose places marked "Fully allowed" (common in Tokyo sento, Beppu, Nozawa).',
+      'For ryokan stays, book a room with an in-room bath or a reservable private bath (kashikiri).',
+      'Unsure? Show the staff the "Can I enter with tattoos?" card before paying.'
+    ];
+  } else {
+    level = 'bad'; filterType = 'private_onsen';
+    title = 'Plan around private onsen — zero stress';
+    actions = [
+      'Large or multiple tattoos are refused at most standard onsen, even with covers.',
+      'Book ryokan with in-room open-air baths or reservable private baths (kashikiri-buro).',
+      'Day-trip private onsen (like Hakone Yuryo) let you soak without staying overnight.',
+      'Fully tattoo-friendly sento still welcome you — check the green "Fully allowed" listings.'
+    ];
+  }
+  const tone = { good:'border-matcha/40 bg-matcha/10', mid:'border-hinoki/50 bg-hinoki/15', bad:'border-ai/30 bg-ai/10' }[level];
+  const r = $('#checkResult');
+  r.className = `mt-6 rounded-xl border p-5 ${tone}`;
+  r.innerHTML = `
+    <p class="font-serif text-xl">${title}</p>
+    <ul class="mt-3 space-y-2 text-sm">${actions.map(a => `<li class="flex gap-2"><span>→</span><span>${a}</span></li>`).join('')}</ul>
+    <div class="mt-4 flex flex-wrap gap-2 text-sm">
+      <button onclick="applyCheck('${filterType}')" class="px-4 py-2 rounded-full bg-sumi text-washi">Show matching places</button>
+      ${level === 'good' ? `<a href="${amazonUrl(CONFIG.LINKS.tattooSticker)}" target="_blank" rel="sponsored noopener" class="px-4 py-2 rounded-full border border-sumi/30">Get cover patches</a>` : ''}
+      ${level !== 'good' ? `<a href="${bookingUrl(state.area !== 'all' ? CONFIG.AREA_SEARCH[state.area] : 'Japan')}" target="_blank" rel="sponsored noopener" class="px-4 py-2 rounded-full bg-ai text-white">Find private-onsen stays</a>` : ''}
+    </div>`;
+}
+function applyCheck(type) {
+  state.type = type; renderAll();
+  document.getElementById('finder').scrollIntoView({ behavior:'smooth' });
+}
+
+// ---------- etiquette ----------
+const ETIQUETTE = [
+  { ok:true,  icon:'🚿', t:'Wash before you soak', d:'Sit at a shower station and wash your whole body with soap first. Rinse off all suds.' },
+  { ok:true,  icon:'🪣', t:'Do kake-yu', d:'Pour hot water over your body (feet first) to get used to the heat before entering.' },
+  { ok:false, icon:'🧺', t:'No towel in the water', d:'Keep your small towel on your head or on the side — never dip it in the bath.' },
+  { ok:false, icon:'👙', t:'No swimsuits', d:'Bathing is nude and separated by gender. Swimsuits are only for special "mixed" spa parks.' },
+  { ok:false, icon:'🏊', t:'No swimming or diving', d:'Enter slowly and soak quietly. Keep your head above water.' },
+  { ok:false, icon:'📵', t:'No phones or photos', d:'Cameras are strictly prohibited in changing rooms and baths.' },
+  { ok:true,  icon:'💇', t:'Tie up long hair', d:'Hair should not touch the water.' },
+  { ok:true,  icon:'💧', t:'Dry off before the changing room', d:'Wipe yourself with your small towel so you don\'t drip on the floor.' },
+  { ok:false, icon:'🍺', t:'No alcohol before bathing', d:'Hot water + alcohol is dangerous. Drink water and get out if you feel dizzy.' },
+  { ok:true,  icon:'🤫', t:'Keep your voice down', d:'Onsen are for relaxation. Locals may be resting nearby.' }
+];
+function renderEtiquette() {
+  $('#etiquetteList').innerHTML = ETIQUETTE.map((e, i) => {
+    const done = state.etiq.has(i);
+    return `<li>
+      <button onclick="toggleEtiq(${i})" class="w-full text-left rounded-2xl border p-4 flex gap-3 items-start transition ${done ? 'bg-matcha/10 border-matcha/40' : 'bg-white border-sumi/10'}">
+        <span class="text-2xl leading-none">${e.icon}</span>
+        <span class="flex-1">
+          <span class="flex items-center gap-2 font-semibold">
+            <span class="text-xs px-1.5 py-0.5 rounded ${e.ok ? 'bg-matcha text-white' : 'bg-beni text-white'}">${e.ok ? 'DO' : '✕ DON\'T'}</span>${e.t}
+          </span>
+          <span class="block text-sm text-sumi/70 mt-1">${e.d}</span>
+        </span>
+        <span class="text-lg ${done ? 'text-matcha' : 'text-sumi/20'}">${done ? '✓' : '○'}</span>
+      </button></li>`;
+  }).join('');
+  $('#etiquetteDone').classList.toggle('hidden', state.etiq.size !== ETIQUETTE.length);
+}
+function toggleEtiq(i) { state.etiq.has(i) ? state.etiq.delete(i) : state.etiq.add(i); renderEtiquette(); }
+
+// ---------- phrase cards ----------
+// ja はふりがな付きHTML（<ruby>）
+const PHRASES = [
+  { tab:'Tattoos OK?',
+    ja:'<ruby>刺青<rt>いれずみ</rt></ruby>・タトゥーがあります。<br><ruby>入浴<rt>にゅうよく</rt></ruby>できますか？',
+    romaji:'Irezumi / tatū ga arimasu. Nyūyoku dekimasu ka?',
+    en:'I have tattoos. Am I allowed to bathe here?' },
+  { tab:'Cover with patch?',
+    ja:'シールで<ruby>隠<rt>かく</rt></ruby>せば、<br><ruby>入<rt>はい</rt></ruby>れますか？',
+    romaji:'Shīru de kakuseba, hairemasu ka?',
+    en:'If I cover it with a patch, may I enter?' },
+  { tab:'Private bath',
+    ja:'<ruby>貸切風呂<rt>かしきりぶろ</rt></ruby>を<br><ruby>使<rt>つか</rt></ruby>いたいです。',
+    romaji:'Kashikiri-buro o tsukaitai desu.',
+    en:'I would like to use a private bath.' },
+  { tab:'Book a time',
+    ja:'<ruby>貸切風呂<rt>かしきりぶろ</rt></ruby>は<br><ruby>何時<rt>なんじ</rt></ruby>が<ruby>空<rt>あ</rt></ruby>いていますか？',
+    romaji:'Kashikiri-buro wa nanji ga aite imasu ka?',
+    en:'What times are available for the private bath?' },
+  { tab:'Small tattoo',
+    ja:'<ruby>小<rt>ちい</rt></ruby>さいタトゥーが<ruby>一<rt>ひと</rt></ruby>つだけです。<br>ここです。',
+    romaji:'Chiisai tatū ga hitotsu dake desu. Koko desu.',
+    en:'I only have one small tattoo. It\'s here. (point)' },
+  { tab:'Towel rental',
+    ja:'タオルを<br><ruby>借<rt>か</rt></ruby>りられますか？',
+    romaji:'Taoru o kariraremasu ka?',
+    en:'Can I rent a towel?' },
+  { tab:'First time',
+    ja:'<ruby>初<rt>はじ</rt></ruby>めてです。<br><ruby>入<rt>はい</rt></ruby>り<ruby>方<rt>かた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてください。',
+    romaji:'Hajimete desu. Hairikata o oshiete kudasai.',
+    en:'It\'s my first time. Could you show me how it works?' },
+  { tab:'Thank you',
+    ja:'ありがとうございました。<br>とても<ruby>気持<rt>きも</rt></ruby>ちよかったです。',
+    romaji:'Arigatō gozaimashita. Totemo kimochi yokatta desu.',
+    en:'Thank you very much. It felt wonderful.' }
+];
+let pIdx = 0;
+function renderPhrase() {
+  const p = PHRASES[pIdx];
+  $('#phraseJa').innerHTML = p.ja;
+  $('#phraseRomaji').textContent = p.romaji;
+  $('#phraseEn').textContent = p.en;
+  $('#phraseIdx').textContent = `${pIdx + 1} / ${PHRASES.length}`;
+  const tabs = $('#phraseTabs'); tabs.innerHTML = '';
+  PHRASES.forEach((ph, i) => tabs.appendChild(chip(ph.tab, i === pIdx, () => { pIdx = i; renderPhrase(); })));
+  tabs.children[pIdx]?.scrollIntoView({ inline:'center', block:'nearest' });
+}
+function openPhrases(i) {
+  if (typeof i === 'number') pIdx = i;
+  $('#phraseModal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  renderPhrase();
+}
+function closePhrases() { $('#phraseModal').classList.add('hidden'); document.body.style.overflow = ''; }
+function stepPhrase(d) { pIdx = (pIdx + d + PHRASES.length) % PHRASES.length; renderPhrase(); }
+document.addEventListener('keydown', e => {
+  if ($('#phraseModal').classList.contains('hidden')) return;
+  if (e.key === 'Escape') closePhrases();
+  if (e.key === 'ArrowRight') stepPhrase(1);
+  if (e.key === 'ArrowLeft') stepPhrase(-1);
+});
+
+// ---------- init ----------
+function renderAll() { renderChips(); renderResults(); }
+renderAll(); renderCheck(); renderEtiquette();
+// deep links: /#phrases opens the cards, /?area=kyoto pre-filters
+const qp = new URLSearchParams(location.search);
+if (qp.get('area') && AREAS.some(a => a.id === qp.get('area'))) { state.area = qp.get('area'); renderAll(); }
+if (location.hash === '#phrases') openPhrases(0);
+</script>
+</body>
+</html>

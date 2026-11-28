@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""サイト生成スクリプト。  python3 build.py  で ../site/ に公開用一式を出力します。
+SITE_URL は公開URL（独自ドメイン取得後はそれに変更して再実行）。"""
+import json, os, shutil, html
+from datetime import date
+from areas import AREAS_CONTENT
+
+SITE_URL = os.environ.get("SITE_URL", "https://inkedonsen.pages.dev").rstrip("/")
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "site")
+
+data = json.load(open(os.path.join(HERE, "facilities.json"), encoding="utf-8"))
+AREAS = [a for a in data["AREAS"] if a["id"] != "all"]
+TYPES = data["TYPES"]
+FAC = data["FACILITIES"]
+AREA_LABEL = {a["id"]: a["label"] for a in AREAS}
+esc = html.escape
+
+HEAD = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title} | Inked Onsen Japan</title>
+<meta name="description" content="{meta}" />
+<link rel="canonical" href="{url}" />
+<meta property="og:title" content="{title}" />
+<meta property="og:description" content="{meta}" />
+<meta property="og:url" content="{url}" />
+<meta property="og:type" content="article" />
+<meta name="theme-color" content="#1f2a2e" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="/assets/tailwind-theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/site.css" />
+<script src="/assets/config.js"></script>
+{jsonld}
+</head>
+<body class="bg-washi text-sumi font-sans antialiased">
+"""
+
+FOOT = """
+<footer class="mt-16 border-t border-sumi/10">
+  <div class="max-w-3xl mx-auto px-5 py-8 text-xs text-sumi/60 leading-relaxed">
+    <p><strong>Disclaimer:</strong> Tattoo policies are set by each facility and can change without notice. Please check the official website or contact the facility for the latest rules before visiting. Staff decisions on the day are final. This site is not affiliated with any listed facility.</p>
+    <p class="mt-3">Some links are affiliate links (Booking.com, Agoda, Klook, Amazon, etc.). We may earn a commission at no extra cost to you.</p>
+    <p class="mt-3">© {year} <span data-sitename>Inked Onsen Japan</span> · <a href="/" class="underline">Home</a></p>
+  </div>
+</footer>
+<a href="/#phrases" class="fixed bottom-5 right-5 z-40 rounded-full bg-beni text-white shadow-lg px-5 py-4 font-semibold text-sm"><span class="font-serif">日本語</span> cards</a>
+</body>
+</html>
+"""
+
+def fac_card(f):
+    t = TYPES[f["type"]]
+    maps = f"https://www.google.com/maps/search/?api=1&query={html.escape(f['maps'])}"
+    btns = [f'<a href="{maps}" target="_blank" rel="noopener" class="px-3 py-2 rounded-full border border-sumi/20">Map</a>']
+    if f.get("url"):
+        btns.append(f'<a href="{esc(f["url"])}" target="_blank" rel="noopener" class="px-3 py-2 rounded-full border border-sumi/20">Official site</a>')
+    if f.get("bookable"):
+        btns.append(f'<a data-aff="hotel" data-q="{esc(f["name_en"])}" href="https://www.booking.com/" target="_blank" rel="sponsored noopener" class="px-3 py-2 rounded-full bg-ai text-white">Check rooms &amp; prices</a>')
+    return f"""
+  <article id="{f['id']}" class="scroll-mt-6 rounded-2xl bg-white border border-sumi/10 p-5">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <h3 class="font-semibold text-lg leading-tight">{esc(f['name_en'])}</h3>
+        <p class="font-serif text-sumi/60 text-sm mt-0.5">{esc(f['name_ja'])}</p>
+      </div>
+      <span class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full border {t['cls']}">{t['short']}</span>
+    </div>
+    <p class="text-xs text-sumi/50 mt-2">{esc(f['kind'])} · {esc(f['place'])}</p>
+    <p class="text-sm text-sumi/80 mt-3 leading-relaxed">{esc(f['note'])}</p>
+    <div class="mt-4 flex flex-wrap gap-2 text-sm">{''.join(btns)}</div>
+  </article>"""
+
+def area_page(aid, c):
+    url = f"{SITE_URL}/{aid}/"
+    facs = [f for f in FAC if f["area"] == aid]
+    order = {"fully_allowed": 0, "sticker_ok": 1, "private_onsen": 2}
+    facs.sort(key=lambda f: order[f["type"]])
+    q = esc(AREA_LABEL[aid])
+    search_q = {"tokyo":"Tokyo","hakone":"Hakone","fuji":"Fujikawaguchiko","kyoto":"Kyoto","osaka":"Osaka",
+                "takayama":"Takayama","hakuba":"Hakuba","beppu":"Beppu","hokkaido":"Noboribetsu"}[aid]
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": qq, "acceptedAnswer": {"@type": "Answer", "text": aa}} for qq, aa in c["faq"]]}
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/"},
+        {"@type": "ListItem", "position": 2, "name": AREA_LABEL[aid], "item": url}]}
+    jsonld = "".join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>\n' for o in (faq_ld, crumbs))
+    counts = {k: sum(1 for f in facs if f["type"] == k) for k in TYPES}
+    others = "".join(f'<a href="/{a["id"]}/" class="px-3 py-2 rounded-full border border-sumi/20 bg-white text-sm whitespace-nowrap">{esc(a["label"])}</a>'
+                     for a in AREAS if a["id"] != aid)
+    s = c["strategy"]
+    body = f"""
+<header class="seigaiha text-washi">
+  <div class="max-w-3xl mx-auto px-5 pt-6 pb-10">
+    <nav class="text-xs text-washi/60"><a href="/" class="underline">Inked Onsen Japan</a> / {q}</nav>
+    <h1 class="font-serif text-3xl sm:text-4xl leading-tight mt-6">{esc(c['h1'])}</h1>
+    <p class="mt-4 text-washi/80 text-[15px] leading-relaxed">{esc(c['hero'])}</p>
+    <div class="mt-6 flex gap-2 flex-wrap text-xs">
+      <span class="px-3 py-1.5 rounded-full bg-matcha/30">{counts['fully_allowed']} fully allowed</span>
+      <span class="px-3 py-1.5 rounded-full bg-hinoki/30">{counts['sticker_ok']} cover required</span>
+      <span class="px-3 py-1.5 rounded-full bg-ai/40">{counts['private_onsen']} private onsen</span>
+    </div>
+  </div>
+</header>
+<div class="bg-beni/10 border-b border-beni/20">
+  <p class="max-w-3xl mx-auto px-5 py-3 text-[13px] text-beni leading-snug"><strong>Policies change.</strong> Compiled from public sources (last reviewed <span data-verified>November 2026</span>). Always check the official website before you visit.</p>
+</div>
+<main class="max-w-3xl mx-auto px-5">
+  <section class="pt-8 space-y-4 text-[15px] leading-relaxed text-sumi/85">
+    {''.join(f'<p>{p}</p>' for p in c['intro'])}
+  </section>
+
+  <section class="pt-10">
+    <h2 class="font-serif text-2xl">Your best strategy</h2>
+    <div class="mt-4 grid gap-3">
+      <div class="rounded-xl border border-hinoki/40 bg-white p-4"><p class="font-semibold text-sm">Small tattoo you can cover</p><p class="text-sm text-sumi/70 mt-1">{esc(s['small'])}</p></div>
+      <div class="rounded-xl border border-matcha/30 bg-white p-4"><p class="font-semibold text-sm">Medium / large / many tattoos</p><p class="text-sm text-sumi/70 mt-1">{esc(s['large'])}</p></div>
+      <div class="rounded-xl border border-ai/30 bg-white p-4"><p class="font-semibold text-sm">Want zero stress?</p><p class="text-sm text-sumi/70 mt-1">{esc(s['private'])}</p></div>
+    </div>
+    <a href="/#check" class="inline-block mt-3 text-sm text-ai underline underline-offset-4">Not sure? Take the 10-second tattoo check →</a>
+  </section>
+
+  <section class="pt-10">
+    <h2 class="font-serif text-2xl">Tattoo-friendly baths in {q}</h2>
+    <div class="mt-4 grid gap-4">{''.join(fac_card(f) for f in facs)}</div>
+  </section>
+
+  <section class="pt-10">
+    <div class="rounded-2xl bg-sumi text-washi p-6">
+      <p class="text-hinoki text-xs tracking-widest uppercase">Stay with a private bath</p>
+      <p class="font-serif text-xl mt-1">Ryokan &amp; hotels with private onsen in {q}</p>
+      <p class="text-washi/70 text-sm mt-2">Filter for "private bath" or "hot spring bath in room" — the most reliable way to soak with any tattoo.</p>
+      <div class="mt-4 flex flex-wrap gap-2 text-sm">
+        <a data-aff="booking" data-q="{search_q}" href="https://www.booking.com/" target="_blank" rel="sponsored noopener" class="px-4 py-2.5 rounded-full bg-hinoki text-sumi font-semibold">Booking.com</a>
+        <a data-aff="agoda" data-q="{search_q}" href="https://www.agoda.com/" target="_blank" rel="sponsored noopener" class="px-4 py-2.5 rounded-full border border-washi/30">Agoda</a>
+        <a data-aff="klook" data-q="{search_q}" href="https://www.klook.com/" target="_blank" rel="sponsored noopener" class="px-4 py-2.5 rounded-full border border-washi/30">Onsen tours (Klook)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pt-10">
+    <h2 class="font-serif text-2xl">Getting there &amp; tips</h2>
+    <p class="mt-3 text-[15px] leading-relaxed text-sumi/85">{esc(c['access'])}</p>
+    <div class="mt-4 grid sm:grid-cols-2 gap-3 text-sm">
+      <a data-link="tattooSticker" data-amazon href="https://www.amazon.com/" target="_blank" rel="sponsored noopener" class="rounded-xl bg-white border border-sumi/10 p-4 hover:border-hinoki">🩹 <strong>Waterproof cover patches</strong><br><span class="text-sumi/60">Bring them from home — hard to find locally.</span></a>
+      <a href="/#etiquette" class="rounded-xl bg-white border border-sumi/10 p-4 hover:border-hinoki">♨️ <strong>Etiquette checklist</strong><br><span class="text-sumi/60">10 rules every first-timer should know.</span></a>
+    </div>
+  </section>
+
+  <section class="pt-10">
+    <h2 class="font-serif text-2xl">FAQ</h2>
+    <div class="mt-4 divide-y divide-sumi/10 rounded-2xl bg-white border border-sumi/10">
+      {''.join(f'<details class="p-4"><summary class="font-semibold cursor-pointer">{esc(qq)}</summary><p class="text-sm text-sumi/75 mt-2 leading-relaxed">{esc(aa)}</p></details>' for qq, aa in c['faq'])}
+    </div>
+  </section>
+
+  <section class="pt-10">
+    <div class="rounded-2xl border border-beni/30 bg-beni/5 p-5">
+      <p class="font-semibold">At the front desk?</p>
+      <p class="text-sm text-sumi/70 mt-1">Open full-screen Japanese cards — "Can I enter with tattoos?", "I'd like a private bath" and more.</p>
+      <a href="/#phrases" class="inline-block mt-3 px-4 py-2 rounded-full bg-beni text-white text-sm font-semibold">Open 日本語 cards</a>
+    </div>
+  </section>
+
+  <section class="pt-10">
+    <h2 class="font-serif text-xl">More area guides</h2>
+    <div class="mt-3 flex flex-wrap gap-2">{others}</div>
+  </section>
+</main>
+"""
+    return HEAD.format(title=esc(c["title"]), meta=esc(c["meta"]), url=url, jsonld=jsonld) + body + FOOT.format(year=date.today().year)
+
+def main():
+    if os.path.exists(OUT): shutil.rmtree(OUT)
+    os.makedirs(os.path.join(OUT, "assets"))
+    shutil.copy(os.path.join(HERE, "config.js"), os.path.join(OUT, "assets", "config.js"))
+    for n in ("tailwind-theme.js", "site.css"):
+        shutil.copy(os.path.join(HERE, n), os.path.join(OUT, "assets", n))
+    with open(os.path.join(OUT, "assets", "data.js"), "w", encoding="utf-8") as fh:
+        fh.write("// 自動生成ファイル（編集は src/facilities.json で）\n")
+        for k in ("AREAS", "TYPES", "FACILITIES"):
+            fh.write(f"const {k} = {json.dumps(data[k], ensure_ascii=False, indent=1)};\n")
+    # home
+    links = "\n".join(
+        f'    <a href="/{a["id"]}/" class="rounded-xl bg-white border border-sumi/10 p-4 hover:border-hinoki"><span class="block font-semibold">{esc(a["label"])}</span>'
+        f'<span class="block text-xs text-sumi/50 mt-1">{sum(1 for f in FAC if f["area"]==a["id"])} places →</span></a>' for a in AREAS)
+    home = open(os.path.join(HERE, "index.template.html"), encoding="utf-8").read()
+    home = home.replace("{{SITE_URL}}", SITE_URL).replace("{{AREA_GUIDE_LINKS}}", links)
+    open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(home)
+    # areas
+    for aid, c in AREAS_CONTENT.items():
+        os.makedirs(os.path.join(OUT, aid))
+        open(os.path.join(OUT, aid, "index.html"), "w", encoding="utf-8").write(area_page(aid, c))
+    # 404, sitemap, robots
+    open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(
+        HEAD.format(title="Page not found", meta="Page not found", url=SITE_URL + "/", jsonld="") +
+        '<main class="max-w-3xl mx-auto px-5 py-24 text-center"><p class="font-serif text-3xl">Page not found</p>'
+        '<a href="/" class="inline-block mt-6 px-5 py-3 rounded-full bg-sumi text-washi">Back to the finder</a></main>' + FOOT.format(year=date.today().year))
+    today = date.today().isoformat()
+    urls = [SITE_URL + "/"] + [f"{SITE_URL}/{aid}/" for aid in AREAS_CONTENT]
+    open(os.path.join(OUT, "sitemap.xml"), "w").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
+    print(f"built {len(urls)} pages -> {os.path.abspath(OUT)}  (SITE_URL={SITE_URL})")
+
+if __name__ == "__main__":
+    main()

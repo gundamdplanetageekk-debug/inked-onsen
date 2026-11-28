@@ -1,0 +1,192 @@
+# エリア別ページの本文（英語）。文章を直したいときはここを編集して build.py を実行。
+AREAS_CONTENT = {
+ "tokyo": {
+  "title": "Tattoo-Friendly Onsen & Sento in Tokyo",
+  "h1": "Tokyo with tattoos: where to bathe",
+  "meta": "The best tattoo-friendly sento and onsen in Tokyo — Asakusa, Ginza, Ueno, Ebisu and more. Tips, etiquette and Japanese phrases for reception.",
+  "hero": "Tokyo is the easiest big city in Japan for tattooed bathers. Hundreds of neighborhood sento (public bathhouses) still operate, and a growing number openly welcome ink.",
+  "intro": [
+    "In Tokyo, think <strong>sento</strong> rather than resort onsen. Neighborhood bathhouses charge a fixed, low admission set by the city, open from mid-afternoon until late at night, and are usually closed one day a week. Large \"super sento\" and spa complexes are the places most likely to have strict no-tattoo rules — the small local baths are generally far more relaxed.",
+    "Some sento use real natural hot spring water (look for the black <em>kuro-yu</em> in Ota ward), so you can still get a genuine onsen experience without leaving the city."
+  ],
+  "strategy": {
+    "small": "Most local sento will not even ask. Cover it anyway if a sign shows a crossed-out tattoo.",
+    "large": "Stick to the explicitly tattoo-friendly sento listed below — they welcome any size.",
+    "private": "Want total privacy? Take a day trip to Hakone for hourly private open-air baths."
+  },
+  "access": "All listings are within easy reach by train or subway. Bring a small towel and soap, or buy/rent them at the counter (most sento sell single-use sets).",
+  "faq": [
+    ("Are tattoos allowed in Tokyo sento?", "Many neighborhood sento allow tattoos, and some explicitly advertise it. Large spa complexes are more likely to ban them. Always look for signs at the entrance and ask staff if unsure."),
+    ("How much does a sento cost in Tokyo?", "Standard sento admission is a fixed price set by the Tokyo government — a few hundred yen. Saunas, towels and toiletries cost extra."),
+    ("Do I need to bring anything?", "A small towel, soap and shampoo. Many sento sell or rent these at the front desk, but cash is still the safest way to pay.")
+  ]
+ },
+ "hakone": {
+  "title": "Tattoo-Friendly Onsen in Hakone (incl. Private Baths)",
+  "h1": "Hakone with tattoos: private baths & welcoming ryokan",
+  "meta": "Where to enjoy Hakone's hot springs with tattoos: hourly private open-air baths, tattoo-friendly ryokan and day-use onsen near Hakone-Yumoto and Gora.",
+  "hero": "Hakone is Tokyo's classic onsen getaway — and one of the best places in Japan to book a private open-air bath by the hour.",
+  "intro": [
+    "Hakone-Yumoto, the gateway town, is roughly 1.5 hours from Shinjuku by the Odakyu Romancecar. From there, buses and the Hakone Tozan Railway reach Gora, Sengokuhara and Lake Ashi.",
+    "Many large Hakone hotels still ban tattoos in their shared baths, so the winning strategy is simple: <strong>book a private bath</strong> — either a day-use private room or a ryokan room with its own open-air tub — or choose one of the few ryokan known to be tattoo-friendly throughout."
+  ],
+  "strategy": {
+    "small": "Some ryokan accept covered small tattoos — confirm by email before booking.",
+    "large": "Book an in-room open-air bath or a kashikiri (private reservable) bath.",
+    "private": "Hakone Yuryo's hourly private rooms are the easiest no-stay option."
+  },
+  "access": "Get a Hakone Freepass if you plan to ride the loop (train, cable car, ropeway, boat). Day-use baths fill up on weekends — reserve private rooms in advance.",
+  "faq": [
+    ("Can I use a public onsen in Hakone with tattoos?", "A few accept tattoos, but many do not. Private baths are the most reliable option in Hakone."),
+    ("What is a kashikiri bath?", "A private bath you reserve for a time slot (often 40–60 minutes) for yourself or your group. Tattoo rules don't apply because nobody else is there."),
+    ("Is Hakone doable as a day trip from Tokyo?", "Yes. Hakone-Yumoto is about 1.5 hours from Shinjuku, so a private day-use bath plus sightseeing fits in one day.")
+  ]
+ },
+ "fuji": {
+  "title": "Tattoo-Friendly Onsen near Mt. Fuji (Kawaguchiko)",
+  "h1": "Mt. Fuji & the Five Lakes with tattoos",
+  "meta": "Soak with a view of Mt. Fuji even with tattoos: Kawaguchiko ryokan with private open-air baths and in-room onsen, plus tips for tattooed travelers.",
+  "hero": "Nothing beats watching Mt. Fuji from your own hot spring tub — and around Lake Kawaguchi, a private bath is the tattoo-proof way to do it.",
+  "intro": [
+    "Kawaguchiko is about two hours from Shinjuku by highway bus. Public day-use onsen around the lakes mostly follow traditional no-tattoo rules, so this is the area where <strong>booking the right room matters most</strong>.",
+    "Look for ryokan rooms with a private open-air bath (<em>rotenburo-tsuki kyakushitsu</em>) or inns with rentable private baths. Many Fuji-view rooms sell out months ahead for autumn leaves and New Year."
+  ],
+  "strategy": {
+    "small": "Some hotels accept covered tattoos in shared baths — but in-room baths remove all doubt.",
+    "large": "Only book rooms with a private open-air bath, or inns with reservable private baths.",
+    "private": "Fuji-view rooms with private baths are the region's signature splurge."
+  },
+  "access": "Highway buses run from Busta Shinjuku to Kawaguchiko Station. Many lakeside ryokan offer shuttles from the station.",
+  "faq": [
+    ("Can I see Mt. Fuji from a private onsen?", "Yes — many lakeside ryokan in Kawaguchiko have rooms with open-air baths facing Mt. Fuji. Request a Fuji-view room when booking."),
+    ("Are public onsen near Mt. Fuji tattoo-friendly?", "Most are not. Choose a private bath or in-room bath to be safe."),
+    ("When is the best time to see Mt. Fuji clearly?", "Winter mornings are usually the clearest. Summer is often hazy or cloudy.")
+  ]
+ },
+ "kyoto": {
+  "title": "Tattoo-Friendly Sento & Onsen in Kyoto",
+  "h1": "Kyoto with tattoos: historic sento & mountain baths",
+  "meta": "Kyoto's best tattoo-friendly bathhouses: Funaoka Onsen, retro sento near Kawaramachi and Kurama's mountain onsen. Tips, access and etiquette.",
+  "hero": "Kyoto's bathing culture lives in its neighborhood sento — many of them beautiful, century-old buildings that welcome tattooed visitors.",
+  "intro": [
+    "Unlike resort towns, central Kyoto has few natural onsen. What it does have is a dense network of historic sento, several revived by young owners who actively welcome travelers. Kyoto is one of the easiest cities in Kansai for bathers with ink.",
+    "For a true hot spring, head north to Kurama, an hour from downtown, where an open-air bath sits among cedar forests — perfect after the Kurama–Kibune hike."
+  ],
+  "strategy": {
+    "small": "Most local sento are relaxed — cover it if you see a no-tattoo sign.",
+    "large": "Funaoka Onsen and the other sento below welcome all sizes.",
+    "private": "Arashiyama ryokan often have in-room baths for a private soak."
+  },
+  "access": "City buses reach Funaoka Onsen (near Kinkaku-ji). For Kurama, take the Eizan Railway from Demachiyanagi Station.",
+  "faq": [
+    ("Is Funaoka Onsen a real onsen?", "Despite the name, it is a sento (public bathhouse) using heated water, not a natural hot spring — but it's one of Kyoto's most beautiful and historic baths."),
+    ("Where can I find a natural hot spring in Kyoto?", "Kurama Onsen in the northern mountains, or ryokan in Arashiyama."),
+    ("Do Kyoto sento take cards?", "Many are cash only. Bring coins and small notes.")
+  ]
+ },
+ "osaka": {
+  "title": "Tattoo-Friendly Onsen & Sento in Osaka",
+  "h1": "Osaka with tattoos: local sento that welcome ink",
+  "meta": "Tattoo-friendly bathing in Osaka: neighborhood sento, a community hot spring, and which big spa parks to avoid. Tips for tattooed travelers.",
+  "hero": "Osaka has a strong neighborhood sento culture and a famously down-to-earth attitude — good news if you have ink.",
+  "intro": [
+    "Natural hot springs are rare in central Osaka, but local sento are everywhere, and many are tattoo-tolerant. The big leisure spa parks are a different story: rules there range from \"cover it up\" to an outright ban.",
+    "<strong>Avoid Spa World</strong> if you have any tattoo — it refuses even covered tattoos. Solaniwa Onsen accepts small tattoos only if they are completely covered."
+  ],
+  "strategy": {
+    "small": "Solaniwa Onsen works if your patches fully hide the tattoo.",
+    "large": "Go local: the sento and community baths below accept all sizes.",
+    "private": "Kyoto, Arima or a ryokan with in-room bath are easy add-ons."
+  },
+  "access": "Irifune Onsen is near Namba; Fureai Onsen Yata is in Higashisumiyoshi ward in south Osaka; Solaniwa is next to Bentencho Station.",
+  "faq": [
+    ("Is Spa World tattoo-friendly?", "No. Spa World bans tattoos, and does not allow tattoo cover patches either."),
+    ("Can I go to Solaniwa Onsen with tattoos?", "Only small tattoos that are fully covered. Visible tattoos are refused."),
+    ("Are Osaka sento tattoo-friendly?", "Many neighborhood sento are relaxed about tattoos. Check for signs at the entrance.")
+  ]
+ },
+ "takayama": {
+  "title": "Tattoo-Friendly Onsen in Takayama & Okuhida",
+  "h1": "Takayama & Okuhida with tattoos",
+  "meta": "Tattoo-friendly hot springs in Takayama town and the Okuhida mountains: forest open-air baths, local bathhouses and ryokan with private baths.",
+  "hero": "Takayama's old town by day, a forest rotenburo in the Northern Alps by night.",
+  "intro": [
+    "Takayama town has local bathhouses that are easy to drop into after exploring the old streets. For a real mountain onsen, the Okuhida hot spring villages (Hirayu, Shin-Hotaka and others) are roughly an hour away by bus.",
+    "Hirayu no Mori, near Hirayu Bus Terminal, is one of the region's standout tattoo-friendly facilities, with many open-air baths spread through the forest. It is a convenient stop on the way to Kamikochi."
+  ],
+  "strategy": {
+    "small": "Many ryokan here allow tattoos only in private baths — ask when booking.",
+    "large": "Hirayu no Mori and the town bathhouses below are your best bets.",
+    "private": "Takayama ryokan with reservable private baths make it effortless."
+  },
+  "access": "Nohi Bus runs from Takayama Bus Center to Hirayu and Shin-Hotaka. Shirakawa-go is also reachable by bus from Takayama.",
+  "faq": [
+    ("Are Takayama ryokan tattoo-friendly?", "Policies vary. Many ban tattoos in shared baths but allow them in private or in-room baths."),
+    ("How far is Okuhida from Takayama?", "About an hour by bus to Hirayu Onsen."),
+    ("Is there an onsen in Shirakawa-go?", "There is a small one, but options are limited — Takayama or Okuhida are better bases for bathing.")
+  ]
+ },
+ "hakuba": {
+  "title": "Tattoo-Friendly Onsen in Hakuba & Nozawa Onsen",
+  "h1": "Hakuba & Nozawa with tattoos: après-ski soaking",
+  "meta": "Tattoo-friendly onsen for skiers in Hakuba and Nozawa Onsen: Happo no Yu, Mimizuku no Yu and Nozawa's 13 free village baths. Tips and etiquette.",
+  "hero": "Japan's powder capital is also one of its friendliest onsen regions for tattooed skiers and snowboarders.",
+  "intro": [
+    "Hakuba Happo has local public onsen that accept tattoos, including Happo no Yu and Mimizuku no Yu with mountain views from the outdoor baths.",
+    "In <strong>Nozawa Onsen</strong>, the 13 <em>soto-yu</em> (village bathhouses) are free, maintained by locals, and generally tattoo-tolerant. They are simple, very hot, and part of daily village life — be quiet, respectful and leave a small donation."
+  ],
+  "strategy": {
+    "small": "Hotel and lodge baths vary — check, or just use the public baths.",
+    "large": "Happo no Yu, Mimizuku no Yu and Nozawa's soto-yu welcome you.",
+    "private": "Many Hakuba chalets and lodges have private onsen tubs."
+  },
+  "access": "Hakuba is reachable by express bus from Nagano Station. Nozawa Onsen is roughly 25 minutes by bus from Iiyama Station (Hokuriku Shinkansen).",
+  "faq": [
+    ("Are Nozawa Onsen's public baths free?", "Yes, the soto-yu are free to use. A small donation box is provided — please contribute."),
+    ("Do I need to bring a towel to Nozawa soto-yu?", "Yes. There are no towels, soap or lockers — bring your own and keep valuables to a minimum."),
+    ("Can I pay by card at Hakuba onsen?", "Happo no Yu and Mimizuku no Yu accept cashless payments, but carry cash for smaller baths.")
+  ]
+ },
+ "beppu": {
+  "title": "Tattoo-Friendly Onsen in Beppu & Yufuin",
+  "h1": "Beppu & Yufuin: Japan's easiest onsen trip with tattoos",
+  "meta": "Beppu and Yufuin are among the most tattoo-friendly onsen areas in Japan: historic public baths, sand baths, steam baths and private family baths.",
+  "hero": "Beppu is Japan's hot spring capital — and its many cheap public baths are remarkably relaxed about tattoos.",
+  "intro": [
+    "Beppu produces an enormous volume of hot spring water and has many public bathhouses run for locals. Several are officially listed as tattoo-friendly by Oita's tourism office, including historic Takegawara Onsen with its indoor sand bath.",
+    "Neighboring <strong>Yufuin</strong> is quieter and more upmarket, famous for <em>kashikiri</em> (private reservable) baths. Many ryokan include them free — the perfect tattoo-proof soak with views of Mt. Yufu."
+  ],
+  "strategy": {
+    "small": "Almost anywhere in Beppu works — the public baths rarely mind.",
+    "large": "Takegawara, Hyotan and Tanoyu are all listed as tattoo-friendly.",
+    "private": "Yufuin ryokan with kashikiri baths — often free for guests."
+  },
+  "access": "Beppu is about 2 hours from Hakata (Fukuoka) by limited express train. Yufuin is around an hour from Beppu by bus.",
+  "faq": [
+    ("Is Beppu tattoo-friendly?", "Beppu is one of the most tattoo-friendly onsen areas in Japan, especially its public bathhouses. Private resorts set their own rules."),
+    ("What is a sand bath?", "You lie down and are buried in naturally heated sand, then rinse off in the onsen. Takegawara Onsen and Hyotan Onsen both offer this."),
+    ("Yufuin or Beppu?", "Beppu for variety and public baths; Yufuin for scenery, cafes and private ryokan baths. They pair well in 2–3 days.")
+  ]
+ },
+ "hokkaido": {
+  "title": "Tattoo-Friendly Onsen near Sapporo & Noboribetsu",
+  "h1": "Sapporo, Jozankei & Noboribetsu with tattoos",
+  "meta": "Tattoo-friendly hot springs in Hokkaido: Hoheikyo Onsen in Jozankei and private-bath ryokan in Noboribetsu. Snowy open-air baths without the worry.",
+  "hero": "Snow falling on a steaming outdoor bath is Hokkaido's signature experience — here's how to get it with tattoos.",
+  "intro": [
+    "Jozankei, about an hour from Sapporo, is home to Hoheikyo Onsen, a day-use onsen with one of the largest open-air baths in Japan and a reputation for welcoming tattooed bathers.",
+    "Noboribetsu, Hokkaido's most famous onsen town, is dominated by large hotels that often ban tattoos in shared baths. Your best move is a <strong>room with a private open-air bath</strong>, so you can enjoy the sulfur-rich water on your own terms."
+  ],
+  "strategy": {
+    "small": "Some big hotels accept covered tattoos — check the latest policy first.",
+    "large": "Hoheikyo for day trips; private-bath rooms in Noboribetsu.",
+    "private": "Book an in-room open-air bath in Noboribetsu or Jozankei."
+  },
+  "access": "Buses run from Sapporo Station to Jozankei. Noboribetsu Station is about 70–80 minutes from Sapporo by limited express, then a short bus ride to the onsen town.",
+  "faq": [
+    ("Is Noboribetsu tattoo-friendly?", "Many large hotels in Noboribetsu restrict tattoos. Rooms with private open-air baths are the safest option."),
+    ("How do I get to Hoheikyo Onsen?", "Take a bus from Sapporo to Jozankei (about an hour). Hoheikyo is at the far end of the Jozankei area."),
+    ("When is the best time for Hokkaido onsen?", "Winter (December–March) for snowy open-air baths; autumn for colorful leaves.")
+  ]
+ }
+}
