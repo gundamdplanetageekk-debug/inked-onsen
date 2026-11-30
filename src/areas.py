@@ -96,18 +96,20 @@ AREAS_CONTENT = {
   "hero": "Osaka has a strong neighborhood sento culture and a famously down-to-earth attitude — good news if you have ink.",
   "intro": [
     "Natural hot springs are rare in central Osaka, but local sento are everywhere, and many are tattoo-tolerant. The big leisure spa parks are a different story: rules there range from \"cover it up\" to an outright ban.",
-    "<strong>Avoid Spa World</strong> if you have any tattoo — it refuses even covered tattoos. Solaniwa Onsen accepts small tattoos only if they are completely covered."
+    "Sento such as Healthy Onsen Tateba (near Namba) and Utopia Shiratama Onsen (near Kyobashi) state on their own websites that tattooed guests are welcome.",
+    "<strong>Avoid Spa World</strong> if you have any tattoo — it refuses even covered tattoos. Solaniwa Onsen accepts tattoos only if they are completely covered with its own stickers, sold on site."
   ],
   "strategy": {
-    "small": "Solaniwa Onsen works if your patches fully hide the tattoo.",
+    "small": "Solaniwa Onsen works if its on-site stickers fully hide the tattoo.",
     "large": "Go local: the sento and community baths below accept all sizes.",
     "private": "Kyoto, Arima or a ryokan with in-room bath are easy add-ons."
   },
-  "access": "Irifune Onsen is near Namba; Fureai Onsen Yata is in Higashisumiyoshi ward in south Osaka; Solaniwa is next to Bentencho Station.",
+  "access": "Healthy Onsen Tateba is about 10 minutes on foot from JR Namba; Irifune Onsen is in Nishinari, south of Namba; Utopia Shiratama is a short walk from Kyobashi; Fureai Onsen Yata is in Higashisumiyoshi ward in south Osaka; Solaniwa is next to Bentencho Station.",
   "faq": [
     ("Is Spa World tattoo-friendly?", "No. Spa World bans tattoos, and does not allow tattoo cover patches either."),
-    ("Can I go to Solaniwa Onsen with tattoos?", "Only small tattoos that are fully covered. Visible tattoos are refused."),
-    ("Are Osaka sento tattoo-friendly?", "Many neighborhood sento are relaxed about tattoos. Check for signs at the entrance.")
+    ("Can I go to Solaniwa Onsen with tattoos?", "Only if the tattoo is completely covered with Solaniwa's own cover stickers, which are sold on site. Visible tattoos are refused."),
+    ("Are Osaka sento tattoo-friendly?", "Many neighborhood sento are relaxed about tattoos. Check for signs at the entrance."),
+    ("How much does a sento cost in Osaka?", "Osaka Prefecture caps regular sento admission at ¥600 for adults (since April 2025). Saunas, towels and soap usually cost extra.")
   ]
  },
  "takayama": {
@@ -180,21 +182,24 @@ AREAS_CONTENT = {
   "transport": ('Hokkaido rail passes & Noboribetsu tours', 'Hokkaido rail pass'),
   "title": "Tattoo-Friendly Onsen near Sapporo & Noboribetsu",
   "h1": "Sapporo, Jozankei & Noboribetsu with tattoos",
-  "meta": "Tattoo-friendly hot springs in Hokkaido: Hoheikyo Onsen in Jozankei and private-bath ryokan in Noboribetsu. Snowy open-air baths without the worry.",
+  "meta": "Tattoo-friendly hot springs in Hokkaido: Hoheikyo Onsen in Jozankei, a sticker-OK onsen ryokan in central Sapporo and private-bath rooms in Noboribetsu. Access tips included.",
   "hero": "Snow falling on a steaming outdoor bath is Hokkaido's signature experience — here's how to get it with tattoos.",
   "intro": [
     "Jozankei, about an hour from Sapporo, is home to Hoheikyo Onsen, a day-use onsen with one of the largest open-air baths in Japan and a reputation for welcoming tattooed bathers.",
-    "Noboribetsu, Hokkaido's most famous onsen town, is dominated by large hotels that often ban tattoos in shared baths. Your best move is a <strong>room with a private open-air bath</strong>, so you can enjoy the sulfur-rich water on your own terms."
+    "Be aware that several other Jozankei hotels and day-use baths state that they refuse tattooed bathers, so don't assume the whole town is relaxed — check each place before you go.",
+    "In central Sapporo, Onsen Ryokan Yuen Sapporo lets overnight guests use its open-air bath if tattoos are covered with stickers sold at reception — handy if you only have a night in the city.",
+    "Noboribetsu, Hokkaido's most famous onsen town, is dominated by large hotels that often ban tattoos in shared baths, and few publish a clear policy. Your best move is a <strong>room with a private open-air bath</strong>, so you can enjoy the sulfur-rich water on your own terms."
   ],
   "strategy": {
-    "small": "Some big hotels accept covered tattoos — check the latest policy first.",
+    "small": "Yuen Sapporo accepts covered tattoos; elsewhere check the latest policy first.",
     "large": "Hoheikyo for day trips; private-bath rooms in Noboribetsu.",
     "private": "Book an in-room open-air bath in Noboribetsu or Jozankei."
   },
-  "access": "Buses run from Sapporo Station to Jozankei. Noboribetsu Station is about 70–80 minutes from Sapporo by limited express, then a short bus ride to the onsen town.",
+  "access": "Jozankei: the reservation-only Kappa Liner bus runs from near Sapporo Station in about an hour, or take the Namboku subway to Makomanai and a Jotetsu bus (about 70 minutes in total; some buses continue to Hoheikyo Onsen). Noboribetsu: JR limited express from Sapporo to Noboribetsu Station takes about 70 minutes, then a Donan bus to the onsen town takes about 20 minutes; direct highway buses from Sapporo take around 80 minutes. From New Chitose Airport, change at Minami-Chitose for the limited express (about 70 minutes to Noboribetsu Station in total). Bus services have been reduced in recent years, so check current timetables before you travel.",
   "faq": [
     ("Is Noboribetsu tattoo-friendly?", "Many large hotels in Noboribetsu restrict tattoos. Rooms with private open-air baths are the safest option."),
-    ("How do I get to Hoheikyo Onsen?", "Take a bus from Sapporo to Jozankei (about an hour). Hoheikyo is at the far end of the Jozankei area."),
+    ("How do I get to Hoheikyo Onsen?", "Take the subway to Makomanai and a Jotetsu bus bound for Jozankei — some services run on to Hoheikyo Onsen at the far end of the area. Hoheikyo's own free shuttle has been suspended, so check before relying on it."),
+    ("Are all Jozankei onsen tattoo-friendly?", "No. Several Jozankei hotels and day-use baths say they refuse tattoos. Hoheikyo Onsen is the well-known exception; otherwise book a room or private bath and confirm with the property."),
     ("When is the best time for Hokkaido onsen?", "Winter (December–March) for snowy open-air baths; autumn for colorful leaves.")
   ]
  }

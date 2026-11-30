@@ -113,4 +113,44 @@ GUIDES = [
   ],
   "areas": ["tokyo", "kyoto", "hakuba"],
  },
+ {
+  "slug": "sento-vs-onsen-vs-super-sento",
+  "emoji": "♨️",
+  "title": "Sento vs Onsen vs Super Sento: What's the Difference?",
+  "h1": "Sento vs onsen vs super sento: what's the difference?",
+  "meta": "Japan's three main kinds of public bath explained: neighborhood sento, natural hot spring onsen and big super sento. Prices, what to expect, and which is easiest with tattoos.",
+  "lead": "Signs for 銭湯, 温泉 and スーパー銭湯 all point to a hot bath, but they are not the same thing. Knowing the difference tells you what you'll pay, what the water is, and — if you have tattoos — how likely you are to be welcomed.",
+  "body": [
+   ("Onsen (温泉): the water is the point",
+    "<p>In Japan, \"onsen\" has a legal meaning. Under the Hot Springs Act of 1948, water (or steam or gas) from underground counts as an onsen if it is at least 25°C at the source, <em>or</em> contains at least one of a list of designated minerals and other substances in a set amount. So an onsen is defined by its water, not by the building.</p>"
+    "<p>That water can be found in many settings: a tiny wooden bathhouse in a hot spring village, an outdoor pool in the mountains, a ryokan's indoor bath or a big resort hotel. Onsen towns such as Beppu, Noboribetsu or Hakone exist because of their springs, and many visitors travel specifically to try a particular water type — sulfur, iron-rich, alkaline and so on.</p>"
+    "<p>Prices and rules vary hugely, because each onsen sets its own. That includes tattoo policies: some village bathhouses and day-use onsen are relaxed, while many hotels and ryokan restrict tattoos in their shared baths.</p>"),
+   ("Sento (銭湯): the neighborhood public bath",
+    "<p>A sento is a local public bathhouse, originally built so that people without a bath at home could wash every day. Many are small, family-run and decades old, with tiled murals (often of Mt. Fuji), a shoe locker at the entrance and a counter where you pay.</p>"
+    "<p>Most sento use heated tap or well water rather than a natural hot spring, although some — especially a number in Tokyo and Osaka — do draw genuine hot spring water and put \"温泉\" in their name. Kyoto's famous Funaoka Onsen, for example, is actually a sento.</p>"
+    "<p>Because they are classed as everyday public baths, admission at a regular sento is capped by each prefecture. In Tokyo the adult maximum rose to <strong>¥600 from August 2026</strong>, and Osaka's maximum has also been ¥600 since April 2025. Saunas, towels, shampoo and soap usually cost a little extra, and many sento only take cash.</p>"),
+   ("Super sento (スーパー銭湯): the bathing theme park",
+    "<p>A super sento is a large, modern bathing complex. Expect many different baths (indoor, outdoor, jet, electric, carbonated, sometimes natural hot spring), several saunas, a restaurant, relaxation lounges and massage services. Some, like the big Edo-themed spa parks, are a day out in their own right.</p>"
+    "<p>They are not covered by the sento price cap, so admission is higher, and there are often extra fees for towels, robes or weekend visits. Many are run by companies with standard rules, and those rules frequently include a tattoo ban or a \"cover it completely\" requirement.</p>"),
+   ("Which is easiest if you have tattoos?",
+    "<p>As a rough guide:</p>"
+    "<ul class='list-disc pl-5 space-y-2'>"
+    "<li><strong>Neighborhood sento</strong> are often the most relaxed. Several state on their own websites that tattoos are fine because they are ordinary public baths. Our <a href='/tokyo/' class='text-ai underline'>Tokyo</a>, <a href='/kyoto/' class='text-ai underline'>Kyoto</a> and <a href='/osaka/' class='text-ai underline'>Osaka</a> pages list sento that welcome tattoos.</li>"
+    "<li><strong>Onsen</strong> depend entirely on the facility. Public bathhouses in onsen towns like <a href='/beppu/' class='text-ai underline'>Beppu</a> tend to be easier than big hotels. If the policy is strict, a private bath gets around it — see our <a href='/guides/private-onsen-kashikiri/' class='text-ai underline'>kashikiri guide</a>.</li>"
+    "<li><strong>Super sento</strong> are the most likely to say no. Some accept small tattoos hidden under their own cover stickers; others ban even covered tattoos. Osaka's Spa World, for example, refuses all tattoos, while nearby Solaniwa Onsen accepts them only when fully covered. Read our <a href='/guides/tattoo-cover-stickers-onsen/' class='text-ai underline'>cover sticker guide</a> before relying on one.</li>"
+    "</ul>"
+    "<p>Whatever the type, look for a sign at the entrance and ask before you pay. A polite question at the counter avoids an awkward moment later — our <a href='/#phrases' class='text-ai underline'>Japanese phrase cards</a> include \"Is it OK to bathe with tattoos?\"</p>"),
+   ("What to bring to each",
+    "<p><strong>Sento:</strong> a small towel, soap and shampoo, and coins or small notes. If you forget, most sento sell or rent towels and single-use toiletries at the counter.</p>"
+    "<p><strong>Super sento:</strong> very little — towels and toiletries are usually provided or available as a set, and many have lockers and card or cashless payment. Budget for a longer visit.</p>"
+    "<p><strong>Onsen:</strong> depends on the place. Free village bathhouses may have no towels, soap or lockers at all, while ryokan provide everything. Check before you go.</p>"
+    "<p>The etiquette is the same everywhere: wash before you get in, keep your towel out of the water, no swimsuits and no photos. New to it all? Start with our <a href='/guides/onsen-etiquette-first-timers/' class='text-ai underline'>first-timer etiquette guide</a>.</p>"),
+  ],
+  "faq": [
+   ("Is a sento the same as an onsen?", "Not necessarily. An onsen uses natural hot spring water that meets the legal definition; most sento use heated ordinary water, though some sento do use real hot spring water."),
+   ("How much does a sento cost?", "Regular sento prices are capped by each prefecture. In Tokyo the adult maximum is ¥600 (from August 2026); Osaka's is also ¥600. Saunas and towels usually cost extra."),
+   ("Are super sento tattoo-friendly?", "Often not. Many ban tattoos or require them to be fully covered. Check the facility's own website or ask at reception before paying."),
+  ],
+  "areas": ["tokyo", "osaka", "kyoto"],
+ },
 ]

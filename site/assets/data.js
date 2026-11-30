@@ -177,9 +177,9 @@ const FACILITIES = [
   "name_en": "Konansou",
   "name_ja": "湖南荘",
   "place": "Lake Kawaguchi",
-  "url": null,
+  "url": "https://www.konansou.com/",
   "maps": "湖南荘 河口湖",
-  "note": "Lakeside ryokan with Mt. Fuji views, rooms with open-air baths and 3 rentable private baths.",
+  "note": "Lakeside ryokan with Mt. Fuji views, rooms with open-air baths and 3 private baths for overnight guests. No official tattoo policy for the shared baths — use the private options and confirm at the desk. Closed for maintenance on some dates (e.g. Dec 7–11, 2026).",
   "bookable": true
  },
  {
@@ -190,9 +190,9 @@ const FACILITIES = [
   "name_en": "Fuji Lake Hotel",
   "name_ja": "富士レークホテル",
   "place": "Lake Kawaguchi",
-  "url": null,
+  "url": "https://www.fujilake.co.jp/",
   "maps": "富士レークホテル",
-  "note": "Classic lakefront hotel with Fuji-view rooms featuring open-air baths, plus private hot spring baths.",
+  "note": "Classic lakefront hotel with Fuji-view rooms featuring open-air baths, plus two private hot spring baths for overnight guests, booked at the front desk on the day. Confirm the tattoo policy at the desk.",
   "bookable": true
  },
  {
@@ -205,8 +205,20 @@ const FACILITIES = [
   "place": "Lake Kawaguchi",
   "url": "https://www.ubuya.co.jp/",
   "maps": "うぶや 河口湖",
-  "note": "Iconic luxury inn. Tattoos not allowed in the public bath, but fine in rooms with an in-room private onsen — book one of those room types.",
+  "note": "Iconic luxury inn. Tattoos are generally not allowed in the large bath (small ones that fit under two 10×10 cm cover stickers may be accepted — ask at the desk). Book a room with its own open-air bath for a worry-free soak.",
   "bookable": true
+ },
+ {
+  "id": "yoshinoike",
+  "area": "fuji",
+  "type": "fully_allowed",
+  "kind": "Day-use onsen",
+  "name_en": "Yoshinoike Onsen",
+  "name_ja": "葭之池温泉",
+  "place": "Fujiyoshida",
+  "url": null,
+  "maps": "葭之池温泉 富士吉田市",
+  "note": "Family-run hot spring dating back to the 1850s, a minute from Yoshiikeonsenmae Station on the Fujikyu Line. Yamanashi's official tourism site describes it as long tattoo-friendly; there's a tatami lounge serving local Yoshida udon."
  },
  {
   "id": "funaoka",
@@ -262,11 +274,11 @@ const FACILITIES = [
   "type": "fully_allowed",
   "kind": "Onsen sento",
   "name_en": "Fureai Onsen Yata",
-  "name_ja": "ふれあい温泉 矢田",
+  "name_ja": "ふれ愛温泉 矢田",
   "place": "Higashisumiyoshi",
   "url": null,
-  "maps": "ふれあい温泉 矢田",
-  "note": "Community bathhouse with real hot spring water, run under a human-rights foundation that explicitly welcomes everyone."
+  "maps": "ふれ愛温泉矢田 東住吉区矢田6-3-16",
+  "note": "Community bathhouse with real hot spring water in south Osaka. Recent visitor reports say tattooed bathers are admitted, but there is no official written policy — confirm at the desk."
  },
  {
   "id": "irifune",
@@ -274,11 +286,11 @@ const FACILITIES = [
   "type": "fully_allowed",
   "kind": "Sento",
   "name_en": "Irifune Onsen",
-  "name_ja": "入舟温泉",
-  "place": "Sakuragawa, Naniwa",
+  "name_ja": "入船温泉",
+  "place": "Haginochaya, Nishinari",
   "url": null,
-  "maps": "入舟温泉 浪速区桜川2-14-19",
-  "note": "Homely neighborhood sento near Namba. A taste of everyday Osaka bath culture, no cover-ups needed."
+  "maps": "入船温泉 西成区萩之茶屋1-6-3",
+  "note": "Old-school neighborhood sento in Nishinari, south of Namba. Tattoo-friendly according to multiple 2025–26 listings; confirm at the desk."
  },
  {
   "id": "solaniwa",
@@ -290,7 +302,31 @@ const FACILITIES = [
   "place": "Bentencho",
   "url": null,
   "maps": "空庭温泉 OSAKA BAY TOWER",
-  "note": "Huge Edo-style garden onsen. Small tattoos are OK only if fully covered; visible tattoos are refused. (Note: nearby Spa World bans tattoos AND cover stickers.)"
+  "note": "Huge Edo-style garden onsen. Tattoos are accepted only if completely covered with Solaniwa's own cover stickers, sold on site (no limit on the number). Visible tattoos are refused. (Nearby Spa World bans tattoos, including covered ones.)"
+ },
+ {
+  "id": "tateba",
+  "area": "osaka",
+  "type": "fully_allowed",
+  "kind": "Sento",
+  "name_en": "Healthy Onsen Tateba",
+  "name_ja": "ヘルシー温泉タテバ",
+  "place": "Sakuragawa, Naniwa",
+  "url": "https://tateba.com/",
+  "maps": "ヘルシー温泉タテバ 浪速区桜川2-14-19",
+  "note": "Sento with saunas about 10 minutes' walk from JR Namba and Sakuragawa stations. Its official FAQ says guests with tattoos are welcome. Check the price list on arrival."
+ },
+ {
+  "id": "utopia-shiratama",
+  "area": "osaka",
+  "type": "fully_allowed",
+  "kind": "Sento",
+  "name_en": "Utopia Shiratama Onsen",
+  "name_ja": "ユートピア白玉温泉",
+  "place": "Gamo, Joto-ku (near Kyobashi)",
+  "url": "https://utopia-shiratama.com/",
+  "maps": "ユートピア白玉温泉 城東区蒲生2-7-36",
+  "note": "Popular community sento about 10 minutes' walk from Kyobashi. Its official FAQ says tattoos are no problem because it is an ordinary public bath."
  },
  {
   "id": "hirayu-no-mori",
@@ -447,7 +483,7 @@ const FACILITIES = [
   "name_en": "Hoheikyo Onsen",
   "name_ja": "豊平峡温泉",
   "place": "Jozankei, Sapporo",
-  "url": "https://www.hoheikyo.co.jp/",
+  "url": "https://hoheikyo.co.jp/",
   "maps": "豊平峡温泉",
   "note": "One of Japan's largest open-air baths, ~1 hr from Sapporo. Stunning in snowfall. Also known for its Indian curry restaurant."
  },
@@ -459,9 +495,22 @@ const FACILITIES = [
   "name_en": "Noboribetsu Onsen Takinoya",
   "name_ja": "登別温泉 滝乃家",
   "place": "Noboribetsu",
-  "url": null,
+  "url": "http://www.takinoya.co.jp/",
   "maps": "滝乃家 登別",
-  "note": "Book a room with a private open-air bath with source-flowing water — the zero-worry way to experience Noboribetsu with any tattoo size.",
+  "note": "Book a room with a private open-air bath for a zero-worry soak in Noboribetsu's mineral-rich water. No published tattoo policy for the shared baths — confirm at the desk.",
+  "bookable": true
+ },
+ {
+  "id": "yuen-sapporo",
+  "area": "hokkaido",
+  "type": "sticker_ok",
+  "kind": "Onsen ryokan",
+  "name_en": "Onsen Ryokan Yuen Sapporo",
+  "name_ja": "温泉旅館 由縁 札幌",
+  "place": "Kita 1-jo Nishi 7, Chuo-ku",
+  "url": "https://www.uds-hotels.com/en/yuen/sapporo/",
+  "maps": "温泉旅館 由縁 札幌",
+  "note": "Ryokan-style hotel in central Sapporo with an open-air hot spring bath for overnight guests. Its official Q&A says tattoos are fine if covered with stickers, which are sold at reception.",
   "bookable": true
  }
 ];
