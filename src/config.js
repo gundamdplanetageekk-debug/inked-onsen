@@ -49,10 +49,14 @@ const withParam = (url, key, val) => {
 const cjWrap = (advertiser, target) => CONFIG.CJ_AD[advertiser]
   ? `${CONFIG.CJ_DOMAIN}/click-${CONFIG.CJ_PID}-${CONFIG.CJ_AD[advertiser]}?url=${encodeURIComponent(target)}`
   : target;
-const bookingUrl = (q) => cjWrap('booking',
-  `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(q + ' private onsen')}`);
-const hotelUrl = (name) => cjWrap('booking',
-  `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(name)}`);
+// 宿泊リンクの送り先：Booking.com の Ad ID が入るまでは Agoda に自動で振り替える
+const STAY_PARTNER = CONFIG.CJ_AD.booking ? 'booking' : 'agoda';
+const bookingUrl = (q) => STAY_PARTNER === 'booking'
+  ? cjWrap('booking', `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(q + ' private onsen')}`)
+  : cjWrap('agoda', `https://www.agoda.com/search?textToSearch=${encodeURIComponent(q)}`);
+const hotelUrl = (name) => STAY_PARTNER === 'booking'
+  ? cjWrap('booking', `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(name)}`)
+  : cjWrap('agoda', `https://www.agoda.com/search?textToSearch=${encodeURIComponent(name)}`);
 const agodaUrl = (q) => cjWrap('agoda',
   `https://www.agoda.com/search?textToSearch=${encodeURIComponent(q)}`);
 // Klook はアフィリエイト用リダイレクト経由で計測
@@ -75,6 +79,8 @@ function applyAffiliateLinks(root = document) {
     const url = CONFIG.LINKS[a.dataset.link];
     if (url) a.href = a.hasAttribute('data-amazon') ? amazonUrl(url) : (url.includes('klook.com') ? klookWrap(url) : url);
   });
+  // Booking.com 専用ボタンは、承認（Ad ID設定）までは非表示
+  if (!CONFIG.CJ_AD.booking) root.querySelectorAll('[data-only="booking"]').forEach(e => e.style.display = 'none');
   root.querySelectorAll('[data-verified]').forEach(e => e.textContent = CONFIG.LAST_VERIFIED);
   root.querySelectorAll('[data-sitename]').forEach(e => e.textContent = CONFIG.SITE_NAME);
 }
