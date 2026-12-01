@@ -20,6 +20,7 @@ esc = html.escape
 HEAD = """<!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="google-site-verification" content="b9c7XRA2JWBz0IXNcKzrsfeB9pHUiMDdmmQXeKGnfag" />
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{title} | Inked Onsen Japan</title>
