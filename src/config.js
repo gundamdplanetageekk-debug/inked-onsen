@@ -8,10 +8,14 @@ const CONFIG = {
   // Gumroad商品ができたら true にして gumroadDatabase のURLを設定
   SHOW_GUMROAD: false,
 
-  // Booking.com アフィリエイトID（aid）。未取得なら空文字のままで通常リンクになります
-  BOOKING_AID: '',
-  // Agoda のサイトID（cid）
-  AGODA_CID: '',
+  // CJ (Commission Junction) — Booking.com APAC / Agoda はCJ経由で計測
+  CJ_PID: '101947243',            // Inked Onsen のプロパティID
+  CJ_DOMAIN: 'https://www.tkqlhce.com',
+  // 広告主ごとのリンクID（Ad ID）。空なら通常リンク（収益なし）になります
+  CJ_AD: {
+    agoda: '17374359',            // Agoda（ディープリンク ?url= を付与）
+    booking: ''                   // Booking.com APAC 承認後にAd IDを入れる
+  },
   // Klook アフィリエイトID（aid）
   KLOOK_AID: '145406',   // 白馬スノーコンパスと同じKlookアカウント
   // Amazon アソシエイトタグ（例: yourtag-20）
@@ -41,12 +45,16 @@ const withParam = (url, key, val) => {
   if (!val) return url;
   const u = new URL(url); u.searchParams.set(key, val); return u.toString();
 };
-const bookingUrl = (q) => withParam(
-  `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(q + ' private onsen')}`, 'aid', CONFIG.BOOKING_AID);
-const hotelUrl = (name) => withParam(
-  `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(name)}`, 'aid', CONFIG.BOOKING_AID);
-const agodaUrl = (q) => withParam(
-  `https://www.agoda.com/search?textToSearch=${encodeURIComponent(q)}`, 'cid', CONFIG.AGODA_CID);
+// CJ のディープリンク: Ad IDが設定されていればCJ経由、なければ通常リンク
+const cjWrap = (advertiser, target) => CONFIG.CJ_AD[advertiser]
+  ? `${CONFIG.CJ_DOMAIN}/click-${CONFIG.CJ_PID}-${CONFIG.CJ_AD[advertiser]}?url=${encodeURIComponent(target)}`
+  : target;
+const bookingUrl = (q) => cjWrap('booking',
+  `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(q + ' private onsen')}`);
+const hotelUrl = (name) => cjWrap('booking',
+  `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(name)}`);
+const agodaUrl = (q) => cjWrap('agoda',
+  `https://www.agoda.com/search?textToSearch=${encodeURIComponent(q)}`);
 // Klook はアフィリエイト用リダイレクト経由で計測
 const klookWrap = (url) => CONFIG.KLOOK_AID
   ? `https://affiliate.klook.com/redirect?aid=${CONFIG.KLOOK_AID}&k_site=${encodeURIComponent(url)}` : url;
