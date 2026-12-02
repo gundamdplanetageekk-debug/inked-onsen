@@ -34,12 +34,12 @@ AREAS_CONTENT = {
   ],
   "strategy": {
     "small": "Some ryokan accept covered small tattoos — confirm by email before booking.",
-    "large": "Book an in-room open-air bath or a kashikiri (private reservable) bath.",
-    "private": "Hakone Yuryo's hourly private rooms are the easiest no-stay option."
+    "large": "Hakone Yuryo (no tattoo restrictions since April 2025), or an in-room / kashikiri bath.",
+    "private": "Hakone Yuryo's private bath rooms (2-hour minimum) are the easiest no-stay option."
   },
   "access": "Get a Hakone Freepass if you plan to ride the loop (train, cable car, ropeway, boat). Day-use baths fill up on weekends — reserve private rooms in advance.",
   "faq": [
-    ("Can I use a public onsen in Hakone with tattoos?", "A few accept tattoos, but many do not. Private baths are the most reliable option in Hakone."),
+    ("Can I use a public onsen in Hakone with tattoos?", "A few accept tattoos — Hakone Yuryo, for example, lifted its tattoo restrictions in April 2025 — but many hotels and baths still do not. Private baths remain the most reliable option in Hakone."),
     ("What is a kashikiri bath?", "A private bath you reserve for a time slot (often 40–60 minutes) for yourself or your group. Tattoo rules don't apply because nobody else is there."),
     ("Is Hakone doable as a day trip from Tokyo?", "Yes. Hakone-Yumoto is about 1.5 hours from Shinjuku, so a private day-use bath plus sightseeing fits in one day.")
   ]
@@ -138,22 +138,26 @@ AREAS_CONTENT = {
   "transport": ('Hakuba transfers & ski rentals', 'Hakuba transfer'),
   "title": "Tattoo-Friendly Onsen in Hakuba & Nozawa Onsen",
   "h1": "Hakuba & Nozawa with tattoos: après-ski soaking",
-  "meta": "Tattoo-friendly onsen for skiers in Hakuba and Nozawa Onsen: Happo no Yu, Mimizuku no Yu and Nozawa's 13 free village baths. Tips and etiquette.",
+  "meta": "Tattoo-friendly onsen for skiers in Hakuba and Nozawa Onsen: Happo no Yu, Mimizuku no Yu, a tattoo-friendly Happo ryokan and Nozawa's 13 free village baths. Prices, access and etiquette.",
   "hero": "Japan's powder capital is also one of its friendliest onsen regions for tattooed skiers and snowboarders.",
   "intro": [
-    "Hakuba Happo has local public onsen that accept tattoos, including Happo no Yu and Mimizuku no Yu with mountain views from the outdoor baths.",
+    "Hakuba Happo has local public onsen that are known for accepting tattoos. <strong>Happo no Yu</strong> sits right by Happo Bus Terminal, about 5 minutes by bus from JR Hakuba Station, so you can soak straight off the slopes; <strong>Mimizuku no Yu</strong> has an outdoor bath facing the Northern Alps.",
+    "The water in Hakuba Happo is strongly alkaline and feels silky on the skin, which is why it is promoted as a \"bihada\" (beautiful skin) spring. It's gentle, but very alkaline water can dry sensitive skin, so moisturise afterwards.",
+    "If you'd rather stay where the bath is relaxed, family-run <strong>Shirouma-so</strong> in Happo describes its hot spring bath as tattoo friendly on its official site and lets you reserve it for private use. Bigger resort hotels set their own rules — some accept only small tattoos — so check before booking.",
     "In <strong>Nozawa Onsen</strong>, the 13 <em>soto-yu</em> (village bathhouses) are free, maintained by locals, and generally tattoo-tolerant. They are simple, very hot, and part of daily village life — be quiet, respectful and leave a small donation."
   ],
   "strategy": {
-    "small": "Hotel and lodge baths vary — check, or just use the public baths.",
-    "large": "Happo no Yu, Mimizuku no Yu and Nozawa's soto-yu welcome you.",
-    "private": "Many Hakuba chalets and lodges have private onsen tubs."
+    "small": "Hotel and lodge baths vary — some accept tattoos you can hide under one hand. Check, or use the public baths.",
+    "large": "Happo no Yu, Mimizuku no Yu, Shirouma-so and Nozawa's soto-yu are your best bets.",
+    "private": "Reserve Shirouma-so's bath for private use, or book a lodge or hotel with a private onsen."
   },
-  "access": "Hakuba is reachable by express bus from Nagano Station. Nozawa Onsen is roughly 25 minutes by bus from Iiyama Station (Hokuriku Shinkansen).",
+  "access": "Hakuba is reachable by express bus from Nagano Station (Hokuriku Shinkansen), or by JR Oito Line to Hakuba Station; local buses run from Hakuba Station to Happo Bus Terminal in about 5 minutes. Nozawa Onsen is roughly 25 minutes by bus from Iiyama Station (Hokuriku Shinkansen). In ski season, carry a small towel in your pack — Happo no Yu sells and rents towels if you forget.",
   "faq": [
     ("Are Nozawa Onsen's public baths free?", "Yes, the soto-yu are free to use. A small donation box is provided — please contribute."),
     ("Do I need to bring a towel to Nozawa soto-yu?", "Yes. There are no towels, soap or lockers — bring your own and keep valuables to a minimum."),
-    ("Can I pay by card at Hakuba onsen?", "Happo no Yu and Mimizuku no Yu accept cashless payments, but carry cash for smaller baths.")
+    ("Can I pay by card at Hakuba onsen?", "Happo no Yu accepts cards and electronic payment, but carry some cash for smaller baths and village bathhouses."),
+    ("How much does Happo no Yu cost?", "Adult admission is listed at ¥850 (children less), with towel rental extra. It's open year-round; check the latest hours locally, as maintenance days can shorten opening times."),
+    ("Is the alkaline water bad for tattoos?", "Hot spring water won't harm healed tattoos. Fresh tattoos are open wounds, though — wait until yours has fully healed (usually several weeks) before soaking in any onsen.")
   ]
  },
  "beppu": {

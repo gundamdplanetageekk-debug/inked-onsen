@@ -153,4 +153,54 @@ GUIDES = [
   ],
   "areas": ["tokyo", "osaka", "kyoto"],
  },
+ {
+  "slug": "onsen-health-safety-precautions",
+  "emoji": "🩺",
+  "title": "Onsen Safety: Health Precautions, Pregnancy and Medical Conditions",
+  "h1": "Onsen safety: health precautions, pregnancy and medical conditions",
+  "meta": "How to bathe safely in a Japanese onsen: water temperature, how long to soak, alcohol, heart conditions, high blood pressure, pregnancy and fresh tattoos — based on Japan's official bathing guidelines.",
+  "lead": "Hot springs are relaxing, but very hot water puts real strain on the body — especially after a long flight, a big dinner or a few beers. Japan's Ministry of the Environment publishes official bathing precautions that every onsen must display. Here they are in plain English, plus what they mean if you're pregnant, have a medical condition or have a new tattoo.",
+  "body": [
+   ("The official rules on the wall",
+    "<p>Under Japan's Hot Springs Act, every onsen has to post its water analysis together with a list of <em>kinkisho</em> (禁忌症, conditions in which bathing is not advised) and bathing precautions. The current national standard was issued by the Ministry of the Environment in July 2014, replacing guidelines from 1982, and was rewritten to reflect more recent medical evidence. That sign — usually a framed notice near the changing room — is mostly in Japanese, so this guide summarises the key points.</p>"
+    "<p>Nothing here is medical advice. If you have a health condition, are pregnant, or take regular medication, <strong>consult your doctor before your trip</strong>, and listen to your body while you bathe.</p>"),
+   ("When not to bathe at all",
+    "<p>The general list of conditions in which bathing is not advised includes:</p>"
+    "<ul class='list-disc pl-5 space-y-2'>"
+    "<li>being acutely ill, especially with a fever;</li>"
+    "<li>active tuberculosis, advanced cancer, severe anaemia or other states of serious weakness;</li>"
+    "<li>serious heart or lung disease that leaves you breathless with slight movement, or serious kidney disease with swelling;</li>"
+    "<li>bleeding from the digestive tract or any visible bleeding;</li>"
+    "<li>a sudden flare-up of a chronic illness.</li>"
+    "</ul>"
+    "<p>Some water types carry their own warnings. Acidic and sulfur springs — common in places like Noboribetsu, Kusatsu and parts of Beppu — can irritate sensitive skin and mucous membranes, and older people with dry skin are advised to be careful with them.</p>"),
+   ("Pregnancy and onsen",
+    "<p>Older signs often listed \"pregnancy (especially early and late stages)\" as a reason not to bathe. The 2014 revision <strong>removed pregnancy from that list</strong>. A Ministry of the Environment safety booklet now says pregnant women can use onsen, while avoiding long soaks and very hot water and taking care not to slip on wet floors.</p>"
+    "<p>Practically, that means short dips in warm (not scalding) water, getting out slowly, drinking water, and avoiding crowded, slippery baths late in pregnancy. Every pregnancy is different, so check with your doctor or midwife before you go. A <a href='/guides/private-onsen-kashikiri/' class='text-ai underline'>private onsen</a> is a comfortable option: you can control your time, bring a partner, and avoid crowded shared baths.</p>"),
+   ("Heart conditions, high blood pressure and older travelers",
+    "<p>The guidelines single out older people, people with high blood pressure or heart disease, and anyone who has had a stroke: they should <strong>avoid water of 42°C or hotter</strong>. People with reduced heart or lung function are advised to soak only up to the chest (half-body bathing) or to soak just their feet, rather than sitting in water up to the neck.</p>"
+    "<p>Outdoor baths in winter deserve extra care. Moving from a cold changing room or snowy path into very hot water and back again makes blood pressure swing sharply. Warm up gradually, cover yourself on the way out, and don't stay in the hottest tub just because the locals do. Older travelers, children and people with disabilities are advised not to bathe alone.</p>"),
+   ("Alcohol, meals and exercise",
+    "<p>Don't bathe right before or right after a meal, or after drinking — and never when you're drunk. That rules out the classic mistake of a long ryokan dinner with sake followed by a midnight soak. After skiing, hiking or other hard exercise, rest for about 30 minutes before getting in, and skip the bath if you're exhausted.</p>"),
+   ("How to soak safely",
+    "<ul class='list-disc pl-5 space-y-2'>"
+    "<li><strong>Drink a glass of water</strong> before and after bathing, especially first thing in the morning.</li>"
+    "<li><strong>Ease in.</strong> Pour water over your hands and feet first, then wash your body before entering — our <a href='/guides/onsen-etiquette-first-timers/' class='text-ai underline'>etiquette guide</a> covers the routine.</li>"
+    "<li><strong>Keep soaks short.</strong> Start with roughly 3–10 minutes; once you're used to it, 15–20 minutes is the upper range in the guidelines. In very hot water, less is more.</li>"
+    "<li><strong>Stand up slowly.</strong> Dizziness when getting out is common. If you feel faint, call for help, keep your head low and lie down until it passes.</li>"
+    "<li><strong>Afterwards</strong>, pat yourself dry and rest for about half an hour. If the water is strongly acidic or sulfurous and your skin is sensitive, rinse off with fresh water first.</li>"
+    "</ul>"
+    "<p>Some people who bathe several times a day for days on end feel tired, sleep badly or get skin irritation about three days to a week in. This is called <em>yuatari</em> (湯あたり); cut back or take a break until you feel normal again.</p>"),
+   ("New tattoos and skin",
+    "<p>A fresh tattoo is an open wound. Soaking it in shared hot water raises the risk of infection and can damage the ink, so wait until it has fully healed — ask your tattoo artist, but it's typically several weeks — before you bathe. Healed tattoos are not affected by onsen water. If you're planning a trip around a new piece, book the tattoo well before you fly.</p>"
+    "<p>Need help asking about rules or facilities at the counter? Our <a href='/#phrases' class='text-ai underline'>Japanese phrase cards</a> have the key questions ready to show.</p>"),
+  ],
+  "faq": [
+   ("Can I use an onsen while pregnant?", "Japan's 2014 national guidelines removed pregnancy from the list of conditions in which bathing is not advised. Keep soaks short, avoid very hot water and slippery floors, and check with your doctor or midwife first."),
+   ("Is it safe to use an onsen with high blood pressure?", "Japan's guidelines advise people with high blood pressure or heart disease to avoid water of 42°C or hotter and to keep soaks short. Consult your doctor before your trip."),
+   ("Can I go in an onsen after drinking?", "No. The official precautions say to avoid bathing right after drinking alcohol and especially when drunk, as it increases the risk of fainting."),
+   ("How soon after getting a tattoo can I use an onsen?", "Only once it has fully healed — usually several weeks. Ask your tattoo artist for advice on your specific tattoo."),
+  ],
+  "areas": ["hakone", "hokkaido", "beppu"],
+ },
 ]

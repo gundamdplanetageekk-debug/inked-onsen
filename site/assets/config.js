@@ -4,7 +4,7 @@
 ===================================================================== */
 const CONFIG = {
   SITE_NAME: 'Inked Onsen Japan',
-  LAST_VERIFIED: 'November 2026',
+  LAST_VERIFIED: 'December 2026',
   // Gumroad商品ができたら true にして gumroadDatabase のURLを設定
   SHOW_GUMROAD: false,
 

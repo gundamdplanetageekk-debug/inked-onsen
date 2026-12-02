@@ -84,6 +84,11 @@ def area_page(aid, c):
     order = {"fully_allowed": 0, "sticker_ok": 1, "private_onsen": 2}
     facs.sort(key=lambda f: order[f["type"]])
     q = esc(AREA_LABEL[aid])
+    stays_city = {"tokyo":"tokyo","osaka":"osaka","kyoto":"kyoto","hakuba":"hakuba","hokkaido":"sapporo"}.get(aid)
+    stays_cta = (f"""  <section class="pt-6">
+    <a href="https://stays.japantravellabs.com/{stays_city}/?ref=inked-onsen" target="_blank" rel="noopener" class="block rounded-xl bg-white border border-sumi/10 p-4 hover:border-hinoki text-sm">🛏️ <strong>Where to stay nearby</strong><br><span class="text-sumi/60">Tattoo-friendly hotels, capsules and saunas in {stays_city.capitalize()} — on our sister site Tattoo-Friendly Stays.</span></a>
+  </section>
+""" if stays_city else "")
     search_q = {"tokyo":"Tokyo","hakone":"Hakone","fuji":"Fujikawaguchiko","kyoto":"Kyoto","osaka":"Osaka",
                 "takayama":"Takayama","hakuba":"Hakuba","beppu":"Beppu","hokkaido":"Noboribetsu"}[aid]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
@@ -149,7 +154,7 @@ def area_page(aid, c):
     </div>
   </section>
 
-{ski_cta}
+{stays_cta}{ski_cta}
   <section class="pt-10">
     <h2 class="font-serif text-2xl">Getting there &amp; tips</h2>
     <p class="mt-3 text-[15px] leading-relaxed text-sumi/85">{esc(c['access'])}</p>
