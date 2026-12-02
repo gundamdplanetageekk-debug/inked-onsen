@@ -44,6 +44,13 @@
   ruby rt { font-size: 0.42em; letter-spacing: 0.02em; color:#5f7a5b; }
   .no-scrollbar::-webkit-scrollbar { display:none; }
   .no-scrollbar { scrollbar-width:none; }
+  /* hero illustration: steam drifts upward; respects reduced-motion */
+  @keyframes steam { 0%{opacity:0;transform:translateY(14px) scaleX(.9)} 35%{opacity:.55} 100%{opacity:0;transform:translateY(-34px) scaleX(1.12)} }
+  .steam { opacity:0; transform-box:fill-box; transform-origin:center bottom; animation:steam 6.5s ease-in-out infinite; }
+  .steam.s2 { animation-delay:2.2s } .steam.s3 { animation-delay:4.3s }
+  @media (prefers-reduced-motion: reduce){ .steam{animation:none;opacity:.35} }
+  .hero-fade { background:linear-gradient(180deg,rgba(31,42,46,0) 0%,rgba(31,42,46,.55) 100%); }
+  .stat b { font-family:'Noto Serif JP',Georgia,serif; font-weight:700; }
   .seigaiha {
     background-color:#1f2a2e;
     background-image: radial-gradient(circle at 100% 150%, #1f2a2e 24%, #2a3a3f 24%, #2a3a3f 28%, #1f2a2e 28%, #1f2a2e 36%, #2a3a3f 36%, #2a3a3f 40%, transparent 40%),
@@ -59,22 +66,70 @@
 <script src="/assets/data.js"></script>
 
 <!-- ============================ HEADER ============================ -->
-<header class="seigaiha text-washi">
-  <div class="max-w-5xl mx-auto px-5 pt-10 pb-12">
-    <p class="text-hinoki text-xs tracking-[0.3em] uppercase mb-3">刺青と温泉 · Tattoos & Onsen</p>
-    <h1 class="font-serif text-3xl sm:text-5xl leading-tight">Soak in Japan,<br/>ink and all.</h1>
-    <p class="mt-4 text-washi/80 max-w-xl text-[15px] leading-relaxed">
-      Find tattoo-friendly onsen, sento and private hot springs by area, check what your tattoo needs,
-      and show reception staff exactly what you mean — in Japanese.
-    </p>
-    <nav class="mt-7 flex gap-2 flex-wrap text-sm">
-      <a href="#finder" class="px-4 py-2 rounded-full bg-hinoki text-sumi font-semibold">Find a bath</a>
-      <a href="#check" class="px-4 py-2 rounded-full border border-washi/30">Tattoo check</a>
-      <button onclick="openPhrases()" class="px-4 py-2 rounded-full border border-washi/30">日本語 cards</button>
-      <a href="#etiquette" class="px-4 py-2 rounded-full border border-washi/30">Etiquette</a>
-    </nav>
+<header class="seigaiha text-washi relative overflow-hidden">
+  <div class="max-w-5xl mx-auto px-5 pt-10 pb-8 md:pb-10 grid md:grid-cols-[1.15fr_1fr] gap-6 items-center relative">
+    <div>
+      <p class="text-hinoki text-xs tracking-[0.3em] uppercase mb-3">刺青と温泉 · Tattoos & Onsen</p>
+      <h1 class="font-serif text-3xl sm:text-5xl leading-tight">Soak in Japan,<br/>ink and all.</h1>
+      <p class="mt-4 text-washi/80 max-w-xl text-[15px] leading-relaxed">
+        Find tattoo-friendly onsen, sento and private hot springs by area, check what your tattoo needs,
+        and show reception staff exactly what you mean — in Japanese.
+      </p>
+      <nav class="mt-7 flex gap-2 flex-wrap text-sm">
+        <a href="#finder" class="px-4 py-2 rounded-full bg-hinoki text-sumi font-semibold">Find a bath</a>
+        <a href="#check" class="px-4 py-2 rounded-full border border-washi/30">Tattoo check</a>
+        <button onclick="openPhrases()" class="px-4 py-2 rounded-full border border-washi/30">日本語 cards</button>
+        <a href="#etiquette" class="px-4 py-2 rounded-full border border-washi/30">Etiquette</a>
+      </nav>
+    </div>
+    <!-- original illustration: an open-air bath under a crescent moon -->
+    <svg viewBox="0 0 480 320" class="w-full max-w-[17rem] sm:max-w-md md:max-w-none mx-auto rounded-3xl shadow-2xl ring-1 ring-washi/10" role="img" aria-label="Illustration of a steaming open-air hot spring under a crescent moon, with mountains behind">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16202a"/><stop offset=".55" stop-color="#2f4f6f"/><stop offset="1" stop-color="#d9a35f"/></linearGradient>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0cf"/><stop offset="1" stop-color="#3f8f94"/></linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3d1" stop-opacity=".9"/><stop offset="1" stop-color="#fff3d1" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="480" height="320" fill="url(#sky)"/>
+      <g fill="#f7f4ee"><circle cx="60" cy="48" r="1.6"/><circle cx="130" cy="28" r="1.2"/><circle cx="210" cy="60" r="1.4"/><circle cx="300" cy="30" r="1.2"/><circle cx="420" cy="70" r="1.5"/><circle cx="360" cy="22" r="1"/><circle cx="95" cy="92" r="1"/></g>
+      <circle cx="372" cy="78" r="46" fill="url(#glow)"/>
+      <path d="M372 52a26 26 0 1 0 14 47a21 21 0 1 1-14-47z" fill="#fff3d1"/>
+      <path d="M0 190 L70 128 L120 168 L190 98 L262 176 L320 132 L392 184 L440 150 L480 182 V320 H0z" fill="#22364a"/>
+      <path d="M0 214 L58 170 L112 204 L176 150 L248 212 L330 168 L402 218 L480 188 V320 H0z" fill="#182a3b"/>
+      <path d="M0 250 Q120 226 240 246 T480 238 V320 H0z" fill="#101c28"/>
+      <!-- bath -->
+      <ellipse cx="240" cy="262" rx="150" ry="36" fill="#2b3338"/>
+      <ellipse cx="240" cy="258" rx="138" ry="30" fill="url(#water)"/>
+      <path d="M150 258q20-6 40 0t40 0t40 0t40 0t40 0" fill="none" stroke="#e9fbfa" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+      <path d="M170 270q18-5 36 0t36 0t36 0t36 0" fill="none" stroke="#e9fbfa" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/>
+      <g fill="#3a4448"><ellipse cx="108" cy="276" rx="26" ry="14"/><ellipse cx="146" cy="290" rx="22" ry="11"/><ellipse cx="372" cy="276" rx="26" ry="14"/><ellipse cx="332" cy="291" rx="22" ry="11"/><ellipse cx="240" cy="296" rx="30" ry="11"/></g>
+      <g fill="#4b585d"><ellipse cx="102" cy="271" rx="20" ry="9"/><ellipse cx="378" cy="271" rx="20" ry="9"/></g>
+      <!-- steam -->
+      <g fill="none" stroke="#f7f4ee" stroke-width="7" stroke-linecap="round">
+        <path class="steam" d="M200 238c-14-16 14-26 0-44"/>
+        <path class="steam s2" d="M244 236c-14-18 14-28 0-48"/>
+        <path class="steam s3" d="M288 238c-14-16 14-26 0-44"/>
+      </g>
+      <!-- wooden bucket -->
+      <g><path d="M404 236h30l-3 24h-24z" fill="#c9a66b"/><path d="M404 236h30" stroke="#8a6a2f" stroke-width="3"/><path d="M406 246h26M407 253h24" stroke="#8a6a2f" stroke-width="1.5"/></g>
+    </svg>
+  </div>
+  <!-- trust strip -->
+  <div class="relative border-t border-washi/10 bg-sumi/60">
+    <dl id="heroStats" class="max-w-5xl mx-auto px-5 py-3 flex flex-wrap gap-x-8 gap-y-2 text-[13px] text-washi/80">
+      <div class="stat"><dd class="inline"><b id="stPlaces" class="text-hinoki text-lg">—</b></dd> <dt class="inline">places listed</dt></div>
+      <div class="stat"><dd class="inline"><b id="stAreas" class="text-hinoki text-lg">—</b></dd> <dt class="inline">areas across Japan</dt></div>
+      <div class="stat"><dd class="inline"><b class="text-hinoki text-lg">Weekly</b></dd> <dt class="inline">updates and policy re-checks</dt></div>
+    </dl>
   </div>
 </header>
+<script>
+  (function () {
+    try {
+      document.getElementById('stPlaces').textContent = FACILITIES.length;
+      document.getElementById('stAreas').textContent = AREAS.filter(a => a.id !== 'all').length;
+    } catch (e) {}
+  })();
+</script>
 
 <!-- disclaimer bar -->
 <div class="bg-beni/10 border-b border-beni/20">
@@ -88,17 +143,20 @@
 
 <!-- ============================ LEGEND ============================ -->
 <section class="pt-8 grid sm:grid-cols-3 gap-3 text-sm">
-  <div class="rounded-xl border border-matcha/30 bg-white p-4">
-    <p class="font-semibold text-matcha">Fully allowed</p>
-    <p class="text-sumi/70 mt-1">Tattoos of any size are OK in the shared baths.</p>
+  <div class="rounded-xl border border-matcha/30 bg-white p-4 flex gap-3 border-l-4 border-l-matcha">
+    <span class="shrink-0 w-8 h-8 rounded-full bg-matcha/15 text-matcha grid place-items-center" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+    <div><p class="font-semibold text-matcha">Fully allowed</p>
+    <p class="text-sumi/70 mt-1">Tattoos of any size are OK in the shared baths.</p></div>
   </div>
-  <div class="rounded-xl border border-hinoki/40 bg-white p-4">
-    <p class="font-semibold text-[#8a6a2f]">Cover required</p>
-    <p class="text-sumi/70 mt-1">Small tattoos OK if fully hidden with a waterproof patch.</p>
+  <div class="rounded-xl border border-hinoki/40 bg-white p-4 flex gap-3 border-l-4 border-l-hinoki">
+    <span class="shrink-0 w-8 h-8 rounded-full bg-hinoki/20 text-[#8a6a2f] grid place-items-center" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="10" height="10" rx="2.5"/><path d="M6 8h4"/></svg></span>
+    <div><p class="font-semibold text-[#8a6a2f]">Cover required</p>
+    <p class="text-sumi/70 mt-1">Small tattoos OK if fully hidden with a waterproof patch.</p></div>
   </div>
-  <div class="rounded-xl border border-ai/30 bg-white p-4">
-    <p class="font-semibold text-ai">Private onsen</p>
-    <p class="text-sumi/70 mt-1">A bath just for you (kashikiri / in-room). No tattoo rules apply.</p>
+  <div class="rounded-xl border border-ai/30 bg-white p-4 flex gap-3 border-l-4 border-l-ai">
+    <span class="shrink-0 w-8 h-8 rounded-full bg-ai/10 text-ai grid place-items-center" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6"/><path d="M5.5 7V5.3a2.5 2.5 0 0 1 5 0V7"/></svg></span>
+    <div><p class="font-semibold text-ai">Private onsen</p>
+    <p class="text-sumi/70 mt-1">A bath just for you (kashikiri / in-room). No tattoo rules apply.</p></div>
   </div>
 </section>
 
