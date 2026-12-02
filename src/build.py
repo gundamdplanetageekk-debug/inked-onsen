@@ -6,7 +6,7 @@ from datetime import date
 from areas import AREAS_CONTENT
 from guides import GUIDES
 
-SITE_URL = os.environ.get("SITE_URL", "https://inked-onsen.japan-travel-lab.workers.dev").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://onsen.japantravellabs.com").rstrip("/")
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "site")
 
