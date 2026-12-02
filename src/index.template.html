@@ -109,11 +109,16 @@
 
   <div class="mt-5">
     <p class="text-xs uppercase tracking-wider text-sumi/50 mb-2">Area</p>
-    <div id="areaChips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-5 px-5"></div>
+    <div id="areaChips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-5 px-5 md:flex-wrap md:overflow-visible md:mx-0 md:px-0 md:pb-0"></div>
   </div>
   <div class="mt-4">
     <p class="text-xs uppercase tracking-wider text-sumi/50 mb-2">Policy</p>
     <div id="typeChips" class="flex gap-2 flex-wrap"></div>
+  </div>
+
+  <div class="mt-4">
+    <p class="text-xs uppercase tracking-wider text-sumi/50 mb-2">Features</p>
+    <div id="featureChips" class="flex gap-2 flex-wrap"></div>
   </div>
 
   <div class="mt-5 flex items-center justify-between">
@@ -256,7 +261,26 @@
 <!-- ============================ APP LOGIC ============================ -->
 <script>
 const $ = (s) => document.querySelector(s);
-const state = { area:'all', type:'all', size:null, place:null, etiq:new Set() };
+const FEATURES = {
+  open_air: 'Open-air bath',
+  day_use: 'Day-use',
+  private_bath: 'Private bath',
+  stay: 'Overnight stay',
+  sauna: 'Sauna'
+};
+// Features are read from each listing (kind, type, note) so new listings are filterable automatically.
+// A listing can override this with an explicit "features" array in facilities.json.
+function featuresOf(f) {
+  if (Array.isArray(f.features)) return f.features;
+  const k = (f.kind || '').toLowerCase(), n = (f.note || '').toLowerCase(), out = [];
+  if (/open-air|open air|outdoor|rotenburo/.test(n)) out.push('open_air');
+  if (/day-use|day use|day-trip|day trip/.test(k + ' ' + n) || /sento|public|theme park|free/.test(k)) out.push('day_use');
+  if (f.type === 'private_onsen' || /private (bath|onsen)|kashikiri|in-room bath|room with/.test(n)) out.push('private_bath');
+  if (/ryokan|hotel|resort/.test(k) && !/day use/.test(k)) out.push('stay');
+  if (/\bsauna\b/.test(n)) out.push('sauna');
+  return out;
+}
+const state = { area:'all', type:'all', feature:'all', size:null, place:null, etiq:new Set() };
 
 // ---------- static bindings ----------
 document.querySelectorAll('[data-verified]').forEach(e => e.textContent = CONFIG.LAST_VERIFIED);
@@ -282,6 +306,9 @@ function renderChips() {
   const tc = $('#typeChips'); tc.innerHTML = '';
   tc.appendChild(chip('Any policy', state.type === 'all', () => { state.type = 'all'; renderAll(); }));
   Object.entries(TYPES).forEach(([k, t]) => tc.appendChild(chip(t.label, state.type === k, () => { state.type = k; renderAll(); })));
+  const fc = $('#featureChips'); fc.innerHTML = '';
+  fc.appendChild(chip('Any', state.feature === 'all', () => { state.feature = 'all'; renderAll(); }));
+  Object.entries(FEATURES).forEach(([k, label]) => fc.appendChild(chip(label, state.feature === k, () => { state.feature = k; renderAll(); })));
 }
 function card(f) {
   const t = TYPES[f.type];
@@ -311,7 +338,8 @@ function card(f) {
 function renderResults() {
   const list = FACILITIES.filter(f =>
     (state.area === 'all' || f.area === state.area) &&
-    (state.type === 'all' || f.type === state.type));
+    (state.type === 'all' || f.type === state.type) &&
+    (state.feature === 'all' || featuresOf(f).includes(state.feature)));
   $('#resultCount').textContent = `${list.length} place${list.length === 1 ? '' : 's'}`;
   $('#results').innerHTML = list.length ? list.map(card).join('') :
     `<div class="sm:col-span-2 rounded-2xl border border-dashed border-sumi/20 p-6 text-center text-sm text-sumi/60">
