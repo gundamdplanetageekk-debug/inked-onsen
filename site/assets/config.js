@@ -16,6 +16,8 @@ const CONFIG = {
     agoda: '17374359',            // Agoda（ディープリンク ?url= を付与）
     booking: ''                   // Booking.com APAC 承認後にAd IDを入れる
   },
+  // Awin（ステータスのみ。承認の連絡があるまでリンクは入れない。プレースホルダーも不可）
+  AWIN: { PUBLISHER_ID: '3174650', STATUS: 'pending', TRIP_COM: 'pending' },
   // Klook アフィリエイトID（aid）
   KLOOK_AID: '145406',   // 白馬スノーコンパスと同じKlookアカウント
   // Amazon アソシエイトタグ（例: yourtag-20）
