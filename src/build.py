@@ -23,6 +23,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="google-site-verification" content="b9c7XRA2JWBz0IXNcKzrsfeB9pHUiMDdmmQXeKGnfag" />
 <meta name="google-site-verification" content="GGKspQc_b-qxuitV6atRbqbr2g6L4U82djkk15HHZes" />
 <meta name="google-site-verification" content="u1-nzyFHDjRqh8GD4tUpd3dpkGU2hq128Kvzmn0zj0Q" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5430601809748856" crossorigin="anonymous"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{title} | Inked Onsen Japan</title>
@@ -264,6 +265,9 @@ STATIC_PAGES = {
    <li><strong>Affiliate partners:</strong> when you click a link to Booking.com, Agoda, Klook, Amazon or similar partners, those sites may set cookies to record that you came from us. Their own privacy policies apply.</li>
    <li><strong>Email:</strong> if you email us, we use your address and message only to reply to you or to fix the site, and we don't share them.</li>
   </ul>
+  <h2 class="font-serif text-2xl pt-6">Advertising (Google AdSense)</h2>
+  <p>We use Google AdSense to show ads on this site. Google, as a third-party vendor, uses cookies and similar technologies to serve ads based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the internet.</p>
+  <p>You can opt out of personalized advertising in <a href="https://adssettings.google.com" rel="noopener" class="text-ai underline">Google Ads Settings</a>, or opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info" rel="noopener" class="text-ai underline">aboutads.info</a>. To learn how Google uses data when you use our site, see <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" class="text-ai underline">How Google uses information from sites or apps that use our services</a>. Where the law requires it (for example in the EEA, UK and Switzerland), we use a consent message provided through Google's consent tools before ads are personalized.</p>
   <h2 class="font-serif text-2xl pt-6">Affiliate disclosure</h2>
   <p>Some links on this site are affiliate links. As an Amazon Associate we may earn from qualifying purchases. This never changes the price you pay.</p>
   <h2 class="font-serif text-2xl pt-6">Contact</h2>
@@ -335,6 +339,7 @@ def main():
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    open(os.path.join(OUT, "ads.txt"), "w").write("google.com, pub-5430601809748856, DIRECT, f08c47fec0942fa0\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
     print(f"built {len(urls)} pages -> {os.path.abspath(OUT)}  (SITE_URL={SITE_URL})")
 
