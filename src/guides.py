@@ -203,4 +203,44 @@ GUIDES = [
   ],
   "areas": ["hakone", "hokkaido", "beppu"],
  },
+{
+  "slug": "tattoo-friendly-onsen-day-trips-from-tokyo",
+  "emoji": "🚄",
+  "title": "Tattoo-Friendly Onsen Day Trips from Tokyo",
+  "h1": "Tattoo-friendly onsen day trips from Tokyo",
+  "meta": "Plan a hot spring day trip from Tokyo with tattoos: Hakone day-use baths and private rooms, a tattoo-friendly onsen near Mt. Fuji, and city sento with real hot spring water — with travel times and tips.",
+  "lead": "You don't need an overnight ryokan stay to soak in a real hot spring near Tokyo — and you don't need to hide your tattoos either, if you pick the right bath. Here are the day trips that work best for inked travelers, how long they take, and how to plan the day.",
+  "body": [
+   ("Option 1: Hakone — the easiest day trip",
+    "<p>Hakone-Yumoto, the gateway to Hakone's hot spring villages, is about 1.5 hours from Shinjuku on the Odakyu Romancecar. That makes it the most practical onsen day trip from Tokyo, and it has the best choice of baths that work with tattoos.</p>"
+    "<ul class='list-disc pl-5 space-y-2'>"
+    "<li><strong>Hakone Yuryo</strong> — a day-use onsen in Tonosawa whose official site says it lifted its tattoo restrictions on 1 April 2025. It also has 19 private open-air bath rooms (2-hour minimum), and runs a free shuttle from Hakone-Yumoto Station. This is the safest all-round pick.</li>"
+    "<li><strong>Tenzan Tohji-kyo</strong> — rustic riverside open-air pools in Okuyumoto. Tattoos are tolerated, but the Hakone tourist association reports it asks guests not to come with full-body tattoos or in large tattooed groups, so confirm at the desk.</li>"
+    "</ul>"
+    "<p>If you'd rather turn the day trip into a single night, our <a href='/hakone/' class='text-ai underline'>Hakone page</a> lists ryokan with private baths and tattoo-friendly policies.</p>"),
+   ("Option 2: Mt. Fuji and Fujiyoshida",
+    "<p>The Fuji Five Lakes area is around two hours from Shinjuku by highway bus to Kawaguchiko, so it's a longer but very rewarding day — especially on clear winter mornings, when Mt. Fuji is usually most visible.</p>"
+    "<p>Most public day-use onsen around the lakes still follow traditional no-tattoo rules. The exception worth knowing is <strong>Yoshinoike Onsen</strong> in Fujiyoshida: a family-run hot spring with roots in the 1850s, one minute from Yoshiikeonsenmae Station on the Fujikyu Line. Yamanashi's official tourism site describes it as long tattoo-friendly, and its tatami lounge serves local Yoshida udon — an easy lunch stop.</p>"
+    "<p>Many of the area's hotel baths, including those with Fuji views, are for overnight guests only and often restrict tattoos. See the <a href='/fuji/' class='text-ai underline'>Mt. Fuji page</a> for stays with private or in-room baths.</p>"),
+   ("Option 3: Stay in the city — sento with real hot spring water",
+    "<p>Short on time? You can get a genuine onsen experience without leaving Tokyo. Some neighborhood sento in Ota ward draw natural hot spring water — often the dark brown <em>kuro-yu</em> — and many local sento are relaxed about tattoos. Admission at Tokyo sento is a fixed, city-wide price: ¥600 for adults since 1 August 2026.</p>"
+    "<p>Our <a href='/tokyo/' class='text-ai underline'>Tokyo page</a> lists sento that are known to welcome tattooed bathers, and the <a href='/guides/sento-vs-onsen-vs-super-sento/' class='text-ai underline'>sento vs onsen guide</a> explains why small local sento are usually more relaxed than big super sento.</p>"),
+   ("How to plan the day",
+    "<ul class='list-disc pl-5 space-y-2'>"
+    "<li><strong>Go on a weekday if you can.</strong> Day-use baths and private bath rooms near Tokyo are busiest on weekends and holidays; book private rooms ahead.</li>"
+    "<li><strong>Check closing days and maintenance dates.</strong> Day-use onsen often close one day a week or for a few days of maintenance each year — check the official site the week you go.</li>"
+    "<li><strong>Soak, then eat — not the other way round.</strong> Japan's bathing guidelines advise against bathing right after a big meal or alcohol. See our <a href='/guides/onsen-health-safety-precautions/' class='text-ai underline'>onsen safety guide</a>.</li>"
+    "<li><strong>Bring a small towel and cash.</strong> Many baths rent or sell towels, but bringing your own saves money; smaller places may not take cards.</li>"
+    "<li><strong>Consider a pass for Hakone.</strong> If you plan to ride the full Hakone loop (train, cable car, ropeway and boat), the Hakone Freepass can work out cheaper than individual tickets.</li>"
+    "</ul>"),
+   ("If the rules are unclear",
+    "<p>Policies change, and staff have the final say. If a place hasn't published its policy, ask before you pay — our <a href='/#phrases' class='text-ai underline'>Japanese phrase cards</a> include \"I have tattoos. Am I allowed to bathe here?\" ready to show at the counter. For small tattoos, a cover sticker can open up more options; our <a href='/guides/tattoo-cover-stickers-onsen/' class='text-ai underline'>sticker guide</a> explains when that works. And if you want zero uncertainty, book a <a href='/guides/private-onsen-kashikiri/' class='text-ai underline'>private bath</a>.</p>"),
+  ],
+  "faq": [
+   ("What is the closest tattoo-friendly onsen day trip from Tokyo?", "Hakone is the most practical: Hakone-Yumoto is about 1.5 hours from Shinjuku by Romancecar, and Hakone Yuryo lifted its tattoo restrictions in April 2025."),
+   ("Can I see Mt. Fuji from a tattoo-friendly day-use onsen?", "Fuji-view baths are mostly at hotels, which often restrict tattoos or are for overnight guests only. For a day trip, Yoshinoike Onsen in Fujiyoshida is tattoo-friendly; for a Fuji-view soak, book a room with a private bath."),
+   ("Is there a real hot spring inside Tokyo?", "Yes. Some sento in Ota ward use natural hot spring water, and many local sento are relaxed about tattoos. Check our Tokyo page for ones known to welcome tattooed bathers."),
+  ],
+  "areas": ["hakone", "fuji", "tokyo"],
+ },
 ]

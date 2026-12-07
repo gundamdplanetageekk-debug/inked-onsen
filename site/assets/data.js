@@ -241,9 +241,9 @@ const FACILITIES = [
   "name_en": "Funaoka Onsen",
   "name_ja": "船岡温泉",
   "place": "Murasakino, Kita-ku",
-  "url": "https://funaokaonsen.net/",
+  "url": "https://1010.kyoto/spot/funaokaonsen/",
   "maps": "船岡温泉 京都",
-  "note": "Kyoto's most famous old sento (1923) with carved wooden panels and an outdoor bath. Pairs well with Kinkaku-ji. Closed Tuesdays."
+  "note": "Kyoto's most famous old sento, in a building dating from 1923, with carved wooden panels and an outdoor bath. Widely reported as tattoo-friendly, though it publishes no policy. The Kyoto sento cooperative lists it as closed Tuesdays (some guides say open daily), so check before you go. Pairs well with Kinkaku-ji."
  },
  {
   "id": "umeyu",
@@ -253,9 +253,9 @@ const FACILITIES = [
   "name_en": "Sauna no Umeyu",
   "name_ja": "サウナの梅湯",
   "place": "Kiyamachi, Shimogyo",
-  "url": null,
+  "url": "https://yutonamisha.com/sento/umeyu/",
   "maps": "サウナの梅湯 京都",
-  "note": "Retro sento by the Takase River, run by a young team that has revived several Kyoto bathhouses. Easy walk from Kawaramachi."
+  "note": "Retro sento near Kawaramachi-Gojo, revived in 2015 by the team that now runs bathhouses across Kansai and beyond. Open early morning until 2 AM, closed Thursdays; the dry sauna is included in the standard sento fee. Reported as tattoo-friendly, but there's no official statement — confirm at the desk."
  },
  {
   "id": "hakusanyu",
@@ -265,21 +265,21 @@ const FACILITIES = [
   "name_en": "Hakusan-yu Takatsuji",
   "name_ja": "白山湯 高辻店",
   "place": "Shimogyo",
-  "url": null,
+  "url": "https://1010.kyoto/spot/hakusanyutakatsuji/",
   "maps": "白山湯 高辻店",
-  "note": "Spacious local sento with a variety of baths and a sauna — a relaxed, local experience close to central Kyoto."
+  "note": "Spacious local sento with a sauna, cold bath, medicinal bath and jet baths, walkable from Shijo/Karasuma. Closed Saturdays per the Kyoto sento cooperative. Reported as tattoo-friendly in travel guides, but no official policy — confirm at the desk."
  },
  {
   "id": "kurama",
   "area": "kyoto",
   "type": "fully_allowed",
-  "kind": "Day-use onsen",
+  "kind": "Day spa (onsen)",
   "name_en": "Kurama Onsen",
   "name_ja": "くらま温泉",
   "place": "Kurama (north Kyoto)",
-  "url": null,
+  "url": "https://kurama-spa.com/",
   "maps": "くらま温泉",
-  "note": "Mountain open-air bath surrounded by cedar forest, reachable on the Eizan Railway. Combine with the Kurama–Kibune hike."
+  "note": "Mountain hot spring that reopened under new owners in November 2024 as a day spa with an outdoor bath, sauna and cold plunge. Its official FAQ says guests with tattoos may bathe. 10 minutes' walk (or free shuttle) from Eizan Railway Kurama Station; some days are closed or privately booked, so check the calendar."
  },
  {
   "id": "yata",
@@ -362,21 +362,21 @@ const FACILITIES = [
   "name_en": "Hirayu no Mori",
   "name_ja": "ひらゆの森",
   "place": "Hirayu, Okuhida",
-  "url": null,
+  "url": "https://www.hirayunomori.co.jp/",
   "maps": "ひらゆの森 奥飛騨",
-  "note": "16 open-air baths in a forest, 3 min from Hirayu Bus Terminal. Private onsen rooms also available. Perfect on the way to Kamikochi or Shin-Hotaka."
+  "note": "16 open-air baths in a forest, about 3 minutes' walk from Hirayu Bus Terminal, plus two private bath rooms for day use (12:00–15:00). Tattoo-friendly according to several travel guides, but there's no official statement — confirm at the desk. A handy stop on the way to Kamikochi or Shin-Hotaka."
  },
  {
   "id": "inariyu",
   "area": "takayama",
   "type": "fully_allowed",
   "kind": "Sento",
-  "name_en": "Spa House Utopia Inari-yu",
-  "name_ja": "稲荷湯 ゆーとぴあ",
+  "name_en": "Yutopia Inari-yu",
+  "name_ja": "ゆうとぴあ稲荷湯",
   "place": "Hachikenmachi, Takayama",
   "url": null,
-  "maps": "ゆーとぴあ 稲荷湯 高山",
-  "note": "Local bathhouse with sauna in Takayama town — a quick soak after the old-town streets. Closes 10 PM."
+  "maps": "ゆうとぴあ稲荷湯 高山市八軒町",
+  "note": "Local bathhouse in Takayama town, renovated and reopened in May 2026 with a new sauna. Open until 10 PM, closed Tuesdays. We could not find a published tattoo policy in our December 2026 check — confirm at the desk."
  },
  {
   "id": "takanoyu",
@@ -384,11 +384,11 @@ const FACILITIES = [
   "type": "fully_allowed",
   "kind": "Sento",
   "name_en": "Takanoyu",
-  "name_ja": "鷹の湯",
+  "name_ja": "鷹の湯（空町銭湯 鷹の湯パラダイス）",
   "place": "Takayama town",
   "url": null,
-  "maps": "鷹の湯 高山",
-  "note": "Long-established, renovated public bath on a hillside residential street in Takayama."
+  "maps": "鷹の湯 高山市宗猷寺町",
+  "note": "Neighborhood bathhouse in Takayama's eastern temple district, expanded in 2022 with a wood-fired sauna, cold plunge and outdoor area. Closed Wednesdays. No published tattoo policy — confirm at the desk."
  },
  {
   "id": "takayama-ouan",
@@ -398,9 +398,9 @@ const FACILITIES = [
   "name_en": "Takayama Ouan",
   "name_ja": "高山桜庵",
   "place": "Near Takayama Station",
-  "url": null,
+  "url": "https://dormy-hotels.com/resort/hotels/takayama/",
   "maps": "高山桜庵",
-  "note": "5 min walk from Takayama Station, with 3 types of rentable private hot spring baths and a rooftop bath.",
+  "note": "5 min walk from Takayama Station. Three free private baths (first come, first served, 30 minutes each) plus a 13th-floor rooftop bath. The hotel group's general policy refuses tattoos in shared baths in principle, so plan on the private baths and confirm at the desk.",
   "bookable": true
  },
  {
@@ -563,6 +563,94 @@ const FACILITIES = [
   "url": "https://www.uds-hotels.com/en/yuen/sapporo/",
   "maps": "温泉旅館 由縁 札幌",
   "note": "Ryokan-style hotel in central Sapporo with an open-air hot spring bath for overnight guests. Its official Q&A says tattoos are fine if covered with stickers, which are sold at reception.",
+  "bookable": true
+ },
+ {
+  "id": "goko-yu",
+  "area": "kyoto",
+  "type": "fully_allowed",
+  "kind": "Sento",
+  "name_en": "Goko-yu",
+  "name_ja": "五香湯",
+  "place": "Omiya-Gojo, Shimogyo",
+  "url": "http://www.gokouyu.net/",
+  "maps": "五香湯 京都市下京区",
+  "note": "Busy neighborhood sento with two saunas, a cold bath and an outdoor bath. Kyoto City's official tourist information centre lists it as tattoo OK. Closed Mondays and the 3rd Tuesday; opens early on Sundays. City bus to Omiya Gojo."
+ },
+ {
+  "id": "kai-okuhida",
+  "area": "takayama",
+  "type": "fully_allowed",
+  "kind": "Ryokan",
+  "name_en": "KAI Okuhida",
+  "name_ja": "界 奥飛騨",
+  "place": "Hirayu Onsen, Okuhida",
+  "url": "https://hoshinoresorts.com/en/hotels/kaiokuhida",
+  "maps": "界 奥飛騨",
+  "note": "Hoshino Resorts ryokan in Hirayu Onsen, about an hour from Takayama Station by bus or car. The group's official FAQ says it does not restrict baths based on tattoos, but staff may refuse if other guests could be uncomfortable — confirm when booking. Rooms with open-air baths are available.",
+  "bookable": true
+ },
+ {
+  "id": "kai-hakone",
+  "area": "hakone",
+  "type": "fully_allowed",
+  "kind": "Ryokan",
+  "name_en": "KAI Hakone",
+  "name_ja": "界 箱根",
+  "place": "Yumoto-chaya, Hakone-Yumoto",
+  "url": "https://hoshinoresorts.com/en/hotels/kaihakone",
+  "maps": "界 箱根",
+  "note": "Riverside Hoshino Resorts ryokan by the Sukumo River, reached by Hakone Tozan Bus from Hakone-Yumoto Station. The group's official FAQ says it does not restrict baths based on tattoos, though staff may refuse if other guests could be uncomfortable — confirm when booking.",
+  "bookable": true
+ },
+ {
+  "id": "radium-shinsekai",
+  "area": "osaka",
+  "type": "fully_allowed",
+  "kind": "Sento",
+  "name_en": "Shinsekai Radium Onsen",
+  "name_ja": "新世界ラジウム温泉",
+  "place": "Shinsekai, Naniwa",
+  "url": "https://radium.co.jp/",
+  "maps": "新世界ラジウム温泉",
+  "note": "Sento near Tsutenkaku whose official site says tattooed guests are not just accepted but welcome. Opens at 6 AM, with an outdoor bath facing Tsutenkaku, steam sauna and carbonated bath. A towel set is sold for travelers arriving empty-handed."
+ },
+ {
+  "id": "kamenoi-fuji",
+  "area": "fuji",
+  "type": "sticker_ok",
+  "kind": "Hotel",
+  "name_en": "Kamenoi Hotel Fuji",
+  "name_ja": "亀の井ホテル 富士",
+  "place": "Kamiyoshida, Fujiyoshida",
+  "url": "https://kamenoi-hotels.com/fuji/",
+  "maps": "亀の井ホテル 富士",
+  "note": "Hot spring hotel about 5 minutes by car from Kawaguchiko IC. Its official FAQ says tattoos are refused in the large bath unless fully hidden with cover stickers, so other guests can't see them. Overnight guests only (no day bathing); shuttle from Kawaguchiko Station by reservation.",
+  "bookable": true
+ },
+ {
+  "id": "grandome-oshino",
+  "area": "fuji",
+  "type": "private_onsen",
+  "kind": "Glamping",
+  "name_en": "Grandome Fuji Oshino",
+  "name_ja": "グランドーム富士忍野",
+  "place": "Oshino Village",
+  "url": "https://www.glamping-oshino.com/",
+  "maps": "グランドーム富士忍野",
+  "note": "Glamping resort where every unit has its own natural hot spring bath, usable any time during your stay. Its official Q&A confirms tattooed guests can use it because the bath is private. No day use."
+ },
+ {
+  "id": "mahoroba",
+  "area": "hokkaido",
+  "type": "private_onsen",
+  "kind": "Onsen hotel",
+  "name_en": "Hotel Mahoroba (Noboribetsu)",
+  "name_ja": "ホテルまほろば",
+  "place": "Noboribetsu Onsen",
+  "url": null,
+  "maps": "ホテルまほろば 登別温泉町65",
+  "note": "Large Noboribetsu hotel. In a 2024 answer on a Japanese booking site, the hotel said tattooed guests can't use the large baths or shared open-air baths and should book a room with its own open-air bath (there are no reservable private baths). Confirm when booking.",
   "bookable": true
  }
 ];

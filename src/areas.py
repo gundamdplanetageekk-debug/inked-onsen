@@ -70,22 +70,26 @@ AREAS_CONTENT = {
   "transport": ('Shinkansen tickets to Kyoto', 'Shinkansen Tokyo Kyoto'),
   "title": "Tattoo-Friendly Sento & Onsen in Kyoto",
   "h1": "Kyoto with tattoos: historic sento & mountain baths",
-  "meta": "Kyoto's best tattoo-friendly bathhouses: Funaoka Onsen, retro sento near Kawaramachi and Kurama's mountain onsen. Tips, access and etiquette.",
+  "meta": "Tattoo-friendly sento and onsen in Kyoto: Funaoka Onsen, Goko-yu, retro sento near Kawaramachi and the reopened Kurama Onsen. Prices, access and etiquette.",
   "hero": "Kyoto's bathing culture lives in its neighborhood sento — many of them beautiful, century-old buildings that welcome tattooed visitors.",
   "intro": [
     "Unlike resort towns, central Kyoto has few natural onsen. What it does have is a dense network of historic sento, several revived by young owners who actively welcome travelers. Kyoto is one of the easiest cities in Kansai for bathers with ink.",
-    "For a true hot spring, head north to Kurama, an hour from downtown, where an open-air bath sits among cedar forests — perfect after the Kurama–Kibune hike."
+    "Sento admission in Kyoto Prefecture is capped at <strong>¥550 for adults</strong> (¥200 for elementary-school children, ¥100 for younger kids) since April 2025. The prefecture was reviewing the cap again in late 2026, so the price may change. Saunas are sometimes extra, and towels and soap are usually sold or rented at the counter.",
+    "Kyoto City's official tourist information centre publishes a list of popular sento that marks which ones accept tattoos — <strong>Goko-yu</strong> near Omiya-Gojo is listed as tattoo OK, while several large super sento on the same list are not. Rules can differ between a small neighborhood sento and a big spa complex, so don't assume one applies to the other.",
+    "For a natural hot spring, head north to <strong>Kurama Onsen</strong>. It reopened under new owners in November 2024 as a day spa, and its official FAQ says tattooed guests may bathe. It's about 30 minutes from Demachiyanagi on the Eizan Railway, then a 10-minute walk or free shuttle from Kurama Station — perfect after the Kurama–Kibune hike."
   ],
   "strategy": {
     "small": "Most local sento are relaxed — cover it if you see a no-tattoo sign.",
-    "large": "Funaoka Onsen and the other sento below welcome all sizes.",
+    "large": "Goko-yu (listed tattoo OK by the city tourist office), Kurama Onsen (official FAQ) and the historic sento below.",
     "private": "Arashiyama ryokan often have in-room baths for a private soak."
   },
-  "access": "City buses reach Funaoka Onsen (near Kinkaku-ji). For Kurama, take the Eizan Railway from Demachiyanagi Station.",
+  "access": "City buses reach Funaoka Onsen (near Kinkaku-ji) and Goko-yu (Omiya Gojo stop). For Kurama, take the Eizan Railway from Demachiyanagi (about 30 minutes) or the subway to Kokusaikaikan and Kyoto Bus 52; Kurama is outside the city bus and subway one-day pass area, so expect an extra fare.",
   "faq": [
     ("Is Funaoka Onsen a real onsen?", "Despite the name, it is a sento (public bathhouse) using heated water, not a natural hot spring — but it's one of Kyoto's most beautiful and historic baths."),
-    ("Where can I find a natural hot spring in Kyoto?", "Kurama Onsen in the northern mountains, or ryokan in Arashiyama."),
-    ("Do Kyoto sento take cards?", "Many are cash only. Bring coins and small notes.")
+    ("Where can I find a natural hot spring in Kyoto?", "Kurama Onsen in the northern mountains (day-use; check its calendar for closed or private-hire days), or ryokan in Arashiyama."),
+    ("How much does a sento cost in Kyoto?", "The prefectural cap for adults is ¥550 (since April 2025). Some sento charge extra for the sauna or towels."),
+    ("Can children bathe for free at Kyoto sento?", "Until 31 March 2027, Kyoto Prefecture runs a programme where elementary-school-age children and younger bathe free at participating sento when accompanied by an adult 18 or over. Visitors can join too: register via the QR code displayed at the bath. It ends early if the budget runs out."),
+    ("Do Kyoto sento take cards?", "Many are cash only. Bring coins and small notes — a few, like Sauna no Umeyu, also accept PayPay.")
   ]
  },
  "osaka": {
@@ -96,7 +100,7 @@ AREAS_CONTENT = {
   "hero": "Osaka has a strong neighborhood sento culture and a famously down-to-earth attitude — good news if you have ink.",
   "intro": [
     "Natural hot springs are rare in central Osaka, but local sento are everywhere, and many are tattoo-tolerant. The big leisure spa parks are a different story: rules there range from \"cover it up\" to an outright ban.",
-    "Sento such as Healthy Onsen Tateba (near Namba) and Utopia Shiratama Onsen (near Kyobashi) state on their own websites that tattooed guests are welcome.",
+    "Sento such as Healthy Onsen Tateba (near Namba), Utopia Shiratama Onsen (near Kyobashi) and Shinsekai Radium Onsen (by Tsutenkaku) state on their own websites that tattooed guests are welcome.",
     "<strong>Avoid Spa World</strong> if you have any tattoo — it refuses even covered tattoos. Solaniwa Onsen accepts tattoos only if they are completely covered with its own stickers, sold on site."
   ],
   "strategy": {
@@ -120,7 +124,7 @@ AREAS_CONTENT = {
   "hero": "Takayama's old town by day, a forest rotenburo in the Northern Alps by night.",
   "intro": [
     "Takayama town has local bathhouses that are easy to drop into after exploring the old streets. For a real mountain onsen, the Okuhida hot spring villages (Hirayu, Shin-Hotaka and others) are roughly an hour away by bus.",
-    "Hirayu no Mori, near Hirayu Bus Terminal, is one of the region's standout tattoo-friendly facilities, with many open-air baths spread through the forest. It is a convenient stop on the way to Kamikochi."
+    "Hirayu no Mori, near Hirayu Bus Terminal, is widely reported as tattoo-friendly and has many open-air baths spread through the forest — a convenient stop on the way to Kamikochi. Nearby, the KAI Okuhida ryokan belongs to Hoshino Resorts, whose official FAQ says it doesn't restrict baths based on tattoos (staff may still refuse if other guests could be uncomfortable)."
   ],
   "strategy": {
     "small": "Many ryokan here allow tattoos only in private baths — ask when booking.",

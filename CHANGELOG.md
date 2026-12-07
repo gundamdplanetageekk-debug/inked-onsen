@@ -42,3 +42,22 @@
 - **Growth（docs/IDEAS.md）**: 東京・大阪・京都・白馬・札幌のエリアページに「Where to stay nearby」（Tattoo-Friendly Stays 都市ページへのリンク）を追加。新アイデア2件を追記
 - **主な情報源**: hakoneyuryo.jp/english, hakonetrip.odakyu-global.com, tenzan.jp, kanagawa-kankou.or.jp, hakone-japan.com, japanese-onsen.com, hasunuma-onsen.com, kairyou-yu.com, 1010.or.jp, timeout.jp, livejapan.com, metropolisjapan.com, onsen.nifty.com, news.allabout.co.jp, kaneyosi.jp/faq, shiroumaso.com/english/spring.php, gltjp.com/ja/directory/item/18316/, japanryokanguide.com, tattoofriendlyonsen.com, env.go.jp（press/17653, 900492872.pdf）, pref.hokkaido.lg.jp, pref.mie.lg.jp
 - **次回の検証候補（未検証の古い順）**: kyoto 4件, takayama 4件, hakuba 3件（既存）, beppu 5件, その後 hokkaido/osaka/fuji の前回検証分
+
+## 2026-12-07（週次レビュー #3）
+- **検証（8件）**: funaoka, umeyu, hakusanyu, kurama, hirayu-no-mori, inariyu, takanoyu, takayama-ouan
+  - kurama: 2021年に休業→2024年11月に新オーナーで日帰りスパとして再開。公式FAQで「タトゥー・刺青の方も入浴可」を確認。公式URL（kurama-spa.com）追加、「杉林」は未確認のため削除
+  - funaoka: 公式URLを京都府浴場組合ページに変更（funaokaonsen.net は確認不能）。「1923年の建物」に修正。定休日は組合=火曜／一部ガイド=無休で食い違い → 「行く前に確認」
+  - umeyu: 公式URL（ゆとなみ社）追加。早朝〜深夜2時、木曜定休、サウナ込み料金。タトゥーは公式記載なし → "confirm at the desk"
+  - hakusanyu: 組合ページURL追加、土曜定休・設備を記載。公式方針なし → "confirm at the desk"
+  - hirayu-no-mori: 公式URL追加、貸切風呂は日帰り12–15時の2室。公式方針なし → "confirm at the desk"
+  - inariyu: 名称を「ゆうとぴあ稲荷湯」に修正、2026年5月リニューアル再開・火曜定休。タトゥーの根拠が見つからず → "confirm at the desk"（次回も根拠なしなら削除を検討）
+  - takanoyu: 2022年にサウナ等増設、水曜定休。「老舗」は未確認のため削除。根拠なし → "confirm at the desk"（同上）
+  - takayama-ouan: 貸切風呂は無料・先着順・30分（「有料貸切」は誤り）。グループ方針は大浴場タトゥー原則不可と明記、公式URL追加
+- **追加（7件）**: Goko-yu 五香湯（京都・市観光案内所の一覧でタトゥーOK）, KAI Okuhida 界 奥飛騨（高山・星野リゾート公式FAQ）, KAI Hakone 界 箱根（箱根・同）, Shinsekai Radium Onsen 新世界ラジウム温泉（大阪・公式で歓迎）, Kamenoi Hotel Fuji 亀の井ホテル富士（富士・公式FAQでシールで隠せば可）, Grandome Fuji Oshino（富士・全棟専用温泉、公式Q&A）, Hotel Mahoroba ホテルまほろば（登別・ホテル自身の回答で大浴場不可→露天風呂付客室のみ）
+- **削除**: なし
+- **ガイド追加**: Tattoo-Friendly Onsen Day Trips from Tokyo（/guides/tattoo-friendly-onsen-day-trips-from-tokyo/）
+- **ページ改善**: Kyoto（料金上限¥550・子ども無料事業・鞍馬温泉再開とアクセス・五香湯、FAQ 2件追加）。Takayama／Osaka の本文を新規施設に合わせて更新
+- **Growth（docs/IDEAS.md）**: 東京発日帰りガイドで day-trip アイデアの東京分を実施。新アイデア2件追記
+- **主な情報源**: 1010.kyoto, yutonamisha.com, kurama-spa.com, news.yahoo.co.jp（鞍馬温泉再開）, pref.kyoto.jp（入浴料金・子ども無料事業）, ja.kyoto.travel, global.kyoto.travel（Kyo Navi 銭湯一覧PDF 2026/8）, okuhida.or.jp, kankou-gifu.jp, prtimes.jp（稲荷湯）, dormy-hotels.com, hoshinoresorts.com（FAQ）, japlanease.com, radium.co.jp, kamenoi-hotels.com/fuji/faq/, glamping-oshino.com/qa/, jalan.net（まほろばQ&A）, snowmonkeyresorts.com
+- **保留（根拠不一致）**: 第一滝本館（登別）, Fuji Marriott Lake Yamanaka, さがの温泉 天山の湯
+- **次回の検証候補（未検証の古い順）**: hakuba 3件（happo-no-yu, mimizuku, nozawa-oyu）, beppu 5件, その後 hokkaido/osaka/fuji の初回検証分
