@@ -23,6 +23,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="google-site-verification" content="b9c7XRA2JWBz0IXNcKzrsfeB9pHUiMDdmmQXeKGnfag" />
 <meta name="google-site-verification" content="GGKspQc_b-qxuitV6atRbqbr2g6L4U82djkk15HHZes" />
 <meta name="google-site-verification" content="u1-nzyFHDjRqh8GD4tUpd3dpkGU2hq128Kvzmn0zj0Q" />
+<meta name="p:domain_verify" content="0b0e863b06a58cd6ec56631e818a3e24"/>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5430601809748856" crossorigin="anonymous"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
