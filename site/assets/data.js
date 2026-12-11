@@ -216,9 +216,9 @@ const FACILITIES = [
   "name_en": "Yoshinoike Onsen",
   "name_ja": "葭之池温泉",
   "place": "Fujiyoshida",
-  "url": null,
+  "url": "https://www.yamanashi-kankou.jp/kankou/stay/yoshinoike-onsen.html",
   "maps": "葭之池温泉 富士吉田市",
-  "note": "Family-run hot spring dating back to the 1850s, a minute from Yoshiikeonsenmae Station on the Fujikyu Line. Yamanashi's official tourism site describes it as long tattoo-friendly; there's a tatami lounge serving local Yoshida udon."
+  "note": "Family-run hot spring dating back to the 1850s, a minute from Yoshiikeonsenmae Station on the Fujikyu Line. Yamanashi's official tourism site marks it as tattoo-friendly. Closed Wednesdays and around New Year; tatami lounge serving local Yoshida udon."
  },
  {
   "id": "hotel-koryu",
@@ -303,7 +303,7 @@ const FACILITIES = [
   "place": "Haginochaya, Nishinari",
   "url": null,
   "maps": "入船温泉 西成区萩之茶屋1-6-3",
-  "note": "Old-school neighborhood sento in Nishinari, south of Namba. Tattoo-friendly according to multiple 2025–26 listings; confirm at the desk."
+  "note": "Old-school neighborhood sento in Nishinari, south of Namba. Tattoo-friendly according to multiple 2025–26 listings; listed as closed Mondays. Confirm at the desk."
  },
  {
   "id": "solaniwa",
@@ -313,9 +313,9 @@ const FACILITIES = [
   "name_en": "Solaniwa Onsen Osaka Bay Tower",
   "name_ja": "空庭温泉 OSAKA BAY TOWER",
   "place": "Bentencho",
-  "url": null,
+  "url": "https://solaniwa.com/en-us/faq/",
   "maps": "空庭温泉 OSAKA BAY TOWER",
-  "note": "Huge Edo-style garden onsen. Tattoos are accepted only if completely covered with Solaniwa's own cover stickers, sold on site (no limit on the number). Visible tattoos are refused. (Nearby Spa World bans tattoos, including covered ones.)"
+  "note": "Huge Edo-style garden onsen. Its official FAQ says tattoos are accepted only if fully covered with stickers sold by Solaniwa (no limit on the number). Open 11:00–23:00 (last entry 22:00), closed one day a month. (Nearby Spa World bans tattoos, including covered ones.)"
  },
  {
   "id": "tateba",
@@ -506,12 +506,12 @@ const FACILITIES = [
   "area": "beppu",
   "type": "fully_allowed",
   "kind": "Ryokan (day use)",
-  "name_en": "Ryokan Yamashiroya (Yufuin)",
+  "name_en": "Ryokan Yamashiroya (Yunohira)",
   "name_ja": "旅館 山城屋",
   "place": "Yunohira Onsen, Yufu",
-  "url": null,
-  "maps": "旅館 山城屋 由布院",
-  "note": "Wooden ryokan in Yunohira Onsen (a separate hot spring village in Yufu City, not central Yufuin). Oita Prefecture's official tourism site says guests with tattoos are welcome. A listing site reports day bathing 10:00–16:00 — phone ahead to confirm.",
+  "url": "https://www.e-yamashiroya.jp",
+  "maps": "旅館 山城屋 湯平温泉",
+  "note": "Small ryokan in quiet Yunohira Onsen, a separate hot spring village in Yufu City, not central Yufuin. Oita's official tourism sites list it as tattoo-friendly. Day bathing in its private baths is listed from ¥1,500, 10:00–16:00 — phone ahead to confirm.",
   "bookable": true
  },
  {
@@ -737,5 +737,17 @@ const FACILITIES = [
   "maps": "シャレーアイビー定山渓",
   "note": "Small hotel where every room has its own hot spring bath. Its official FAQ says a tattoo that a small sticker (sold at the front desk) can cover is fine in the public bath; with a larger one, use your room's bath. The public bath is for staying guests only.",
   "bookable": true
+ },
+ {
+  "id": "koganeyu",
+  "area": "tokyo",
+  "type": "fully_allowed",
+  "kind": "Sento",
+  "name_en": "Koganeyu",
+  "name_ja": "黄金湯",
+  "place": "Kinshicho, Sumida",
+  "url": "https://koganeyu.com/tokyo",
+  "maps": "黄金湯 墨田区太平4-14-6",
+  "note": "Renovated sento with sauna, 6 minutes' walk from Kinshicho Station. Its official site says guests with tattoos may bathe. Open 6:00–9:00 and 11:00–0:30, closed the 2nd and 4th Mondays; ¥600 for 90 minutes, sauna extra."
  }
 ];

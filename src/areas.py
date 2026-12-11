@@ -8,7 +8,8 @@ AREAS_CONTENT = {
   "hero": "Tokyo is the easiest big city in Japan for tattooed bathers. Hundreds of neighborhood sento (public bathhouses) still operate, and a growing number openly welcome ink.",
   "intro": [
     "In Tokyo, think <strong>sento</strong> rather than resort onsen. Neighborhood bathhouses charge a fixed, low admission set by the city, open from mid-afternoon until late at night, and are usually closed one day a week. Large \"super sento\" and spa complexes are the places most likely to have strict no-tattoo rules — the small local baths are generally far more relaxed.",
-    "Some sento use real natural hot spring water (look for the black <em>kuro-yu</em> in Ota ward), so you can still get a genuine onsen experience without leaving the city."
+    "Some sento use real natural hot spring water (look for the black <em>kuro-yu</em> in Ota ward), so you can still get a genuine onsen experience without leaving the city.",
+    "One example with a clear statement of its own is <strong>Koganeyu</strong> near Kinshicho Station, whose official website says guests with tattoos may bathe."
   ],
   "strategy": {
     "small": "Most local sento will not even ask. Cover it anyway if a sign shows a crossed-out tattoo.",

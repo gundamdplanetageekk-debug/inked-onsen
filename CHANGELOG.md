@@ -75,3 +75,12 @@
 - **Growth（docs/IDEAS.md）**: 季節ガイド（冬）を実施。新アイデア2件追記
 - **主な情報源**: hakuba-happo-onsen.jp（inquiry, english/inquiry, dayuse）, nozawakanko.jp/hotspring/, oita-tourism.com/en/onsenStories/detail_67.html, city.beppu.oita.jp（市営温泉ページ）, hyotan-onsen.com/english/, chaletivy.com/jozankei/frequently-asked-questions/, jozankei.jp/en/hotel/charet-ivy/, caa.go.jp（caution_067）
 - **次回の検証候補（未検証の古い順）**: hokkaido（hoheikyo, takinoya, yuen-sapporo は11/30確認分）, osaka・fujiの11/30確認分（solaniwa, irifune, yata, konansou, fuji-lake-hotel, ubuya）, 次いで 12/2確認の tokyo・hakone
+
+## 2026-12-11（週次レビュー #4 追補：同日の別実行と統合）
+- 同じ週次タスクが同日に並行して実行されていた。先に push された内容を正とし、重複（冬ガイド、おびなた・郷の湯・シャレーアイビー）は追加せず、差分のみ反映
+- **追加検証**: solaniwa（公式FAQ・URL追加）, irifune（月曜休・二次情報）, yoshinoike（山梨県公式・URL追加）, yamashiroya（名称を Yunohira に、地図検索と公式URLを修正）
+- **追加（1件）**: 黄金湯（東京・公式サイトで「タトゥーのある方もご入浴いただけます」）。今週の追加は計8件
+- **次週の追加候補（根拠確認済み・今週は上限のため保留）**: 小杉湯（kosugiyu.co.jp/facility, experience-suginami.tokyo/?p=6826）, 鉄輪むし湯（city.beppu.oita.jp detail11, beppu-tourism.com）, 界 由布院（hoshinoresorts.com FAQ）, 定山渓 ゆらく草庵（dormy-hotels.com。グループのタトゥー方針は要再確認）
+- **今回も公式サイトで未再確認（次回優先）**: hoheikyo, takinoya, yuen-sapporo, tateba, utopia-shiratama, yata, shirouma-so, ubuya, konansou, fuji-lake-hotel
+- 観光庁多言語DBの八方の解説（日付なし）は「タトゥー不可」と記載。運営会社の現行FAQを優先
+
