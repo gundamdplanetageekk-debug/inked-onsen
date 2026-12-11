@@ -89,3 +89,11 @@
 - **検証**: 新たに確認できた施設はなし。公式サイトの取得が許可待ちで拒否されたため、検索結果だけでは掲載内容を変えない。上の「公式サイトで未再確認」の10施設は次回も優先
 - **追加・削除・変更**: なし（今週は #3 と #4 で計15件追加・ガイド2本を公開済みのため、追加とガイドは次週へ）
 - **品質チェック**: build（差分なし）、インラインJS構文、20ページの表示、トップの56施設を確認
+
+## 2026-12-11（週次タスクの手動再実行：残りの再確認）
+- **再確認（10件、前回取得できなかった分）**
+  - 公式ページで確認: tateba（トップページでタトゥーの方も利用可）, shirouma-so（日本語の公式ページと予約ページで貸切の時間・曜日を確認。タトゥーの記載はこの2ページにはなし）
+  - 第三者情報のみ: hoheikyo, takinoya, yuen-sapporo, utopia-shiratama, yata, ubuya, konansou, fuji-lake-hotel（公式は未再確認のため次回も優先）
+- **変更**: shirouma-so（貸切は月〜土・不定休を追記）, yuen-sapporo（大きなタトゥーは予約前に確認と追記）, takinoya（第三者ガイドでは共用浴場不可、客室風呂を前提にと追記）, konansou（過ぎたメンテ日付の記載を削除）
+- **追加・削除**: なし（今週の追加・ガイド・ページ改善は #3・#4 で実施済み）
+- **主な情報源**: tateba.com, shiroumaso.com/spring.html, kashikirionsen.com, japanese-onsen.com（滝乃家）, tattoofriendlyonsen.com（由縁）, tattoo-ja.com, travel.navitime.com, campinjapan.com, japanryokanguide.com, ryokansofjapan.com, ja.tattoo-go.in
