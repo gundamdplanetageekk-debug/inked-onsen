@@ -411,9 +411,9 @@ const FACILITIES = [
   "name_en": "Hakuba Happo no Yu",
   "name_ja": "八方の湯",
   "place": "Happo, Hakuba",
-  "url": null,
+  "url": "https://hakuba-happo-onsen.jp/english/inquiry/",
   "maps": "八方の湯 白馬",
-  "note": "One of Hakuba Happo's three local tattoo-friendly public onsen. Strong alkaline \"beauty\" water, cashless payment accepted."
+  "note": "Public onsen in Happo whose operator's official FAQ says guests with tattoos are welcome. Indoor and open-air baths; open 10:00–21:00 (last entry 20:30) with no regular closing day; adults ¥1,000 when checked in December 2026. About 5 minutes by car from JR Hakuba Station."
  },
  {
   "id": "mimizuku",
@@ -423,9 +423,9 @@ const FACILITIES = [
   "name_en": "Mimizuku no Yu",
   "name_ja": "みみずくの湯",
   "place": "Hakuba",
-  "url": null,
+  "url": "https://hakuba-happo-onsen.jp/english/inquiry/",
   "maps": "みみずくの湯 白馬",
-  "note": "Rotenburo with views of the Northern Alps — magical in falling snow. Walkable from Snow Peak Land Station."
+  "note": "Indoor and open-air baths with Northern Alps views, run by the same company as Happo no Yu, whose official FAQ says guests with tattoos are welcome. About 10 minutes' walk from JR Hakuba Station; open 10:00–21:00 (last entry 20:30), adults ¥800."
  },
  {
   "id": "nozawa-oyu",
@@ -435,9 +435,9 @@ const FACILITIES = [
   "name_en": "Nozawa Onsen Soto-yu (incl. Oyu)",
   "name_ja": "野沢温泉 外湯（大湯ほか）",
   "place": "Nozawa Onsen village",
-  "url": null,
+  "url": "https://nozawakanko.jp/hotspring/",
   "maps": "大湯 野沢温泉",
-  "note": "13 free village bathhouses maintained by locals and generally tattoo-tolerant. Very hot water, no soap/towels provided — bring your own and leave a small donation. Ask politely first."
+  "note": "13 free village bathhouses maintained by locals; leave a small donation. Very hot water, so bring your own towel and soap. Guides describe them as tattoo-tolerant, but the tourism association publishes no tattoo policy — be discreet and respect any request from locals."
  },
  {
   "id": "shirouma-so",
@@ -475,7 +475,7 @@ const FACILITIES = [
   "place": "Motomachi, Beppu",
   "url": "https://www.city.beppu.oita.jp/seikatu/gaikokujinmuke/ei/detail7.html",
   "maps": "竹瓦温泉",
-  "note": "Beppu's symbol: a 1938 wooden bathhouse with Beppu's only indoor sand bath. Officially listed as tattoo-friendly by Oita tourism."
+  "note": "Beppu's landmark wooden bathhouse from 1938, with a regular hot bath and an indoor sand bath. Listed as tattoo-friendly on Oita Prefecture's official tourism site. About 10 minutes' walk from Beppu Station."
  },
  {
   "id": "hyotan",
@@ -485,9 +485,9 @@ const FACILITIES = [
   "name_en": "Hyotan Onsen",
   "name_ja": "ひょうたん温泉",
   "place": "Kannawa, Beppu",
-  "url": "http://www.hyotan-onsen.com/english/",
+  "url": "https://www.hyotan-onsen.com/english/",
   "maps": "ひょうたん温泉 別府",
-  "note": "Founded 1922. Waterfall baths, steam baths, sand baths, plus bookable private family baths. Food steamed with onsen vapor."
+  "note": "Founded in 1922. Waterfall baths, steam baths, sand bath and bookable private family baths, plus food steamed with onsen vapor. Listed as tattoo-friendly on Oita Prefecture's official tourism site."
  },
  {
   "id": "tanoyu",
@@ -499,7 +499,7 @@ const FACILITIES = [
   "place": "Beppu city",
   "url": null,
   "maps": "田の湯温泉 別府",
-  "note": "Simple local bathhouse dating back to the Edo period, listed as tattoo-friendly by Oita tourism. Cheap and authentic."
+  "note": "Simple neighborhood bathhouse where tattoos are permitted throughout, according to Oita Prefecture's official tourism site. Cheap and authentic; expect a midday closing break."
  },
  {
   "id": "yamashiroya",
@@ -508,10 +508,10 @@ const FACILITIES = [
   "kind": "Ryokan (day use)",
   "name_en": "Ryokan Yamashiroya (Yufuin)",
   "name_ja": "旅館 山城屋",
-  "place": "Yufuin",
+  "place": "Yunohira Onsen, Yufu",
   "url": null,
   "maps": "旅館 山城屋 由布院",
-  "note": "Wooden ryokan in Yufuin that welcomes international guests and tattoos; day-use bathing usually 10:00–16:00.",
+  "note": "Wooden ryokan in Yunohira Onsen (a separate hot spring village in Yufu City, not central Yufuin). Oita Prefecture's official tourism site says guests with tattoos are welcome. A listing site reports day bathing 10:00–16:00 — phone ahead to confirm.",
   "bookable": true
  },
  {
@@ -524,7 +524,7 @@ const FACILITIES = [
   "place": "Yufuin",
   "url": null,
   "maps": "山のホテル夢想園",
-  "note": "Famous for its huge open-air bath facing Mt. Yufu. Private family baths available on a walk-in basis — use these if you have tattoos.",
+  "note": "Famous for its huge open-air bath facing Mt. Yufu, with private baths as well. We found no published tattoo policy for the shared baths (December 2026) — use a private bath and confirm at the desk.",
   "bookable": true
  },
  {
@@ -651,6 +651,91 @@ const FACILITIES = [
   "url": null,
   "maps": "ホテルまほろば 登別温泉町65",
   "note": "Large Noboribetsu hotel. In a 2024 answer on a Japanese booking site, the hotel said tattooed guests can't use the large baths or shared open-air baths and should book a room with its own open-air bath (there are no reservable private baths). Confirm when booking.",
+  "bookable": true
+ },
+ {
+  "id": "obinata",
+  "area": "hakuba",
+  "type": "fully_allowed",
+  "kind": "Day-use onsen (seasonal)",
+  "name_en": "Obinata no Yu",
+  "name_ja": "おびなたの湯",
+  "place": "Happo, Hakuba",
+  "url": "https://hakuba-happo-onsen.jp/dayuse/",
+  "maps": "おびなたの湯 白馬",
+  "note": "Open-air bath run by the Happo onsen operator, whose official FAQ says tattooed guests are welcome. Day bathing is summer-season only (25 April–31 October in 2026); in winter the bath switches to private hire by reservation."
+ },
+ {
+  "id": "sato-no-yu",
+  "area": "hakuba",
+  "type": "private_onsen",
+  "kind": "Private bath (winter)",
+  "name_en": "Sato no Yu",
+  "name_ja": "郷の湯",
+  "place": "Happo, Hakuba",
+  "url": "https://hakuba-happo-onsen.jp/dayuse/",
+  "maps": "郷の湯 白馬",
+  "note": "Winter-only private hire of an indoor hot spring bath, by reservation: 18 December 2026 to 31 March 2027, 13:00–20:30, ¥25,000 per hour for up to 5 people (¥5,000 per extra person). The operator also welcomes tattooed guests."
+ },
+ {
+  "id": "nageshi",
+  "area": "beppu",
+  "type": "fully_allowed",
+  "kind": "Municipal onsen",
+  "name_en": "Nageshi Onsen",
+  "name_ja": "永石温泉",
+  "place": "Minami-machi, Beppu",
+  "url": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail3.html",
+  "maps": "永石温泉 別府市南町2-2",
+  "note": "City-run bathhouse, open 6:30–22:30 with a 14:00–15:00 cleaning break; adults ¥200, closed the second Tuesday of the month (dates can shift around holidays). Oita Prefecture's official tourism site says tattoos are permitted throughout."
+ },
+ {
+  "id": "furosen",
+  "area": "beppu",
+  "type": "fully_allowed",
+  "kind": "Municipal onsen",
+  "name_en": "Furosen Onsen",
+  "name_ja": "不老泉",
+  "place": "Chuo-machi, Beppu",
+  "url": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail5.html",
+  "maps": "不老泉 別府市中央町7-16",
+  "note": "City-run bathhouse, open 6:30–22:30 with a 14:00–15:00 cleaning break; adults ¥250, closed the first Monday of the month (dates can shift around holidays). Oita Prefecture's official tourism site says tattoos are permitted throughout. About 5 minutes' walk from Beppu Station."
+ },
+ {
+  "id": "kaimonji",
+  "area": "beppu",
+  "type": "fully_allowed",
+  "kind": "Municipal onsen",
+  "name_en": "Kaimonji Onsen",
+  "name_ja": "海門寺温泉",
+  "place": "Kitahama, Beppu",
+  "url": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail7.html",
+  "maps": "海門寺温泉 別府市北浜2-3-2",
+  "note": "City-run bathhouse, open 6:30–22:30 with a 14:00–15:00 cleaning break; adults ¥250, closed the second Monday of the month (dates can shift around holidays). Oita Prefecture's official tourism site says tattoos are permitted throughout. About 5 minutes' walk from Beppu Station."
+ },
+ {
+  "id": "kiyosen",
+  "area": "beppu",
+  "type": "fully_allowed",
+  "kind": "Municipal onsen",
+  "name_en": "Kiyosen Onsen",
+  "name_ja": "亀陽泉",
+  "place": "Kamegawa, Beppu",
+  "url": "https://www.city.beppu.oita.jp/sisetu/shieionsen/kiyosen.html",
+  "maps": "亀陽泉 別府市亀川中央町10-26",
+  "note": "City-run bathhouse, open 6:30–22:30 with a 14:00–15:00 cleaning break; adults ¥250, closed the first Wednesday of the month (dates can shift around holidays). Oita Prefecture's official tourism site says tattoos are permitted throughout. About 8 minutes' walk from JR Kamegawa Station."
+ },
+ {
+  "id": "chalet-ivy",
+  "area": "hokkaido",
+  "type": "sticker_ok",
+  "kind": "Onsen hotel",
+  "name_en": "Chalet Ivy Jozankei",
+  "name_ja": "シャレーアイビー定山渓",
+  "place": "Jozankei, Sapporo",
+  "url": "https://chaletivy.com/jozankei/frequently-asked-questions/",
+  "maps": "シャレーアイビー定山渓",
+  "note": "Small hotel where every room has its own hot spring bath. Its official FAQ says a tattoo that a small sticker (sold at the front desk) can cover is fine in the public bath; with a larger one, use your room's bath. The public bath is for staying guests only.",
   "bookable": true
  }
 ];

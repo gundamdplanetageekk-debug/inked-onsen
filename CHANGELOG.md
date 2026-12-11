@@ -61,3 +61,17 @@
 - **主な情報源**: 1010.kyoto, yutonamisha.com, kurama-spa.com, news.yahoo.co.jp（鞍馬温泉再開）, pref.kyoto.jp（入浴料金・子ども無料事業）, ja.kyoto.travel, global.kyoto.travel（Kyo Navi 銭湯一覧PDF 2026/8）, okuhida.or.jp, kankou-gifu.jp, prtimes.jp（稲荷湯）, dormy-hotels.com, hoshinoresorts.com（FAQ）, japlanease.com, radium.co.jp, kamenoi-hotels.com/fuji/faq/, glamping-oshino.com/qa/, jalan.net（まほろばQ&A）, snowmonkeyresorts.com
 - **保留（根拠不一致）**: 第一滝本館（登別）, Fuji Marriott Lake Yamanaka, さがの温泉 天山の湯
 - **次回の検証候補（未検証の古い順）**: hakuba 3件（happo-no-yu, mimizuku, nozawa-oyu）, beppu 5件, その後 hokkaido/osaka/fuji の初回検証分
+
+## 2026-12-11（週次レビュー #4）
+- **検証（8件）**: happo-no-yu, mimizuku, nozawa-oyu, takegawara, hyotan, tanoyu, yamashiroya, musouen
+  - happo-no-yu / mimizuku: 運営会社の公式FAQ（日英）で「タトゥーのある方も利用可」を確認。公式URL・料金・時間を追記。2018年の観光庁多言語DBには「禁止」の記述があるが、現行の運営FAQを優先。mimizukuの「Snow Peak Land駅から徒歩」は誤りで、公式アクセス（JR白馬駅から徒歩約10分）に修正
+  - nozawa-oyu: 観光協会の公式ページにタトゥー方針の記載なし → その旨を明記。公式URL追加
+  - takegawara / hyotan / tanoyu / yamashiroya: 大分県公式観光サイトのタトゥー対応一覧に掲載を確認。takegawaraの「別府唯一の屋内砂湯」は削除。yamashiroyaの所在地は湯平温泉（由布市）に修正
+  - musouen: 共用浴場の方針は未公開 → "confirm at the desk"
+- **追加（7件）**: 永石温泉・不老泉・海門寺温泉・亀陽泉（別府市営、大分県公式一覧）, おびなたの湯・郷の湯（白馬、運営公式）, シャレーアイビー定山渓（公式FAQ、小さいものはシールで可）
+- **削除**: なし
+- **ガイド追加**: Winter Onsen in Japan: Snow Baths, Safety and Tattoo Tips（/guides/winter-onsen-snow-baths/）
+- **ページ改善**: Beppu（市営温泉の料金・清掃時間・徒歩圏、掲載施設でも制限がある点、FAQ追加）。Hakuba（公式FAQ・料金・冬季貸切を反映）、Sapporo（シャレーアイビー追加）
+- **Growth（docs/IDEAS.md）**: 季節ガイド（冬）を実施。新アイデア2件追記
+- **主な情報源**: hakuba-happo-onsen.jp（inquiry, english/inquiry, dayuse）, nozawakanko.jp/hotspring/, oita-tourism.com/en/onsenStories/detail_67.html, city.beppu.oita.jp（市営温泉ページ）, hyotan-onsen.com/english/, chaletivy.com/jozankei/frequently-asked-questions/, jozankei.jp/en/hotel/charet-ivy/, caa.go.jp（caution_067）
+- **次回の検証候補（未検証の古い順）**: hokkaido（hoheikyo, takinoya, yuen-sapporo は11/30確認分）, osaka・fujiの11/30確認分（solaniwa, irifune, yata, konansou, fuji-lake-hotel, ubuya）, 次いで 12/2確認の tokyo・hakone

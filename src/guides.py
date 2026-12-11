@@ -243,4 +243,51 @@ GUIDES = [
   ],
   "areas": ["hakone", "fuji", "tokyo"],
  },
+ {
+  "slug": "winter-onsen-snow-baths",
+  "emoji": "❄️",
+  "title": "Winter Onsen in Japan: Snow Baths, Safety and Tattoo Tips",
+  "h1": "Winter onsen in Japan: how to enjoy a snow bath",
+  "meta": "How to enjoy an outdoor onsen in the Japanese winter: where to go with tattoos, what to bring, seasonal closures and official advice on bathing safely in the cold.",
+  "lead": "Steam rising into freezing air, snow on the rocks around you — winter is many people's favorite time for a hot spring. It also takes a little more planning than a summer soak. Here's what to know, including places that work if you have tattoos.",
+  "body": [
+   ("What a snow bath is like",
+    "<p>An outdoor bath is called a <em>rotenburo</em> (露天風呂). In snow country in winter, your head stays cool in the night air while your body is deep in hot water, so a soak can feel comfortable for longer than you expect. Snow is never guaranteed, though: it depends on the weather, the altitude and the month.</p>"
+    "<p>The cold part is the walk. At most onsen you undress, wash indoors and then step outside wearing nothing but a small towel, so move carefully on wet or icy stone. The towel stays out of the water — fold it on your head or leave it on a dry ledge.</p>"),
+   ("Where to try it with tattoos",
+    "<ul class='list-disc pl-5 space-y-2'>"
+    "<li><strong>Hakuba:</strong> the operator of <strong>Happo no Yu</strong> and <strong>Mimizuku no Yu</strong> says in its official FAQ that tattooed guests are welcome, and both open daily. In winter you can also reserve <strong>Sato no Yu</strong> for private use. See the <a href='/hakuba/' class='text-ai underline'>Hakuba page</a>.</li>"
+    "<li><strong>Nozawa Onsen:</strong> a ski village with 13 free public bathhouses. They are mostly about very hot indoor soaking and village atmosphere rather than snow views, and no official tattoo policy is published.</li>"
+    "<li><strong>Jozankei, near Sapporo:</strong> <strong>Hoheikyo Onsen</strong> is known for its large open-air baths and for welcoming tattooed bathers. Several other Jozankei baths refuse tattoos, so check the <a href='/hokkaido/' class='text-ai underline'>Sapporo page</a> before choosing.</li>"
+    "<li><strong>Anywhere:</strong> a ryokan room with its own open-air tub gives you the view with no rules to worry about. Our <a href='/guides/private-onsen-kashikiri/' class='text-ai underline'>private onsen guide</a> explains how to book one.</li>"
+    "</ul>"),
+   ("Stay safe: the temperature jump",
+    "<p>Moving between a cold changing room, hot water and freezing air makes your blood pressure swing. Japan's Consumer Affairs Agency warns that bathtub accidents among older people rise in winter. Its advice is written for baths at home, but it is sensible at an onsen too:</p>"
+    "<ul class='list-disc pl-5 space-y-2'>"
+    "<li>aim for water of 41°C or below and soak for no more than about 10 minutes at a time;</li>"
+    "<li>don't bathe straight after a meal, after drinking or after taking medicine;</li>"
+    "<li>warm up before you get in, and drink water;</li>"
+    "<li>stand up slowly;</li>"
+    "<li>tell your travel companion you're going.</li>"
+    "</ul>"
+    "<p>Many onsen are hotter than 41°C, so take shorter dips there. If you are pregnant, older, or have heart disease or high blood pressure, consult your doctor before your trip and read our <a href='/guides/onsen-health-safety-precautions/' class='text-ai underline'>onsen safety guide</a>.</p>"),
+   ("What to bring",
+    "<ul class='list-disc pl-5 space-y-2'>"
+    "<li>A small towel and a larger one — many public baths don't include them.</li>"
+    "<li>A bag for wet items, and moisturiser for dry winter skin.</li>"
+    "<li>Warm layers and shoes with grip for the walk back.</li>"
+    "<li>Cash for entry, lockers and donation boxes.</li>"
+    "<li>Spare waterproof patches if you rely on covering — see <a href='/guides/tattoo-cover-stickers-onsen/' class='text-ai underline'>when stickers work</a>.</li>"
+    "</ul>"),
+   ("Check the winter schedule",
+    "<p>Winter changes how some places operate. In Hakuba, <strong>Obinata no Yu</strong> is a day-use bath only in the warmer months and switches to private reservations in winter. Many facilities also close for a few days of maintenance in December or change hours over New Year, and heavy snow can delay buses. Check the official website on the day you go, and find out the time of the last bus back before you get in the water.</p>"
+    "<p>At the front desk, our full-screen <a href='/#phrases' class='text-ai underline'>Japanese phrase cards</a> let you ask about tattoos and private baths without speaking Japanese.</p>"),
+  ],
+  "faq": [
+   ("Can I use an outdoor onsen when it is snowing?", "Usually, yes. Outdoor baths are popular in snow. Facilities may close them in severe weather or run different hours in winter, so check before you go."),
+   ("Is it dangerous to bathe outdoors in winter?", "Sudden changes between cold and heat strain the body. Keep soaks short, stand up slowly, don't bathe after drinking, and consult your doctor if you have a heart or blood pressure condition."),
+   ("Can I wear a swimsuit in a winter rotenburo?", "At regular onsen, no. Bathing is nude, as in the indoor baths. Swimsuits are only used in specially designated spa areas."),
+  ],
+  "areas": ["hakuba", "hokkaido"],
+ },
 ]
