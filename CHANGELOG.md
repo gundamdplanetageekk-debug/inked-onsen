@@ -97,3 +97,18 @@
 - **変更**: shirouma-so（貸切は月〜土・不定休を追記）, yuen-sapporo（大きなタトゥーは予約前に確認と追記）, takinoya（第三者ガイドでは共用浴場不可、客室風呂を前提にと追記）, konansou（過ぎたメンテ日付の記載を削除）
 - **追加・削除**: なし（今週の追加・ガイド・ページ改善は #3・#4 で実施済み）
 - **主な情報源**: tateba.com, shiroumaso.com/spring.html, kashikirionsen.com, japanese-onsen.com（滝乃家）, tattoofriendlyonsen.com（由縁）, tattoo-ja.com, travel.navitime.com, campinjapan.com, japanryokanguide.com, ryokansofjapan.com, ja.tattoo-go.in
+
+## 2026-12-14（週次レビュー #5）
+- **検証（11件）**
+  - 公式・公的ページ: funaoka（京都市観光案内所の銭湯一覧 2026/8 でタトゥーOK・火曜定休 → 注記を更新）, goko-yu（同一覧でOK）, yuen-sapporo（公式Q&Aでシール可）, yoshinoike（山梨県公式でタトゥーフレンドリー）, obinata / sato-no-yu（運営の冬季告知 12/2 → 料金・定休日を更新）, hakone-yuryo（年末年始の営業案内）, tenzan（公式サイトのお知らせ。今回タトゥー方針は再確認していない）
+  - 第三者情報のみ（公式未確認・次回も対象）: konansou, utopia-shiratama, yata
+  - 公式が取得できず、または記載を確認できず: hoheikyo, takinoya, ubuya, fuji-lake-hotel
+- **追加（6件、合計62件）**: 小杉湯（杉並の地域情報サイト・NAVITIME）, トロン温泉稲荷・天翔の湯・さがの温泉 天山の湯（京都市観光案内所の一覧）, 定山渓 ゆらく草庵・ラビスタ富士河口湖（第三者ガイド2件。公式は未確認のため「予約時に確認」）
+- **追加を見送り**: ふじやま温泉（2026年11月末時点で休館中との情報）
+- **削除**: なし
+- **ガイド追加**: Onsen with Kids in Japan（/guides/onsen-with-kids/）
+- **ページ改善**: Fuji（高速バス・特急・周遊バスの案内、日帰り施設の注意、FAQ 2件追加）。Kyoto の戦略欄を更新
+- **Growth（docs/IDEAS.md）**: 箱根・白馬ページに「年末年始 2026–27」欄を追加。新アイデア追記
+- **主な情報源**: global.kyoto.travel（25-pdf.pdf）, uds-hotels.com, yamanashi-kankou.jp, hakuba-happo-onsen.jp/blog/info/1032・1038, hakoneyuryo.jp/price, tenzan.jp, experience-suginami.tokyo, japantravel.navitime.com, japanese-onsen.com, mjkzo.com, fuji-yurari.jp/qa.html, fujiyamasan.com, rilg.or.jp, city.nerima.tokyo.jp, pref.osaka.lg.jp, bus.fujikyu.co.jp, ekitan.com
+- **次回の検証候補**: hoheikyo, takinoya, ubuya, fuji-lake-hotel, 12/2確認の tokyo・hakone、次いで takayama
+

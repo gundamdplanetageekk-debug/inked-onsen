@@ -243,7 +243,7 @@
    "place": "Murasakino, Kita-ku",
    "url": "https://1010.kyoto/spot/funaokaonsen/",
    "maps": "船岡温泉 京都",
-   "note": "Kyoto's most famous old sento, in a building dating from 1923, with carved wooden panels and an outdoor bath. Widely reported as tattoo-friendly, though it publishes no policy. The Kyoto sento cooperative lists it as closed Tuesdays (some guides say open daily), so check before you go. Pairs well with Kinkaku-ji."
+   "note": "Kyoto's most famous old sento, in a building dating from 1923, with carved wooden panels and an outdoor bath. Kyoto City's tourist information list (August 2026) marks it tattoo OK and closed on Tuesdays. Pairs well with Kinkaku-ji."
   },
   {
    "id": "umeyu",
@@ -663,7 +663,7 @@
    "place": "Happo, Hakuba",
    "url": "https://hakuba-happo-onsen.jp/dayuse/",
    "maps": "おびなたの湯 白馬",
-   "note": "Open-air bath run by the Happo onsen operator, whose official FAQ says tattooed guests are welcome. Day bathing is summer-season only (25 April–31 October in 2026); in winter the bath switches to private hire by reservation."
+   "note": "Open-air bath run by the Happo onsen operator, which welcomes tattooed guests. Ordinary day bathing is for the warmer months. From 18 December 2026 to 31 March 2027 it is private hire only, by online reservation: ¥30,000 per hour for up to 5 people, closed Thursdays."
   },
   {
    "id": "sato-no-yu",
@@ -675,7 +675,7 @@
    "place": "Happo, Hakuba",
    "url": "https://hakuba-happo-onsen.jp/dayuse/",
    "maps": "郷の湯 白馬",
-   "note": "Winter-only private hire of an indoor hot spring bath, by reservation: 18 December 2026 to 31 March 2027, 13:00–20:30, ¥25,000 per hour for up to 5 people (¥5,000 per extra person). The operator also welcomes tattooed guests."
+   "note": "Winter-only private hire of an indoor hot spring bath, by reservation: 18 December 2026 to 31 March 2027, 13:00–20:30, ¥25,000 per hour for up to 5 people (¥5,000 per extra person). Closed Wednesdays, including over New Year. The operator also welcomes tattooed guests."
   },
   {
    "id": "nageshi",
@@ -749,6 +749,80 @@
    "url": "https://koganeyu.com/tokyo",
    "maps": "黄金湯 墨田区太平4-14-6",
    "note": "Renovated sento with sauna, 6 minutes' walk from Kinshicho Station. Its official site says guests with tattoos may bathe. Open 6:00–9:00 and 11:00–0:30, closed the 2nd and 4th Mondays; ¥600 for 90 minutes, sauna extra."
+  },
+  {
+    "id": "kosugiyu",
+    "area": "tokyo",
+    "type": "fully_allowed",
+    "kind": "Sento",
+    "name_en": "Kosugi-yu",
+    "name_ja": "小杉湯",
+    "place": "Koenji, Suginami",
+    "url": "http://kosugiyu.co.jp",
+    "maps": "小杉湯 高円寺北3-32",
+    "note": "Much-loved neighborhood sento about 5 minutes' walk from the north exit of JR Koenji Station, known for its milk bath. Suginami's local tourism site says tattoos are no problem here. Closed Thursdays; opens early at weekends."
+  },
+  {
+    "id": "thron-inari",
+    "area": "kyoto",
+    "type": "fully_allowed",
+    "kind": "Sento",
+    "name_en": "Thron Onsen Inari",
+    "name_ja": "トロン温泉稲荷",
+    "place": "Senbon-Sanjo, near Nijo Station",
+    "url": "https://global.kyoto.travel/resource/global/download/25-pdf.pdf",
+    "maps": "トロン温泉稲荷 京都",
+    "note": "Local bathhouse that Kyoto City's tourist information list (August 2026) marks as tattoo OK. Closed Fridays; opens from late afternoon, and from 9:30 on Sundays. About 10 minutes' walk from JR Nijo Station. No open-air bath."
+  },
+  {
+    "id": "tensho-no-yu",
+    "area": "kyoto",
+    "type": "fully_allowed",
+    "kind": "Sento",
+    "name_en": "Tensho-no-yu",
+    "name_ja": "天翔の湯",
+    "place": "Nishikyogoku, west Kyoto",
+    "url": "https://global.kyoto.travel/resource/global/download/25-pdf.pdf",
+    "maps": "天翔の湯 京都 西京極",
+    "note": "Sento with an open-air bath, marked tattoo OK on Kyoto City's tourist information list (August 2026). Open from 15:00 to midnight, closed Tuesdays. Use Hankyu Nishikyogoku Station."
+  },
+  {
+    "id": "sagano-tenzan",
+    "area": "kyoto",
+    "type": "fully_allowed",
+    "kind": "Super sento (onsen)",
+    "name_en": "Sagano Onsen Tenzan-no-yu",
+    "name_ja": "さがの温泉 天山の湯",
+    "place": "Sagano, west Kyoto",
+    "url": "https://global.kyoto.travel/resource/global/download/25-pdf.pdf",
+    "maps": "さがの温泉 天山の湯",
+    "note": "Larger hot spring bathhouse with open-air baths, from ¥1,200. Kyoto City's tourist information list (August 2026) marks it tattoo OK; confirm at the desk, especially with large tattoos. Closed the 3rd Monday. Near Arisugawa on the Randen tram."
+  },
+  {
+    "id": "yuraku-soan",
+    "area": "hokkaido",
+    "type": "private_onsen",
+    "kind": "Ryokan",
+    "name_en": "Jozankei Yuraku Soan",
+    "name_ja": "定山渓 ゆらく草庵",
+    "place": "Jozankei Onsen, Sapporo",
+    "url": null,
+    "maps": "定山渓 ゆらく草庵",
+    "note": "Ryokan where every room has its own natural hot spring bath, plus private baths you can use without sharing. A recent Japanese guide reports that tattoos are not allowed in the large shared baths, so plan on the private ones and confirm when booking.",
+    "bookable": true
+  },
+  {
+    "id": "lavista-fuji",
+    "area": "fuji",
+    "type": "private_onsen",
+    "kind": "Hotel",
+    "name_en": "La Vista Fujikawaguchiko",
+    "name_ja": "ラビスタ富士河口湖",
+    "place": "Kawaguchi, north of Lake Kawaguchi",
+    "url": null,
+    "maps": "ラビスタ富士河口湖",
+    "note": "Mt. Fuji view hotel with four private baths and in-room onsen in many rooms. Guides report that tattooed guests should not use the large shared baths, so use the private or in-room baths and confirm when booking.",
+    "bookable": true
   }
  ]
 }

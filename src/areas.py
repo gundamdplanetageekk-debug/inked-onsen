@@ -24,6 +24,7 @@ AREAS_CONTENT = {
   ]
  },
  "hakone": {
+  "season": ["Hakone Yuryo uses weekend and holiday hours and prices from 26 December 2026 to 3 January 2027 (<a href=\"https://www.hakoneyuryo.jp/price/\" target=\"_blank\" rel=\"noopener\" class=\"text-ai underline\">official hours page</a>).", "Tenzan has announced that its men's kiln bath (窯風呂) is closed for work until 31 December 2026 (<a href=\"https://tenzan.jp/\" target=\"_blank\" rel=\"noopener\" class=\"text-ai underline\">official site</a>)."],
   "transport": ('Hakone Freepass & Romancecar tickets', 'Hakone Freepass'),
   "title": "Tattoo-Friendly Onsen in Hakone (incl. Private Baths)",
   "h1": "Hakone with tattoos: private baths & welcoming ryokan",
@@ -52,20 +53,22 @@ AREAS_CONTENT = {
   "meta": "Soak with a view of Mt. Fuji even with tattoos: Kawaguchiko ryokan with private open-air baths and in-room onsen, plus tips for tattooed travelers.",
   "hero": "Nothing beats watching Mt. Fuji from your own hot spring tub — and around Lake Kawaguchi, a private bath is the tattoo-proof way to do it.",
   "intro": [
-    "Kawaguchiko is about two hours from Shinjuku by highway bus. Public day-use onsen around the lakes mostly follow traditional no-tattoo rules, so this is the area where <strong>booking the right room matters most</strong>.",
-    "Look for ryokan rooms with a private open-air bath (<em>rotenburo-tsuki kyakushitsu</em>) or inns with rentable private baths. Many Fuji-view rooms sell out months ahead for autumn leaves and New Year."
+    "Kawaguchiko is under two hours from Shinjuku. Many day-use onsen around the lakes follow traditional no-tattoo rules — the day spa <strong>Fuji Chobo-no-Yu Yurari (富士眺望の湯 ゆらり)</strong> in nearby Narusawa, for example, says in its official FAQ that tattooed guests may not bathe even if the tattoo is covered with stickers. This is the area where <strong>booking the right room matters most</strong>.",
+    "Look for ryokan and hotel rooms with a private open-air bath (<em>rotenburo-tsuki kyakushitsu</em>) or places with private baths, such as <strong>Konansou</strong>, <strong>Fuji Lake Hotel</strong> or <strong>La Vista Fujikawaguchiko</strong>. For a day visit, <strong>Yoshinoike Onsen</strong> in Fujiyoshida is marked tattoo-friendly on Yamanashi's official tourism site. Fuji-view rooms can sell out early for autumn leaves and New Year."
   ],
   "strategy": {
     "small": "Some hotels accept covered tattoos in shared baths — but in-room baths remove all doubt.",
     "large": "Only book rooms with a private open-air bath, or inns with reservable private baths.",
     "private": "Fuji-view rooms with private baths are the region's signature splurge."
   },
-  "access": "Highway buses run from Busta Shinjuku to Kawaguchiko Station. Many lakeside ryokan offer shuttles from the station.",
+  "access": "From Shinjuku, the highway bus leaves from Busta Shinjuku and takes about 1 hour 45 minutes to Kawaguchiko Station (Fujikyu lists ¥2,200 for adults, ¥2,000 booked online; traffic can add time). By train, the Fuji Excursion limited express runs direct to Kawaguchiko in just under 2 hours; all seats are reserved, so book ahead. Around the lakes, Fujikyu's 2-day Fuji Five Lakes bus passport (¥3,300 for adults) covers the sightseeing buses and local routes. Fares can change, so check the Fujikyu website. Many lakeside ryokan offer shuttles from the station — ask when you book.",
   "faq": [
     ("Can I see Mt. Fuji from a private onsen?", "Yes — many lakeside ryokan in Kawaguchiko have rooms with open-air baths facing Mt. Fuji. Request a Fuji-view room when booking."),
     ("Are public onsen near Mt. Fuji tattoo-friendly?", "Most are not. Choose a private bath or in-room bath to be safe."),
-    ("When is the best time to see Mt. Fuji clearly?", "Winter mornings are usually the clearest. Summer is often hazy or cloudy.")
-  ]
+    ("When is the best time to see Mt. Fuji clearly?", "Winter mornings are usually the clearest. Summer is often hazy or cloudy."),
+   ("Can I cover my tattoo with a sticker near Mt. Fuji?", "Sometimes, but not everywhere. Each facility sets its own limit on sticker size and number, and some refuse tattoos even when covered. Check the official rules before you travel, or book a private bath."),
+("Do I need to reserve the train to Kawaguchiko?", "Yes for the Fuji Excursion limited express: all seats are reserved. Highway buses from Shinjuku are also worth booking ahead at weekends and holidays.")
+  ],
  },
  "kyoto": {
   "transport": ('Shinkansen tickets to Kyoto', 'Shinkansen Tokyo Kyoto'),
@@ -81,7 +84,7 @@ AREAS_CONTENT = {
   ],
   "strategy": {
     "small": "Most local sento are relaxed — cover it if you see a no-tattoo sign.",
-    "large": "Goko-yu (listed tattoo OK by the city tourist office), Kurama Onsen (official FAQ) and the historic sento below.",
+    "large": "Goko-yu, Funaoka Onsen, Thron Onsen Inari, Tensho-no-yu and Sagano Tenzan-no-yu (all marked tattoo OK on the city tourist office's list), or Kurama Onsen (official FAQ).",
     "private": "Arashiyama ryokan often have in-room baths for a private soak."
   },
   "access": "City buses reach Funaoka Onsen (near Kinkaku-ji) and Goko-yu (Omiya Gojo stop). For Kurama, take the Eizan Railway from Demachiyanagi (about 30 minutes) or the subway to Kokusaikaikan and Kyoto Bus 52; Kurama is outside the city bus and subway one-day pass area, so expect an extra fare.",
@@ -140,6 +143,7 @@ AREAS_CONTENT = {
   ]
  },
  "hakuba": {
+  "season": ["Winter private hire runs from 18 December 2026 to 31 March 2027 at <a href=\"https://hakuba-happo-onsen.jp/blog/info/1032/\" target=\"_blank\" rel=\"noopener\" class=\"text-ai underline\">Obinata no Yu</a> (closed Thursdays) and <a href=\"https://hakuba-happo-onsen.jp/blog/info/1038/\" target=\"_blank\" rel=\"noopener\" class=\"text-ai underline\">Sato no Yu</a> (closed Wednesdays). Both weekly closing days apply over New Year too."],
   "transport": ('Hakuba transfers & ski rentals', 'Hakuba transfer'),
   "title": "Tattoo-Friendly Onsen in Hakuba & Nozawa Onsen",
   "h1": "Hakuba & Nozawa with tattoos: après-ski soaking",

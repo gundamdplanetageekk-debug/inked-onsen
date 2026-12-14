@@ -108,6 +108,11 @@ def area_page(aid, c):
                'class="block rounded-2xl border border-ai/30 bg-white p-5 hover:border-ai"><p class="font-semibold">🎿 Skiing first?</p>'
                '<p class="text-sm text-sumi/70 mt-1">Hakuba Snow Compass ranks all 10 Hakuba resorts for today\'s weather — then come back for your soak.</p></a></section>'
                ) if aid == "hakuba" else ""
+    season_box = ('<section class="pt-10"><h2 class="font-serif text-2xl">Year-end &amp; New Year 2026–27</h2>'
+                  '<ul class="list-disc pl-5 mt-3 space-y-2 text-[15px] leading-relaxed text-sumi/85">'
+                  + "".join(f"<li>{i}</li>" for i in c["season"]) +
+                  '</ul><p class="text-xs text-sumi/50 mt-2">From notices checked on 14 December 2026. Other places may also change hours, so check before you go.</p></section>\n'
+                  ) if c.get("season") else ""
     body = f"""
 <header class="seigaiha text-washi">
   <div class="max-w-3xl mx-auto px-5 pt-6 pb-10">
@@ -157,7 +162,7 @@ def area_page(aid, c):
     </div>
   </section>
 
-{stays_cta}{ski_cta}
+{season_box}{stays_cta}{ski_cta}
   <section class="pt-10">
     <h2 class="font-serif text-2xl">Getting there &amp; tips</h2>
     <p class="mt-3 text-[15px] leading-relaxed text-sumi/85">{esc(c['access'])}</p>

@@ -13,10 +13,13 @@ Each weekly run: implement ONE item from "Backlog" (verified facts only), move i
 - Sento-by-neighborhood pages for Tokyo (only facilities verified in the last month).
 - Show an "evidence level" badge on each card (official statement / tourism office listing / media reports only), since many listings rest on media reports rather than the facility's own policy.
 - Kyoto: add the city tourist office's sento list (Kyo Navi PDF) as a linked source and track its tattoo column each month.
-- Year-end/New Year closure notes per area (from official notices only), updated each December.
+- Extend the year-end/New Year box to more areas as official notices appear (Fuji, Kyoto, Beppu); remove or refresh it in mid-January 2027.
 - Beppu city-run bath comparison table (price, monthly closing day, walk from station) using only city pages.
+- "Closed for renovation" watch list: note well-known baths that are temporarily shut (e.g. Fujiyama Onsen near Fuji-Q) so travelers don't turn up to a locked door.
+- Family filter or notes: which listed places have private baths that families can book, from official pages only.
 
 ## Done
+- 2026-12-14: "Year-end & New Year 2026–27" box on the Hakone and Hakuba area pages, from official notices.
 - 2026-12-11: Seasonal guide "Winter Onsen in Japan" (/guides/winter-onsen-snow-baths/).
 - 2026-12-07: Guide "Tattoo-Friendly Onsen Day Trips from Tokyo" (/guides/tattoo-friendly-onsen-day-trips-from-tokyo/), covering Hakone, Fujiyoshida and Tokyo sento.
 - 2026-12-02: "Where to stay nearby" box on Tokyo, Osaka, Kyoto, Hakuba and Sapporo area pages linking to Tattoo-Friendly Stays city pages.
