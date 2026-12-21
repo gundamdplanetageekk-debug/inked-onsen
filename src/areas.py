@@ -105,6 +105,7 @@ AREAS_CONTENT = {
   "intro": [
     "Natural hot springs are rare in central Osaka, but local sento are everywhere, and many are tattoo-tolerant. The big leisure spa parks are a different story: rules there range from \"cover it up\" to an outright ban.",
     "Sento such as Healthy Onsen Tateba (near Namba), Utopia Shiratama Onsen (near Kyobashi) and Shinsekai Radium Onsen (by Tsutenkaku) state on their own websites that tattooed guests are welcome.",
+    "Ofuroya Wako in Nishinari has a \"tattoo OK\" section on its own site that says tattooed guests, including foreign visitors, can bathe; it is about a 4-minute walk from Dobutsuen-mae Station, opens at 6:00 and closes on Wednesdays. Dream Public Bath Goshiki in Toyonaka (just north of the city) and Suehiro-yu in Nihonbashi are reported as tattoo-friendly by guide sites only, so confirm at the desk.",
     "<strong>Avoid Spa World</strong> if you have any tattoo — it refuses even covered tattoos. Solaniwa Onsen accepts tattoos only if they are completely covered with its own stickers, sold on site."
   ],
   "strategy": {
@@ -117,6 +118,7 @@ AREAS_CONTENT = {
     ("Is Spa World tattoo-friendly?", "No. Spa World bans tattoos, and does not allow tattoo cover patches either."),
     ("Can I go to Solaniwa Onsen with tattoos?", "Only if the tattoo is completely covered with Solaniwa's own cover stickers, which are sold on site. Visible tattoos are refused."),
     ("Are Osaka sento tattoo-friendly?", "Many neighborhood sento are relaxed about tattoos. Check for signs at the entrance."),
+    ("Which Osaka bath says in writing that tattoos are fine?", "Ofuroya Wako (Nishinari), Healthy Onsen Tateba and Shinsekai Radium Onsen all state it on their own websites. For others, such as Goshiki and Suehiro-yu, the evidence is guide-site reports, so confirm at the desk."),
     ("How much does a sento cost in Osaka?", "Osaka Prefecture caps regular sento admission at ¥600 for adults (since April 2025). Saunas, towels and soap usually cost extra.")
   ]
  },

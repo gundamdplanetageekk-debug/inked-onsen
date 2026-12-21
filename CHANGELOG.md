@@ -112,3 +112,13 @@
 - **主な情報源**: global.kyoto.travel（25-pdf.pdf）, uds-hotels.com, yamanashi-kankou.jp, hakuba-happo-onsen.jp/blog/info/1032・1038, hakoneyuryo.jp/price, tenzan.jp, experience-suginami.tokyo, japantravel.navitime.com, japanese-onsen.com, mjkzo.com, fuji-yurari.jp/qa.html, fujiyamasan.com, rilg.or.jp, city.nerima.tokyo.jp, pref.osaka.lg.jp, bus.fujikyu.co.jp, ekitan.com
 - **次回の検証候補**: hoheikyo, takinoya, ubuya, fuji-lake-hotel, 12/2確認の tokyo・hakone、次いで takayama
 
+
+## 2026-12-21（週次レビュー #6）
+- **検証（8件）**: ubuya（公式Q&Aで原則不可・カバーシール2枚10×10cmなら可、再確認）, hoheikyo / daikokuyu / kairyoyu / kotobukiyu（公式サイトにタトゥー記載なし、営業中 → 注記に "confirm at the desk" を追記）, fuji-lake-hotel（公式にタトゥー記載なし、営業中）, takinoya / konparuyu（公式サイトが取得できず未確認）
+- **追加（5件、合計67件）**: おふろや和光（大阪・公式に「タトゥーOK」）, 夢の公衆浴場 五色（豊中・ガイドサイト2件のみ、公式に記載なし → 要確認）, 末広湯（日本橋・同上）, Kasuitei Ooya・Rakuyu（河口湖・貸切風呂。ガイドサイト2件、公式未確認 → 予約時に確認）
+- **削除**: なし
+- **ガイド追加**: Staying at a Ryokan in Japan, Step by Step（/guides/ryokan-stay-step-by-step/）
+- **ページ改善**: Osaka（和光・五色・末広湯の追記、FAQ追加）
+- **追加を見送り**: 第一滝本館（情報が食い違う）、北海道のa4jp単独情報の施設群（根拠1件のみ）、白馬・Fuji の単独情報施設
+- **主な情報源**: ofuroya-wako.com, goshiki.co.jp, ubuya.co.jp/qa, hoheikyo.co.jp, daikokuyu.com, kairyou-yu.com, kotobukiyu.jp, fujilake.co.jp, tattoofriendlyonsen.com, tattoo-friendly.com, tattoo-ja.com, oyumeguri.com
+- **次回の検証候補**: takinoya, konparuyu（公式取得不可）、gora-kansuiro, hakone-suimeisou, hirayu-no-mori, takanoyu, 五色・末広湯の公式確認

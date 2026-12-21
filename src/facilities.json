@@ -69,7 +69,7 @@
    "place": "Oshiage, Sumida",
    "url": null,
    "maps": "大黒湯 墨田区 押上",
-   "note": "A Sumida institution since 1949 near Tokyo Skytree, with a large outdoor rock bath and a sauna (extra fee). Open through the night until mid-morning on most days (closed Tuesdays) — great after Asakusa sightseeing. No official tattoo statement; widely reported as tattoo-friendly."
+   "note": "A Sumida institution since 1949 near Tokyo Skytree, with a large outdoor rock bath and a sauna (extra fee). Open through the night until mid-morning on most days (closed Tuesdays) — great after Asakusa sightseeing. Its official site has no tattoo statement and its year-end hours change; widely reported as tattoo-friendly — confirm at the desk."
   },
   {
    "id": "kairyoyu",
@@ -81,7 +81,7 @@
    "place": "Ebisu, Shibuya",
    "url": "https://kairyou-yu.com/en",
    "maps": "改良湯 渋谷区東2-19-9",
-   "note": "Stylish renovated sento with sauna, cold plunge and a carbonated bath, a short walk from Ebisu and Shibuya. Closed Saturdays. English website; tattoo-friendly according to Tokyo media reports."
+   "note": "Stylish renovated sento with sauna, cold plunge and a carbonated bath, a short walk from Ebisu and Shibuya. Closed Saturdays. English website; tattoo-friendly according to Tokyo media reports, but the official site has no tattoo statement — confirm at the desk."
   },
   {
    "id": "konparuyu",
@@ -117,7 +117,7 @@
    "place": "Higashi-Ueno, Taito",
    "url": null,
    "maps": "寿湯 台東区東上野",
-   "note": "Big, busy sento near Ueno and Asakusa with an outdoor rock bath, herbal bath and sauna (extra fee). Open late into the night. Reported as tattoo-friendly by Tokyo media."
+   "note": "Big, busy sento near Ueno and Asakusa with an outdoor rock bath, herbal bath and sauna (extra fee). Open late into the night. Reported as tattoo-friendly by Tokyo media; its official site has no tattoo statement — confirm at the desk."
   },
   {
    "id": "hakone-yuryo",
@@ -205,7 +205,7 @@
    "place": "Lake Kawaguchi",
    "url": "https://www.ubuya.co.jp/",
    "maps": "うぶや 河口湖",
-   "note": "Iconic luxury inn. Tattoos are generally not allowed in the large bath (small ones that fit under two 10×10 cm cover stickers may be accepted — ask at the desk). Book a room with its own open-air bath for a worry-free soak.",
+   "note": "Iconic luxury inn. Its official Q&A says tattooed guests are generally refused in the large bath, but may enter if the tattoo can be hidden with two 10×10 cm cover stickers from the front desk. Book a room with its own open-air bath for a worry-free soak.",
    "bookable": true
   },
   {
@@ -537,7 +537,7 @@
    "place": "Jozankei, Sapporo",
    "url": "https://hoheikyo.co.jp/",
    "maps": "豊平峡温泉",
-   "note": "One of Japan's largest open-air baths, ~1 hr from Sapporo. Stunning in snowfall. Also known for its Indian curry restaurant."
+   "note": "One of Japan's largest open-air baths, ~1 hr from Sapporo. Stunning in snowfall. Also known for its Indian curry restaurant. Its official site states no tattoo policy and says it is open all year; it is widely reported as tattoo-friendly — confirm at the desk."
   },
   {
    "id": "takinoya",
@@ -751,78 +751,140 @@
    "note": "Renovated sento with sauna, 6 minutes' walk from Kinshicho Station. Its official site says guests with tattoos may bathe. Open 6:00–9:00 and 11:00–0:30, closed the 2nd and 4th Mondays; ¥600 for 90 minutes, sauna extra."
   },
   {
-    "id": "kosugiyu",
-    "area": "tokyo",
-    "type": "fully_allowed",
-    "kind": "Sento",
-    "name_en": "Kosugi-yu",
-    "name_ja": "小杉湯",
-    "place": "Koenji, Suginami",
-    "url": "http://kosugiyu.co.jp",
-    "maps": "小杉湯 高円寺北3-32",
-    "note": "Much-loved neighborhood sento about 5 minutes' walk from the north exit of JR Koenji Station, known for its milk bath. Suginami's local tourism site says tattoos are no problem here. Closed Thursdays; opens early at weekends."
+   "id": "kosugiyu",
+   "area": "tokyo",
+   "type": "fully_allowed",
+   "kind": "Sento",
+   "name_en": "Kosugi-yu",
+   "name_ja": "小杉湯",
+   "place": "Koenji, Suginami",
+   "url": "http://kosugiyu.co.jp",
+   "maps": "小杉湯 高円寺北3-32",
+   "note": "Much-loved neighborhood sento about 5 minutes' walk from the north exit of JR Koenji Station, known for its milk bath. Suginami's local tourism site says tattoos are no problem here. Closed Thursdays; opens early at weekends."
   },
   {
-    "id": "thron-inari",
-    "area": "kyoto",
-    "type": "fully_allowed",
-    "kind": "Sento",
-    "name_en": "Thron Onsen Inari",
-    "name_ja": "トロン温泉稲荷",
-    "place": "Senbon-Sanjo, near Nijo Station",
-    "url": "https://global.kyoto.travel/resource/global/download/25-pdf.pdf",
-    "maps": "トロン温泉稲荷 京都",
-    "note": "Local bathhouse that Kyoto City's tourist information list (August 2026) marks as tattoo OK. Closed Fridays; opens from late afternoon, and from 9:30 on Sundays. About 10 minutes' walk from JR Nijo Station. No open-air bath."
+   "id": "thron-inari",
+   "area": "kyoto",
+   "type": "fully_allowed",
+   "kind": "Sento",
+   "name_en": "Thron Onsen Inari",
+   "name_ja": "トロン温泉稲荷",
+   "place": "Senbon-Sanjo, near Nijo Station",
+   "url": "https://global.kyoto.travel/resource/global/download/25-pdf.pdf",
+   "maps": "トロン温泉稲荷 京都",
+   "note": "Local bathhouse that Kyoto City's tourist information list (August 2026) marks as tattoo OK. Closed Fridays; opens from late afternoon, and from 9:30 on Sundays. About 10 minutes' walk from JR Nijo Station. No open-air bath."
   },
   {
-    "id": "tensho-no-yu",
-    "area": "kyoto",
-    "type": "fully_allowed",
-    "kind": "Sento",
-    "name_en": "Tensho-no-yu",
-    "name_ja": "天翔の湯",
-    "place": "Nishikyogoku, west Kyoto",
-    "url": "https://global.kyoto.travel/resource/global/download/25-pdf.pdf",
-    "maps": "天翔の湯 京都 西京極",
-    "note": "Sento with an open-air bath, marked tattoo OK on Kyoto City's tourist information list (August 2026). Open from 15:00 to midnight, closed Tuesdays. Use Hankyu Nishikyogoku Station."
+   "id": "tensho-no-yu",
+   "area": "kyoto",
+   "type": "fully_allowed",
+   "kind": "Sento",
+   "name_en": "Tensho-no-yu",
+   "name_ja": "天翔の湯",
+   "place": "Nishikyogoku, west Kyoto",
+   "url": "https://global.kyoto.travel/resource/global/download/25-pdf.pdf",
+   "maps": "天翔の湯 京都 西京極",
+   "note": "Sento with an open-air bath, marked tattoo OK on Kyoto City's tourist information list (August 2026). Open from 15:00 to midnight, closed Tuesdays. Use Hankyu Nishikyogoku Station."
   },
   {
-    "id": "sagano-tenzan",
-    "area": "kyoto",
-    "type": "fully_allowed",
-    "kind": "Super sento (onsen)",
-    "name_en": "Sagano Onsen Tenzan-no-yu",
-    "name_ja": "さがの温泉 天山の湯",
-    "place": "Sagano, west Kyoto",
-    "url": "https://global.kyoto.travel/resource/global/download/25-pdf.pdf",
-    "maps": "さがの温泉 天山の湯",
-    "note": "Larger hot spring bathhouse with open-air baths, from ¥1,200. Kyoto City's tourist information list (August 2026) marks it tattoo OK; confirm at the desk, especially with large tattoos. Closed the 3rd Monday. Near Arisugawa on the Randen tram."
+   "id": "sagano-tenzan",
+   "area": "kyoto",
+   "type": "fully_allowed",
+   "kind": "Super sento (onsen)",
+   "name_en": "Sagano Onsen Tenzan-no-yu",
+   "name_ja": "さがの温泉 天山の湯",
+   "place": "Sagano, west Kyoto",
+   "url": "https://global.kyoto.travel/resource/global/download/25-pdf.pdf",
+   "maps": "さがの温泉 天山の湯",
+   "note": "Larger hot spring bathhouse with open-air baths, from ¥1,200. Kyoto City's tourist information list (August 2026) marks it tattoo OK; confirm at the desk, especially with large tattoos. Closed the 3rd Monday. Near Arisugawa on the Randen tram."
   },
   {
-    "id": "yuraku-soan",
-    "area": "hokkaido",
-    "type": "private_onsen",
-    "kind": "Ryokan",
-    "name_en": "Jozankei Yuraku Soan",
-    "name_ja": "定山渓 ゆらく草庵",
-    "place": "Jozankei Onsen, Sapporo",
-    "url": null,
-    "maps": "定山渓 ゆらく草庵",
-    "note": "Ryokan where every room has its own natural hot spring bath, plus private baths you can use without sharing. A recent Japanese guide reports that tattoos are not allowed in the large shared baths, so plan on the private ones and confirm when booking.",
-    "bookable": true
+   "id": "yuraku-soan",
+   "area": "hokkaido",
+   "type": "private_onsen",
+   "kind": "Ryokan",
+   "name_en": "Jozankei Yuraku Soan",
+   "name_ja": "定山渓 ゆらく草庵",
+   "place": "Jozankei Onsen, Sapporo",
+   "url": null,
+   "maps": "定山渓 ゆらく草庵",
+   "note": "Ryokan where every room has its own natural hot spring bath, plus private baths you can use without sharing. A recent Japanese guide reports that tattoos are not allowed in the large shared baths, so plan on the private ones and confirm when booking.",
+   "bookable": true
   },
   {
-    "id": "lavista-fuji",
-    "area": "fuji",
-    "type": "private_onsen",
-    "kind": "Hotel",
-    "name_en": "La Vista Fujikawaguchiko",
-    "name_ja": "ラビスタ富士河口湖",
-    "place": "Kawaguchi, north of Lake Kawaguchi",
-    "url": null,
-    "maps": "ラビスタ富士河口湖",
-    "note": "Mt. Fuji view hotel with four private baths and in-room onsen in many rooms. Guides report that tattooed guests should not use the large shared baths, so use the private or in-room baths and confirm when booking.",
-    "bookable": true
+   "id": "lavista-fuji",
+   "area": "fuji",
+   "type": "private_onsen",
+   "kind": "Hotel",
+   "name_en": "La Vista Fujikawaguchiko",
+   "name_ja": "ラビスタ富士河口湖",
+   "place": "Kawaguchi, north of Lake Kawaguchi",
+   "url": null,
+   "maps": "ラビスタ富士河口湖",
+   "note": "Mt. Fuji view hotel with four private baths and in-room onsen in many rooms. Guides report that tattooed guests should not use the large shared baths, so use the private or in-room baths and confirm when booking.",
+   "bookable": true
+  },
+  {
+   "id": "ofuroya-wako",
+   "area": "osaka",
+   "type": "fully_allowed",
+   "kind": "Sento",
+   "name_en": "Ofuroya Wako",
+   "name_ja": "おふろや和光",
+   "place": "Nishinari, Osaka",
+   "url": "https://www.ofuroya-wako.com/about/index.html",
+   "maps": "おふろや和光 西成区山王1-7-6",
+   "note": "Neighborhood bathhouse about a 4-minute walk from Dobutsuen-mae Station. Its official site has a \"tattoo OK\" section saying guests with tattoos, including foreign visitors, can bathe. Open 6:00 to midnight, closed Wednesdays."
+  },
+  {
+   "id": "goshiki",
+   "area": "osaka",
+   "type": "fully_allowed",
+   "kind": "Sento",
+   "name_en": "Dream Public Bath Goshiki",
+   "name_ja": "夢の公衆浴場 五色",
+   "place": "Shonai, Toyonaka",
+   "url": "https://goshiki.co.jp/",
+   "maps": "夢の公衆浴場五色 豊中市庄内栄町3-24-10",
+   "note": "Large sento in Toyonaka, just outside Osaka city, open 24 hours (closed 6:00–11:00 on Mondays for maintenance). Adults ¥600, sauna ¥200 extra. Two tattoo-guide sites list it as tattoo-friendly, but its own website says nothing about tattoos — confirm at the desk."
+  },
+  {
+   "id": "suehiroyu",
+   "area": "osaka",
+   "type": "fully_allowed",
+   "kind": "Sento",
+   "name_en": "Suehiro-yu",
+   "name_ja": "末広湯",
+   "place": "Nihonbashi, Osaka",
+   "url": null,
+   "maps": "末広湯 日本橋 大阪",
+   "note": "Neighborhood sento in the Nihonbashi area. Two tattoo-guide sites list it as tattoo-friendly, but we found no official site or written policy. Hours and closing days vary, so check before you go and confirm the tattoo policy at the desk."
+  },
+  {
+   "id": "kasuitei-ooya",
+   "area": "fuji",
+   "type": "private_onsen",
+   "kind": "Ryokan",
+   "name_en": "Kasuitei Ooya",
+   "name_ja": "",
+   "place": "Lake Kawaguchi",
+   "url": null,
+   "maps": "Kasuitei Ooya Kawaguchiko",
+   "note": "Lakeside ryokan. Two tattoo-guide sites say the shared baths follow the usual tattoo restrictions, while a private bath can be reserved for guests at check-in. We found no official statement, so ask when booking.",
+   "bookable": true
+  },
+  {
+   "id": "rakuyu",
+   "area": "fuji",
+   "type": "private_onsen",
+   "kind": "Hotel",
+   "name_en": "Rakuyu",
+   "name_ja": "",
+   "place": "Lake Kawaguchi",
+   "url": null,
+   "maps": "Rakuyu Kawaguchiko hotel",
+   "note": "Hotel in the Kawaguchiko area. Two tattoo-guide sites say the shared bath follows the usual restrictions, while a private bath is available. We found no official statement, so confirm the policy and private-bath booking before you stay.",
+   "bookable": true
   }
  ]
 }
