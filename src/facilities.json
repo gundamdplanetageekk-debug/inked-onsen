@@ -885,6 +885,31 @@
    "maps": "Rakuyu Kawaguchiko hotel",
    "note": "Hotel in the Kawaguchiko area. Two tattoo-guide sites say the shared bath follows the usual restrictions, while a private bath is available. We found no official statement, so confirm the policy and private-bath booking before you stay.",
    "bookable": true
+  },
+  {
+   "id": "omo7-osaka-yuya",
+   "area": "osaka",
+   "type": "fully_allowed",
+   "kind": "Hotel bath",
+   "name_en": "OMO7 Osaka Yuya (large bath)",
+   "name_ja": "OMO7大阪 湯屋",
+   "place": "Shin-Imamiya, Osaka",
+   "url": "https://hoshinoresorts.com/ja/hotels/omo7osaka/activities/9781/",
+   "maps": "OMO7大阪 by 星野リゾート",
+   "note": "Hoshino Resorts hotel with a large bath for overnight guests only (¥1,000 per night; not a natural hot spring). The hotel page says tattoos are not restricted, but it may refuse the bath if a tattoo could frighten other guests — confirm at the desk.",
+   "bookable": true
+  },
+  {
+   "id": "omo7-asahikawa-plateau",
+   "area": "hokkaido",
+   "type": "fully_allowed",
+   "kind": "Hotel sauna and bath",
+   "name_en": "OMO7 Asahikawa Sauna Plateau",
+   "name_ja": "OMO7旭川 サウナ プラトー",
+   "place": "Asahikawa",
+   "url": "https://hoshinoresorts.com/ja/hotels/omo7asahikawa/sp/plateau/",
+   "maps": "OMO7旭川 by 星野リゾート",
+   "note": "Free sauna and bath area for overnight guests of the Hoshino Resorts hotel (not a natural hot spring). Its official page says tattoos are not restricted, but entry may be refused if a tattoo could frighten other guests — confirm at the desk."
   }
  ]
 }

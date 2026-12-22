@@ -106,6 +106,7 @@ AREAS_CONTENT = {
     "Natural hot springs are rare in central Osaka, but local sento are everywhere, and many are tattoo-tolerant. The big leisure spa parks are a different story: rules there range from \"cover it up\" to an outright ban.",
     "Sento such as Healthy Onsen Tateba (near Namba), Utopia Shiratama Onsen (near Kyobashi) and Shinsekai Radium Onsen (by Tsutenkaku) state on their own websites that tattooed guests are welcome.",
     "Ofuroya Wako in Nishinari has a \"tattoo OK\" section on its own site that says tattooed guests, including foreign visitors, can bathe; it is about a 4-minute walk from Dobutsuen-mae Station, opens at 6:00 and closes on Wednesdays. Dream Public Bath Goshiki in Toyonaka (just north of the city) and Suehiro-yu in Nihonbashi are reported as tattoo-friendly by guide sites only, so confirm at the desk.",
+    "If you are staying at OMO7 Osaka, its Yuya bath (overnight guests only, not a natural hot spring) says officially that tattoos are not restricted, though entry may be refused if a tattoo could frighten other guests.",
     "<strong>Avoid Spa World</strong> if you have any tattoo — it refuses even covered tattoos. Solaniwa Onsen accepts tattoos only if they are completely covered with its own stickers, sold on site."
   ],
   "strategy": {

@@ -122,3 +122,10 @@
 - **追加を見送り**: 第一滝本館（情報が食い違う）、北海道のa4jp単独情報の施設群（根拠1件のみ）、白馬・Fuji の単独情報施設
 - **主な情報源**: ofuroya-wako.com, goshiki.co.jp, ubuya.co.jp/qa, hoheikyo.co.jp, daikokuyu.com, kairyou-yu.com, kotobukiyu.jp, fujilake.co.jp, tattoofriendlyonsen.com, tattoo-friendly.com, tattoo-ja.com, oyumeguri.com
 - **次回の検証候補**: takinoya, konparuyu（公式取得不可）、gora-kansuiro, hakone-suimeisou, hirayu-no-mori, takanoyu, 五色・末広湯の公式確認
+
+## 2026-12-22（週次レビュー #6 追加パス）
+- **追加（2件、合計69件）**: OMO7大阪 湯屋（大阪・星野リゾート公式ページ。制限なし、ただし他の客が恐怖心を抱く可能性がある場合は利用不可。宿泊者のみ・非温泉）, OMO7旭川 サウナ プラトー（同様・宿泊者のみ・無料）。両ページの本文を再取得して確認
+- **再検証の試み**: 強羅環翠楼・箱根水明荘・平湯の森・高の湯・滝乃家・金春湯は公式サイトが取得できず未確認。くらしたの湯（白馬）は公式にタトゥー記載なし・年末年始の営業時間のみ確認（追加は見送り）
+- **見送り**: 城崎（外湯7か所はJNTO英語ページのみ）、草津（国交省資料は地域全体の表現）。新エリア追加は次回
+- **Reddit**: この環境からは Reddit に到達できず、スレッド確認不可
+- **主な情報源**: hoshinoresorts.com（OMO7大阪・旭川、グループ利用規則 2026-04-01 施行）
