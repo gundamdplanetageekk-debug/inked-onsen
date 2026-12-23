@@ -156,9 +156,9 @@ GUIDES = [
  {
   "slug": "onsen-health-safety-precautions",
   "emoji": "🩺",
-  "title": "Onsen Safety: Health Precautions, Pregnancy and Medical Conditions",
+  "title": "Onsen While Pregnant or With a Health Condition: Safety Rules",
   "h1": "Onsen safety: health precautions, pregnancy and medical conditions",
-  "meta": "How to bathe safely in a Japanese onsen: water temperature, how long to soak, alcohol, heart conditions, high blood pressure, pregnancy and fresh tattoos — based on Japan's official bathing guidelines.",
+  "meta": "Can you go to an onsen when pregnant? Japan's official guidance no longer lists pregnancy as a reason to avoid it, with precautions. Plus heart conditions, blood pressure, alcohol and new tattoos.",
   "lead": "Hot springs are relaxing, but very hot water puts real strain on the body — especially after a long flight, a big dinner or a few beers. Japan's Ministry of the Environment publishes official bathing precautions that every onsen must display. Here they are in plain English, plus what they mean if you're pregnant, have a medical condition or have a new tattoo.",
   "body": [
    ("The official rules on the wall",
