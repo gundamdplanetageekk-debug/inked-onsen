@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """サイト生成スクリプト。  python3 build.py  で ../site/ に公開用一式を出力します。
 SITE_URL は公開URL（独自ドメイン取得後はそれに変更して再実行）。"""
-import json, os, shutil, html
+import glob, json, os, re, shutil, html, subprocess, tempfile
 from datetime import date
 from areas import AREAS_CONTENT
 from guides import GUIDES
@@ -13,6 +13,7 @@ OUT = os.path.join(HERE, "..", "site")
 data = json.load(open(os.path.join(HERE, "facilities.json"), encoding="utf-8"))
 AREAS = [a for a in data["AREAS"] if a["id"] != "all"]
 TYPES = data["TYPES"]
+EVIDENCE = data["EVIDENCE"]
 FAC = data["FACILITIES"]
 AREA_LABEL = {a["id"]: a["label"] for a in AREAS}
 esc = html.escape
@@ -27,13 +28,17 @@ HEAD = """<!DOCTYPE html>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5430601809748856" crossorigin="anonymous"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>{title} | Inked Onsen Japan</title>
+<title>{title}</title>
 <meta name="description" content="{meta}" />
 <link rel="canonical" href="{url}" />
 <meta property="og:title" content="{title}" />
 <meta property="og:description" content="{meta}" />
 <meta property="og:url" content="{url}" />
 <meta property="og:type" content="article" />
+<meta property="og:image" content="{og}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#1f2a2e" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="/assets/tailwind-theme.js"></script>
@@ -59,8 +64,27 @@ FOOT = """
 </html>
 """
 
+def page_head(title, meta, url, jsonld="", og="default"):
+    """<head> for every generated page. The site name is dropped from long titles so search results don't cut them."""
+    full = f"{title} | Inked Onsen Japan"
+    if not os.path.exists(os.path.join(HERE, "og", og + ".jpg")): og = "default"
+    return (HEAD.replace("<title>{title}</title>", "<title>" + esc(full if len(full) <= 62 else title).replace("{", "{{").replace("}", "}}") + "</title>")
+            .format(title=esc(title), meta=esc(meta), url=url, jsonld=jsonld, og=f"{SITE_URL}/assets/og/{og}.jpg"))
+
+def badge(f):
+    """(text, classes) for the policy badge. "Fully allowed" is kept for policies we can trace to the facility or a tourism body."""
+    t, ev = TYPES[f["type"]], f.get("evidence")
+    if f["type"] == "fully_allowed" and ev == "report": return "Reportedly OK", TYPES["sticker_ok"]["cls"]
+    if f["type"] == "fully_allowed" and ev == "none": return "Not confirmed", "bg-beni/10 text-beni border-beni/30"
+    return t["short"], t["cls"]
+
+def evidence_line(f):
+    """Shows what each policy is based on. Listings without an "evidence" value show nothing."""
+    ev = EVIDENCE.get(f.get("evidence"))
+    return f'<p class="text-xs font-semibold mt-1 {ev["cls"]}">Policy source: {esc(ev["label"])}</p>' if ev else ""
+
 def fac_card(f):
-    t = TYPES[f["type"]]
+    b_text, b_cls = badge(f)
     maps = f"https://www.google.com/maps/search/?api=1&query={html.escape(f['maps'])}"
     btns = [f'<a href="{maps}" target="_blank" rel="noopener" class="px-3 py-2 rounded-full border border-sumi/20">Map</a>']
     if f.get("url"):
@@ -71,12 +95,13 @@ def fac_card(f):
   <article id="{f['id']}" class="scroll-mt-6 rounded-2xl bg-white border border-sumi/10 p-5">
     <div class="flex items-start justify-between gap-3">
       <div>
-        <h3 class="font-semibold text-lg leading-tight">{esc(f['name_en'])}</h3>
+        <h3 class="font-semibold text-lg leading-tight"><a href="/places/{f['id']}/" class="hover:underline underline-offset-4">{esc(f['name_en'])}</a></h3>
         <p class="font-serif text-sumi/60 text-sm mt-0.5">{esc(f['name_ja'])}</p>
       </div>
-      <span class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full border {t['cls']}">{t['short']}</span>
+      <span class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full border {b_cls}">{b_text}</span>
     </div>
     <p class="text-xs text-sumi/50 mt-2">{esc(f['kind'])} · {esc(f['place'])}</p>
+    {evidence_line(f)}
     <p class="text-sm text-sumi/80 mt-3 leading-relaxed">{esc(f['note'])}</p>
     <div class="mt-4 flex flex-wrap gap-2 text-sm">{''.join(btns)}</div>
   </article>"""
@@ -120,7 +145,8 @@ def area_page(aid, c):
     <h1 class="font-serif text-3xl sm:text-4xl leading-tight mt-6">{esc(c['h1'])}</h1>
     <p class="mt-4 text-washi/80 text-[15px] leading-relaxed">{esc(c['hero'])}</p>
     <div class="mt-6 flex gap-2 flex-wrap text-xs">
-      <span class="px-3 py-1.5 rounded-full bg-matcha/30">{counts['fully_allowed']} fully allowed</span>
+      <span class="px-3 py-1.5 rounded-full bg-matcha/30">{sum(badge(f)[0] == "Fully allowed" for f in facs)} fully allowed</span>
+      <span class="px-3 py-1.5 rounded-full bg-hinoki/20">{sum(badge(f)[0] in ("Reportedly OK", "Not confirmed") for f in facs)} reported or unconfirmed</span>
       <span class="px-3 py-1.5 rounded-full bg-hinoki/30">{counts['sticker_ok']} cover required</span>
       <span class="px-3 py-1.5 rounded-full bg-ai/40">{counts['private_onsen']} private onsen</span>
     </div>
@@ -200,7 +226,7 @@ def area_page(aid, c):
   </section>
 </main>
 """
-    return HEAD.format(title=esc(c["title"]), meta=esc(c["meta"]), url=url, jsonld=jsonld) + body + FOOT.format(year=date.today().year)
+    return page_head(c["title"], c["meta"], url, jsonld, aid) + body + FOOT.format(year=date.today().year)
 
 def guide_page(g):
     url = f"{SITE_URL}/guides/{g['slug']}/"
@@ -249,7 +275,7 @@ def guide_page(g):
   <section class="pt-10"><h2 class="font-serif text-xl">More guides</h2><div class="mt-3 grid gap-3">{others}</div></section>
 </main>
 """
-    return HEAD.format(title=esc(g["title"]), meta=esc(g["meta"]), url=url, jsonld=jsonld) + body + FOOT.format(year=date.today().year)
+    return page_head(g["title"], g["meta"], url, jsonld) + body + FOOT.format(year=date.today().year)
 
 STATIC_PAGES = {
  "about": ("About", "About Inked Onsen Japan: an independent English guide to tattoo-friendly onsen, sento and private hot springs in Japan.", """
@@ -305,7 +331,115 @@ def static_page(slug, title, meta, inner):
   <h1 class="font-serif text-3xl sm:text-4xl leading-tight mt-6">{esc(title)}</h1></div></header>
 <main class="max-w-3xl mx-auto px-5 pt-8 space-y-4 text-[15px] leading-relaxed text-sumi/85">{inner.replace('{today}', date.today().strftime('%B %d, %Y'))}</main>
 """
-    return HEAD.format(title=esc(title), meta=esc(meta), url=url, jsonld="") + body + FOOT.format(year=date.today().year)
+    return page_head(title, meta, url) + body + FOOT.format(year=date.today().year)
+
+# ---------- one page per bath: "Does X allow tattoos?" ----------
+def verdict(f):
+    """(short answer, explanation), worded no more strongly than the evidence allows."""
+    t, ev = f["type"], f.get("evidence")
+    if t == "private_onsen":
+        a = "Yes, in a private bath"
+        b = {"official": "The private option is the safe choice here. The details below say what the facility states about its shared baths, if it has any.",
+             "none": "We found no published tattoo policy for the shared baths, so plan on a private bath."}.get(
+             ev, "Guides say the shared baths may be restricted, and we found no official statement, so plan on a private bath and confirm when you book.")
+    elif t == "sticker_ok":
+        a, b = "Only if it is covered", "Cover stickers are required in the shared bath. Check that your tattoo is small enough to hide before you travel."
+    elif ev in ("official", "tourism"):
+        who = "the facility itself" if ev == "official" else "a public tourism body"
+        a = "Usually yes, with conditions" if f.get("limits") else "Yes"
+        b = f"This comes from {who}. " + ("Staff can still turn some guests away, so read the details below." if f.get("limits") else "Policies can change, so check the official page before you go.")
+    elif ev == "report":
+        a, b = "Reportedly yes", "Guides or visitors say tattoos are accepted, but we found no official statement. Ask at the desk before you pay."
+    else:
+        a, b = "Not confirmed", "We found no published tattoo policy. Ask at the desk before you pay, and have a second option ready."
+    return a, b
+
+ADVICE = {
+    "fully_allowed": ["You should not need a cover sticker, but a patch in your bag helps if staff are unsure.",
+                      "If you have large or many tattoos, visit at a quiet time and show the Japanese question below before you pay."],
+    "sticker_ok": ["Put the sticker on dry skin before you undress for the bath, and carry a spare in case it peels.",
+                   "If your tattoo is larger than the stickers, ask before you book or travel. Choose a private bath if staff say no."],
+    "private_onsen": ["Reserve the private bath, or a room with its own bath, before you arrive if you can.",
+                      "Do not count on using the shared bath unless staff have confirmed it for your tattoo."]}
+ASK = {
+    "fully_allowed": ("タトゥーがありますが、入浴できますか？", "Tatū ga arimasu ga, nyūyoku dekimasu ka?", "I have a tattoo. May I use the bath?"),
+    "sticker_ok": ("タトゥーをシールで隠せば、入浴できますか？", "Tatū o shīru de kakuseba, nyūyoku dekimasu ka?", "If I cover my tattoo with a sticker, may I use the bath?"),
+    "private_onsen": ("貸切風呂を利用できますか？タトゥーがあります。", "Kashikiri-buro o riyō dekimasu ka? Tatū ga arimasu.", "Can I use a private bath? I have a tattoo.")}
+
+def is_indexed(f):
+    """Only pages backed by the facility or a public tourism body go to search engines; the rest stay reachable from the site."""
+    return f.get("evidence") in ("official", "tourism")
+
+def place_page(f):
+    url, name, aid = f"{SITE_URL}/places/{f['id']}/", f["name_en"], f["area"]
+    a, b = verdict(f)
+    advice = ADVICE[f["type"]]
+    if f["type"] == "fully_allowed" and not is_indexed(f):
+        advice = ["Bring a cover patch in case staff ask for one, and show the Japanese question below before you pay."] + ["Keep a bath with a published policy nearby as your backup."]
+    ja, romaji, en = ASK[f["type"]]
+    q = f"Does {name} allow tattoos?"
+    lds = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": f"{a}. {f['note']}"}}]},
+           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+               {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/"},
+               {"@type": "ListItem", "position": 2, "name": AREA_LABEL[aid], "item": f"{SITE_URL}/{aid}/"},
+               {"@type": "ListItem", "position": 3, "name": name, "item": url}]}]
+    extra = "".join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>\n' for o in lds)
+    if not is_indexed(f): extra += '<meta name="robots" content="noindex, follow" />\n'
+    strength = {"official": 0, "tourism": 1, "report": 2, "none": 3}
+    near = sorted((o for o in FAC if o["area"] == aid and o["id"] != f["id"]),
+                  key=lambda o: (o["type"] != f["type"], strength.get(o.get("evidence"), 4)))[:4]
+    near_html = "".join(f'<a href="/places/{o["id"]}/" class="block rounded-xl bg-white border border-sumi/10 p-4 hover:border-hinoki"><strong>{esc(o["name_en"])}</strong>'
+                        f'<span class="block text-sm text-sumi/60 mt-0.5">{esc(o["place"])} · {badge(o)[0]}</span></a>' for o in near)
+    btns = [f'<a href="https://www.google.com/maps/search/?api=1&query={esc(f["maps"])}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-full bg-sumi text-washi">Open in Google Maps</a>']
+    if f.get("url"): btns.append(f'<a href="{esc(f["url"])}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-full border border-sumi/20 bg-white">Check the source page</a>')
+    if f.get("bookable"): btns.append(f'<a data-aff="hotel" data-q="{esc(name)}" href="https://www.booking.com/" target="_blank" rel="sponsored noopener" class="px-4 py-2.5 rounded-full bg-ai text-white">Check rooms &amp; prices</a>')
+    body = f"""
+<header class="seigaiha text-washi"><div class="max-w-3xl mx-auto px-5 pt-6 pb-10">
+  <nav class="text-xs text-washi/60"><a href="/" class="underline">Inked Onsen Japan</a> / <a href="/{aid}/" class="underline">{esc(AREA_LABEL[aid])}</a></nav>
+  <h1 class="font-serif text-3xl sm:text-4xl leading-tight mt-6">{esc(q)}</h1>
+  <p class="font-serif mt-3 text-washi/70"><span lang="ja">{esc(f['name_ja'])}</span> · {esc(f['kind'])} · {esc(f['place'])}</p></div></header>
+<main class="max-w-3xl mx-auto px-5 text-[15px] leading-relaxed text-sumi/85">
+  <section class="mt-8 rounded-2xl bg-white border border-sumi/10 p-6">
+    <p class="font-serif text-2xl text-sumi">{esc(a)}</p>
+    <p class="mt-2">{esc(b)}</p>
+    {evidence_line(f)}
+  </section>
+  <section class="pt-10"><h2 class="font-serif text-2xl">What we know</h2><p class="mt-3">{esc(f['note'])}</p>
+    <div class="mt-5 flex flex-wrap gap-2 text-sm">{''.join(btns)}</div></section>
+  <section class="pt-10"><h2 class="font-serif text-2xl">Before you go</h2>
+    <ul class="list-disc pl-5 mt-3 space-y-2">{''.join(f'<li>{esc(x)}</li>' for x in advice)}</ul></section>
+  <section class="pt-10"><h2 class="font-serif text-2xl">Show this at the desk</h2>
+    <div class="mt-4 rounded-2xl border border-beni/30 bg-beni/5 p-6"><p lang="ja" class="font-serif text-2xl text-sumi leading-snug">{ja}</p>
+    <p class="text-sm mt-3"><em>{romaji}</em><br>{en}</p></div>
+    <a href="/#phrases" class="inline-block mt-3 text-sm text-ai underline underline-offset-4">More Japanese cards for the front desk →</a></section>
+  <section class="pt-10"><h2 class="font-serif text-2xl">Other listed baths in this area</h2><div class="mt-4 grid sm:grid-cols-2 gap-3">{near_html}</div>
+    <a href="/{aid}/" class="inline-block mt-4 text-sm text-ai underline underline-offset-4">{esc(AREA_LABEL[aid])} area guide →</a></section>
+</main>
+"""
+    title = f"{name}: Are Tattoos Allowed?"
+    return page_head(title, f"{a}. Tattoo policy at {name} ({f['place']}), what it is based on, and a Japanese question to show staff.", url, extra, aid) + body + FOOT.format(year=date.today().year)
+
+def compile_css():
+    """Compile Tailwind to a small static file. If npm is unavailable, pages keep the slower CDN script and still work."""
+    theme = open(os.path.join(HERE, "tailwind-theme.js"), encoding="utf-8").read()
+    with tempfile.TemporaryDirectory() as tmp:
+        cfg, inp = os.path.join(tmp, "tw.config.cjs"), os.path.join(tmp, "in.css")
+        content = [os.path.abspath(OUT) + "/**/*.html", os.path.abspath(OUT) + "/assets/*.js"]
+        open(cfg, "w", encoding="utf-8").write("const tailwind = {};\n" + theme + f"\nmodule.exports = {{content: {json.dumps(content)}, ...tailwind.config}};\n")
+        open(inp, "w").write("@tailwind base;@tailwind components;@tailwind utilities;")
+        css = os.path.join(OUT, "assets", "tw.css")
+        try:
+            subprocess.run(["npx", "--yes", "tailwindcss@3.4.17", "-c", cfg, "-i", inp, "-o", css, "--minify"], check=True, capture_output=True, text=True, timeout=240)
+        except Exception as ex:
+            print("! Tailwind compile failed, keeping the CDN script:", str(getattr(ex, "stderr", "") or ex)[-300:]); return
+    if os.path.getsize(css) < 5000: raise SystemExit("tw.css looks too small")
+    for p in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
+        h = open(p, encoding="utf-8").read()
+        h = h.replace('<script src="https://cdn.tailwindcss.com"></script>', '<link rel="stylesheet" href="/assets/tw.css" />')
+        h = h.replace('<script src="/assets/tailwind-theme.js"></script>\n', "")
+        h = re.sub(r"<script>\s*tailwind\.config = .*?</script>\n?", "", h, flags=re.S)
+        open(p, "w", encoding="utf-8").write(h)
 
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
@@ -315,8 +449,9 @@ def main():
         shutil.copy(os.path.join(HERE, n), os.path.join(OUT, "assets", n))
     with open(os.path.join(OUT, "assets", "data.js"), "w", encoding="utf-8") as fh:
         fh.write("// 自動生成ファイル（編集は src/facilities.json で）\n")
-        for k in ("AREAS", "TYPES", "FACILITIES"):
+        for k in ("AREAS", "TYPES", "EVIDENCE", "FACILITIES"):
             fh.write(f"const {k} = {json.dumps(data[k], ensure_ascii=False, indent=1)};\n")
+    shutil.copytree(os.path.join(HERE, "og"), os.path.join(OUT, "assets", "og"))
     # home
     links = "\n".join(
         f'    <a href="/{a["id"]}/" class="rounded-xl bg-white border border-sumi/10 p-4 hover:border-hinoki"><span class="block font-semibold">{esc(a["label"])}</span>'
@@ -329,6 +464,10 @@ def main():
     for aid, c in AREAS_CONTENT.items():
         os.makedirs(os.path.join(OUT, aid))
         open(os.path.join(OUT, aid, "index.html"), "w", encoding="utf-8").write(area_page(aid, c))
+    for f in FAC:
+        if f.get("evidence") not in EVIDENCE: print(f"! {f['id']}: add \"evidence\" (official / tourism / report / none) in facilities.json")
+        d = os.path.join(OUT, "places", f["id"]); os.makedirs(d)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(place_page(f))
     for g in GUIDES:
         d = os.path.join(OUT, "guides", g["slug"]); os.makedirs(d)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(guide_page(g))
@@ -337,16 +476,17 @@ def main():
         open(os.path.join(OUT, slug, "index.html"), "w", encoding="utf-8").write(static_page(slug, t, m, inner))
     # 404, sitemap, robots
     open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(
-        HEAD.format(title="Page not found", meta="Page not found", url=SITE_URL + "/", jsonld="") +
+        page_head("Page not found", "Page not found", SITE_URL + "/", '<meta name="robots" content="noindex" />') +
         '<main class="max-w-3xl mx-auto px-5 py-24 text-center"><p class="font-serif text-3xl">Page not found</p>'
         '<a href="/" class="inline-block mt-6 px-5 py-3 rounded-full bg-sumi text-washi">Back to the finder</a></main>' + FOOT.format(year=date.today().year))
     today = date.today().isoformat()
-    urls = [SITE_URL + "/"] + [f"{SITE_URL}/{aid}/" for aid in AREAS_CONTENT] + [f"{SITE_URL}/guides/{g['slug']}/" for g in GUIDES] + [f"{SITE_URL}/{s}/" for s in STATIC_PAGES]
+    urls = [SITE_URL + "/"] + [f"{SITE_URL}/{aid}/" for aid in AREAS_CONTENT] + [f"{SITE_URL}/guides/{g['slug']}/" for g in GUIDES] + [f"{SITE_URL}/places/{f['id']}/" for f in FAC if is_indexed(f)] + [f"{SITE_URL}/{s}/" for s in STATIC_PAGES]
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     open(os.path.join(OUT, "ads.txt"), "w").write("google.com, pub-5430601809748856, DIRECT, f08c47fec0942fa0\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
+    compile_css()
     print(f"built {len(urls)} pages -> {os.path.abspath(OUT)}  (SITE_URL={SITE_URL})")
 
 if __name__ == "__main__":

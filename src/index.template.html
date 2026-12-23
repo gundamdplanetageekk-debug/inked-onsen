@@ -17,6 +17,10 @@
 <link rel="canonical" href="{{SITE_URL}}/" />
 <meta property="og:url" content="{{SITE_URL}}/" />
 <meta property="og:type" content="website" />
+<meta property="og:image" content="{{SITE_URL}}/assets/og/default.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -370,8 +374,14 @@ function renderChips() {
   fc.appendChild(chip('Any', state.feature === 'all', () => { state.feature = 'all'; renderAll(); }));
   Object.entries(FEATURES).forEach(([k, label]) => fc.appendChild(chip(label, state.feature === k, () => { state.feature = k; renderAll(); })));
 }
+// "Fully allowed" is kept for policies traced to the facility or a tourism body (same rule as badge() in build.py)
+function badgeOf(f) {
+  if (f.type === 'fully_allowed' && f.evidence === 'report') return { short: 'Reportedly OK', cls: TYPES.sticker_ok.cls };
+  if (f.type === 'fully_allowed' && f.evidence === 'none') return { short: 'Not confirmed', cls: 'bg-beni/10 text-beni border-beni/30' };
+  return TYPES[f.type];
+}
 function card(f) {
-  const t = TYPES[f.type];
+  const t = badgeOf(f);
   const q = CONFIG.AREA_SEARCH[f.area];
   const official = f.url
     ? `<a href="${f.url}" target="_blank" rel="noopener" class="px-3 py-2 rounded-full border border-sumi/20">Official site</a>` : '';
@@ -381,12 +391,13 @@ function card(f) {
   <article class="rounded-2xl bg-white border border-sumi/10 p-5 flex flex-col">
     <div class="flex items-start justify-between gap-3">
       <div>
-        <h3 class="font-semibold text-lg leading-tight">${f.name_en}</h3>
+        <h3 class="font-semibold text-lg leading-tight"><a href="/places/${f.id}/" class="hover:underline underline-offset-4">${f.name_en}</a></h3>
         <p class="font-serif text-sumi/60 text-sm mt-0.5">${f.name_ja}</p>
       </div>
       <span class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full border ${t.cls}">${t.short}</span>
     </div>
     <p class="text-xs text-sumi/50 mt-2">${f.kind} · ${f.place}</p>
+    ${EVIDENCE[f.evidence] ? `<p class="text-xs font-semibold mt-1 ${EVIDENCE[f.evidence].cls}">Policy source: ${EVIDENCE[f.evidence].label}</p>` : ''}
     <p class="text-sm text-sumi/80 mt-3 leading-relaxed flex-1">${f.note}</p>
     <div class="mt-4 flex flex-wrap gap-2 text-sm">
       <a href="${mapsUrl(f.maps)}" target="_blank" rel="noopener" class="px-3 py-2 rounded-full border border-sumi/20">Map</a>

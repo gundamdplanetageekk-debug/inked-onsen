@@ -135,7 +135,7 @@ AREAS_CONTENT = {
   ],
   "strategy": {
     "small": "Many ryokan here allow tattoos only in private baths — ask when booking.",
-    "large": "Hirayu no Mori and the town bathhouses below are your best bets.",
+    "large": "Hirayu no Mori is widely reported as tattoo-friendly. The town bathhouses have no published policy, so ask at the desk first.",
     "private": "Takayama ryokan with reservable private baths make it effortless."
   },
   "access": "Nohi Bus runs from Takayama Bus Center to Hirayu and Shin-Hotaka. Shirakawa-go is also reachable by bus from Takayama.",

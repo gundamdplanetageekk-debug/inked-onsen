@@ -58,6 +58,24 @@ const TYPES = {
   "cls": "bg-ai/10 text-ai border-ai/30"
  }
 };
+const EVIDENCE = {
+ "official": {
+  "label": "Facility's own statement",
+  "cls": "text-matcha"
+ },
+ "tourism": {
+  "label": "Listed by a public tourism body",
+  "cls": "text-matcha"
+ },
+ "report": {
+  "label": "Third-party reports only",
+  "cls": "text-[#8a6a2f]"
+ },
+ "none": {
+  "label": "No published policy found",
+  "cls": "text-beni"
+ }
+};
 const FACILITIES = [
  {
   "id": "daikokuyu-sumida",
@@ -69,7 +87,8 @@ const FACILITIES = [
   "place": "Oshiage, Sumida",
   "url": null,
   "maps": "大黒湯 墨田区 押上",
-  "note": "A Sumida institution since 1949 near Tokyo Skytree, with a large outdoor rock bath and a sauna (extra fee). Open through the night until mid-morning on most days (closed Tuesdays) — great after Asakusa sightseeing. Its official site has no tattoo statement and its year-end hours change; widely reported as tattoo-friendly — confirm at the desk."
+  "note": "A Sumida institution since 1949 near Tokyo Skytree, with a large outdoor rock bath and a sauna (extra fee). Open through the night until mid-morning on most days (closed Tuesdays) — great after Asakusa sightseeing. Its official site has no tattoo statement and its year-end hours change; widely reported as tattoo-friendly — confirm at the desk.",
+  "evidence": "report"
  },
  {
   "id": "kairyoyu",
@@ -81,7 +100,8 @@ const FACILITIES = [
   "place": "Ebisu, Shibuya",
   "url": "https://kairyou-yu.com/en",
   "maps": "改良湯 渋谷区東2-19-9",
-  "note": "Stylish renovated sento with sauna, cold plunge and a carbonated bath, a short walk from Ebisu and Shibuya. Closed Saturdays. English website; tattoo-friendly according to Tokyo media reports, but the official site has no tattoo statement — confirm at the desk."
+  "note": "Stylish renovated sento with sauna, cold plunge and a carbonated bath, a short walk from Ebisu and Shibuya. Closed Saturdays. English website; tattoo-friendly according to Tokyo media reports, but the official site has no tattoo statement — confirm at the desk.",
+  "evidence": "report"
  },
  {
   "id": "konparuyu",
@@ -93,7 +113,8 @@ const FACILITIES = [
   "place": "Ginza, Chuo",
   "url": null,
   "maps": "金春湯 銀座",
-  "note": "Operating since 1863 in the middle of Ginza. Small and classic, with a Kutani-tile carp mural and a Mt. Fuji painting. Reported as tattoo-friendly — confirm at the desk."
+  "note": "Operating since 1863 in the middle of Ginza. Small and classic, with a Kutani-tile carp mural and a Mt. Fuji painting. Reported as tattoo-friendly — confirm at the desk.",
+  "evidence": "report"
  },
  {
   "id": "hasunuma",
@@ -105,7 +126,8 @@ const FACILITIES = [
   "place": "Nishi-Kamata, Ota",
   "url": "https://www.hasunuma-onsen.com/",
   "maps": "はすぬま温泉 大田区",
-  "note": "Natural hot spring water inside a neighborhood sento, a 2-minute walk from Hasunuma Station (Tokyu Ikegami Line, one stop from Kamata). Closed Tuesdays. Reported as tattoo-friendly — confirm at the desk."
+  "note": "Natural hot spring water inside a neighborhood sento, a 2-minute walk from Hasunuma Station (Tokyu Ikegami Line, one stop from Kamata). Closed Tuesdays. Reported as tattoo-friendly — confirm at the desk.",
+  "evidence": "report"
  },
  {
   "id": "kotobukiyu",
@@ -117,7 +139,8 @@ const FACILITIES = [
   "place": "Higashi-Ueno, Taito",
   "url": null,
   "maps": "寿湯 台東区東上野",
-  "note": "Big, busy sento near Ueno and Asakusa with an outdoor rock bath, herbal bath and sauna (extra fee). Open late into the night. Reported as tattoo-friendly by Tokyo media; its official site has no tattoo statement — confirm at the desk."
+  "note": "Big, busy sento near Ueno and Asakusa with an outdoor rock bath, herbal bath and sauna (extra fee). Open late into the night. Reported as tattoo-friendly by Tokyo media; its official site has no tattoo statement — confirm at the desk.",
+  "evidence": "report"
  },
  {
   "id": "hakone-yuryo",
@@ -129,7 +152,8 @@ const FACILITIES = [
   "place": "Tonosawa, Hakone-Yumoto",
   "url": "https://hakoneyuryo.jp/english",
   "maps": "箱根湯寮",
-  "note": "Its official site says tattoo restrictions were lifted on 1 April 2025, so the shared baths are open to tattooed guests too. Also has 19 private open-air bath rooms (2-hour minimum, book ahead on weekends). Free shuttle from Hakone-Yumoto Station."
+  "note": "Its official site says tattoo restrictions were lifted on 1 April 2025, so the shared baths are open to tattooed guests too. Also has 19 private open-air bath rooms (2-hour minimum, book ahead on weekends). Free shuttle from Hakone-Yumoto Station.",
+  "evidence": "official"
  },
  {
   "id": "tenzan",
@@ -141,7 +165,9 @@ const FACILITIES = [
   "place": "Okuyumoto, Hakone",
   "url": "https://tenzan.jp/",
   "maps": "天山湯治郷 箱根",
-  "note": "Rustic riverside rotenburo with several open-air pools. Tattoos are tolerated, but the Hakone tourist association reports it asks guests not to come with full-body tattoos or in large tattooed groups — confirm at the desk. Closed for a few days each December for maintenance."
+  "note": "Rustic riverside rotenburo with several open-air pools. Tattoos are tolerated, but the Hakone tourist association reports it asks guests not to come with full-body tattoos or in large tattooed groups — confirm at the desk. Closed for a few days each December for maintenance.",
+  "evidence": "tourism",
+  "limits": true
  },
  {
   "id": "gora-kansuiro",
@@ -154,7 +180,8 @@ const FACILITIES = [
   "url": null,
   "maps": "強羅環翠楼",
   "note": "Historic ryokan reported to accept tattooed guests in its baths. Kaiseki dinner included in most plans. Policy is not published officially — confirm with the ryokan when booking.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "report"
  },
  {
   "id": "hakone-suimeisou",
@@ -167,7 +194,8 @@ const FACILITIES = [
   "url": null,
   "maps": "箱根水明荘",
   "note": "Riverside ryokan within walking distance of Hakone-Yumoto Station. Reported policy: tattoos are fine in the private open-air baths; in the public baths they must be covered with your own waterproof stickers. Confirm when booking.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "report"
  },
  {
   "id": "konansou",
@@ -180,7 +208,8 @@ const FACILITIES = [
   "url": "https://www.konansou.com/",
   "maps": "湖南荘 河口湖",
   "note": "Lakeside ryokan with Mt. Fuji views, rooms with open-air baths and 3 private baths for overnight guests. No official tattoo policy for the shared baths — use the private options and confirm at the desk. Closes for maintenance on some dates, so check before booking.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "none"
  },
  {
   "id": "fuji-lake-hotel",
@@ -193,7 +222,8 @@ const FACILITIES = [
   "url": "https://www.fujilake.co.jp/",
   "maps": "富士レークホテル",
   "note": "Classic lakefront hotel with Fuji-view rooms featuring open-air baths, plus two private hot spring baths for overnight guests, booked at the front desk on the day. Confirm the tattoo policy at the desk.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "none"
  },
  {
   "id": "ubuya",
@@ -206,7 +236,8 @@ const FACILITIES = [
   "url": "https://www.ubuya.co.jp/",
   "maps": "うぶや 河口湖",
   "note": "Iconic luxury inn. Its official Q&A says tattooed guests are generally refused in the large bath, but may enter if the tattoo can be hidden with two 10×10 cm cover stickers from the front desk. Book a room with its own open-air bath for a worry-free soak.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "official"
  },
  {
   "id": "yoshinoike",
@@ -218,7 +249,8 @@ const FACILITIES = [
   "place": "Fujiyoshida",
   "url": "https://www.yamanashi-kankou.jp/kankou/stay/yoshinoike-onsen.html",
   "maps": "葭之池温泉 富士吉田市",
-  "note": "Family-run hot spring dating back to the 1850s, a minute from Yoshiikeonsenmae Station on the Fujikyu Line. Yamanashi's official tourism site marks it as tattoo-friendly. Closed Wednesdays and around New Year; tatami lounge serving local Yoshida udon."
+  "note": "Family-run hot spring dating back to the 1850s, a minute from Yoshiikeonsenmae Station on the Fujikyu Line. Yamanashi's official tourism site marks it as tattoo-friendly. Closed Wednesdays and around New Year; tatami lounge serving local Yoshida udon.",
+  "evidence": "tourism"
  },
  {
   "id": "hotel-koryu",
@@ -231,7 +263,8 @@ const FACILITIES = [
   "url": null,
   "maps": "ホテル湖龍 富士河口湖町浅川",
   "note": "Lakeside onsen hotel near Lake Kawaguchi with outdoor baths and a bookable private family bath. Several 2026 guides report tattooed guests can use the shared baths without covering up, but it's not on an official page we could check — confirm when booking.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "report"
  },
  {
   "id": "funaoka",
@@ -243,7 +276,8 @@ const FACILITIES = [
   "place": "Murasakino, Kita-ku",
   "url": "https://1010.kyoto/spot/funaokaonsen/",
   "maps": "船岡温泉 京都",
-  "note": "Kyoto's most famous old sento, in a building dating from 1923, with carved wooden panels and an outdoor bath. Kyoto City's tourist information list (August 2026) marks it tattoo OK and closed on Tuesdays. Pairs well with Kinkaku-ji."
+  "note": "Kyoto's most famous old sento, in a building dating from 1923, with carved wooden panels and an outdoor bath. Kyoto City's tourist information list (August 2026) marks it tattoo OK and closed on Tuesdays. Pairs well with Kinkaku-ji.",
+  "evidence": "tourism"
  },
  {
   "id": "umeyu",
@@ -255,7 +289,8 @@ const FACILITIES = [
   "place": "Kiyamachi, Shimogyo",
   "url": "https://yutonamisha.com/sento/umeyu/",
   "maps": "サウナの梅湯 京都",
-  "note": "Retro sento near Kawaramachi-Gojo, revived in 2015 by the team that now runs bathhouses across Kansai and beyond. Open early morning until 2 AM, closed Thursdays; the dry sauna is included in the standard sento fee. Reported as tattoo-friendly, but there's no official statement — confirm at the desk."
+  "note": "Retro sento near Kawaramachi-Gojo, revived in 2015 by the team that now runs bathhouses across Kansai and beyond. Open early morning until 2 AM, closed Thursdays; the dry sauna is included in the standard sento fee. Reported as tattoo-friendly, but there's no official statement — confirm at the desk.",
+  "evidence": "report"
  },
  {
   "id": "hakusanyu",
@@ -267,7 +302,8 @@ const FACILITIES = [
   "place": "Shimogyo",
   "url": "https://1010.kyoto/spot/hakusanyutakatsuji/",
   "maps": "白山湯 高辻店",
-  "note": "Spacious local sento with a sauna, cold bath, medicinal bath and jet baths, walkable from Shijo/Karasuma. Closed Saturdays per the Kyoto sento cooperative. Reported as tattoo-friendly in travel guides, but no official policy — confirm at the desk."
+  "note": "Spacious local sento with a sauna, cold bath, medicinal bath and jet baths, walkable from Shijo/Karasuma. Closed Saturdays per the Kyoto sento cooperative. Reported as tattoo-friendly in travel guides, but no official policy — confirm at the desk.",
+  "evidence": "report"
  },
  {
   "id": "kurama",
@@ -279,7 +315,8 @@ const FACILITIES = [
   "place": "Kurama (north Kyoto)",
   "url": "https://kurama-spa.com/",
   "maps": "くらま温泉",
-  "note": "Mountain hot spring that reopened under new owners in November 2024 as a day spa with an outdoor bath, sauna and cold plunge. Its official FAQ says guests with tattoos may bathe. 10 minutes' walk (or free shuttle) from Eizan Railway Kurama Station; some days are closed or privately booked, so check the calendar."
+  "note": "Mountain hot spring that reopened under new owners in November 2024 as a day spa with an outdoor bath, sauna and cold plunge. Its official FAQ says guests with tattoos may bathe. 10 minutes' walk (or free shuttle) from Eizan Railway Kurama Station; some days are closed or privately booked, so check the calendar.",
+  "evidence": "official"
  },
  {
   "id": "yata",
@@ -291,7 +328,8 @@ const FACILITIES = [
   "place": "Higashisumiyoshi",
   "url": null,
   "maps": "ふれ愛温泉矢田 東住吉区矢田6-3-16",
-  "note": "Community bathhouse with real hot spring water in south Osaka. Recent visitor reports say tattooed bathers are admitted, but there is no official written policy — confirm at the desk."
+  "note": "Community bathhouse with real hot spring water in south Osaka. Recent visitor reports say tattooed bathers are admitted, but there is no official written policy — confirm at the desk.",
+  "evidence": "report"
  },
  {
   "id": "irifune",
@@ -303,7 +341,8 @@ const FACILITIES = [
   "place": "Haginochaya, Nishinari",
   "url": null,
   "maps": "入船温泉 西成区萩之茶屋1-6-3",
-  "note": "Old-school neighborhood sento in Nishinari, south of Namba. Tattoo-friendly according to multiple 2025–26 listings; listed as closed Mondays. Confirm at the desk."
+  "note": "Old-school neighborhood sento in Nishinari, south of Namba. Tattoo-friendly according to multiple 2025–26 listings; listed as closed Mondays. Confirm at the desk.",
+  "evidence": "report"
  },
  {
   "id": "solaniwa",
@@ -315,7 +354,8 @@ const FACILITIES = [
   "place": "Bentencho",
   "url": "https://solaniwa.com/en-us/faq/",
   "maps": "空庭温泉 OSAKA BAY TOWER",
-  "note": "Huge Edo-style garden onsen. Its official FAQ says tattoos are accepted only if fully covered with stickers sold by Solaniwa (no limit on the number). Open 11:00–23:00 (last entry 22:00), closed one day a month. (Nearby Spa World bans tattoos, including covered ones.)"
+  "note": "Huge Edo-style garden onsen. Its official FAQ says tattoos are accepted only if fully covered with stickers sold by Solaniwa (no limit on the number). Open 11:00–23:00 (last entry 22:00), closed one day a month. (Nearby Spa World bans tattoos, including covered ones.)",
+  "evidence": "official"
  },
  {
   "id": "tateba",
@@ -327,7 +367,8 @@ const FACILITIES = [
   "place": "Sakuragawa, Naniwa",
   "url": "https://tateba.com/",
   "maps": "ヘルシー温泉タテバ 浪速区桜川2-14-19",
-  "note": "Sento with saunas about 10 minutes' walk from JR Namba and Sakuragawa stations. Its official FAQ says guests with tattoos are welcome. Check the price list on arrival."
+  "note": "Sento with saunas about 10 minutes' walk from JR Namba and Sakuragawa stations. Its official FAQ says guests with tattoos are welcome. Check the price list on arrival.",
+  "evidence": "official"
  },
  {
   "id": "utopia-shiratama",
@@ -339,7 +380,8 @@ const FACILITIES = [
   "place": "Gamo, Joto-ku (near Kyobashi)",
   "url": "https://utopia-shiratama.com/",
   "maps": "ユートピア白玉温泉 城東区蒲生2-7-36",
-  "note": "Popular community sento about 10 minutes' walk from Kyobashi. Its official FAQ says tattoos are no problem because it is an ordinary public bath."
+  "note": "Popular community sento about 10 minutes' walk from Kyobashi. Its official FAQ says tattoos are no problem because it is an ordinary public bath.",
+  "evidence": "official"
  },
  {
   "id": "kaneyoshi",
@@ -352,7 +394,8 @@ const FACILITIES = [
   "url": "https://kaneyosi.jp/",
   "maps": "かねよし旅館 大阪市中央区宗右衛門町3-12",
   "note": "Traditional ryokan steps from Dotonbori, about 3 minutes' walk from Nipponbashi Station. Its official FAQ says guests with tattoos may use the shared large bath, while asking for understanding that some other guests may feel uneasy.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "official"
  },
  {
   "id": "hirayu-no-mori",
@@ -364,7 +407,8 @@ const FACILITIES = [
   "place": "Hirayu, Okuhida",
   "url": "https://www.hirayunomori.co.jp/",
   "maps": "ひらゆの森 奥飛騨",
-  "note": "16 open-air baths in a forest, about 3 minutes' walk from Hirayu Bus Terminal, plus two private bath rooms for day use (12:00–15:00). Tattoo-friendly according to several travel guides, but there's no official statement — confirm at the desk. A handy stop on the way to Kamikochi or Shin-Hotaka."
+  "note": "16 open-air baths in a forest, about 3 minutes' walk from Hirayu Bus Terminal, plus two private bath rooms for day use (12:00–15:00). Tattoo-friendly according to several travel guides, but there's no official statement — confirm at the desk. A handy stop on the way to Kamikochi or Shin-Hotaka.",
+  "evidence": "report"
  },
  {
   "id": "inariyu",
@@ -376,7 +420,8 @@ const FACILITIES = [
   "place": "Hachikenmachi, Takayama",
   "url": null,
   "maps": "ゆうとぴあ稲荷湯 高山市八軒町",
-  "note": "Local bathhouse in Takayama town, renovated and reopened in May 2026 with a new sauna. Open until 10 PM, closed Tuesdays. We could not find a published tattoo policy in our December 2026 check — confirm at the desk."
+  "note": "Local bathhouse in Takayama town, renovated and reopened in May 2026 with a new sauna. Open until 10 PM, closed Tuesdays. We could not find a published tattoo policy in our December 2026 check — confirm at the desk.",
+  "evidence": "none"
  },
  {
   "id": "takanoyu",
@@ -388,7 +433,8 @@ const FACILITIES = [
   "place": "Takayama town",
   "url": null,
   "maps": "鷹の湯 高山市宗猷寺町",
-  "note": "Neighborhood bathhouse in Takayama's eastern temple district, expanded in 2022 with a wood-fired sauna, cold plunge and outdoor area. Closed Wednesdays. No published tattoo policy — confirm at the desk."
+  "note": "Neighborhood bathhouse in Takayama's eastern temple district, expanded in 2022 with a wood-fired sauna, cold plunge and outdoor area. Closed Wednesdays. No published tattoo policy — confirm at the desk.",
+  "evidence": "none"
  },
  {
   "id": "takayama-ouan",
@@ -401,7 +447,8 @@ const FACILITIES = [
   "url": "https://dormy-hotels.com/resort/hotels/takayama/",
   "maps": "高山桜庵",
   "note": "5 min walk from Takayama Station. Three free private baths (first come, first served, 30 minutes each) plus a 13th-floor rooftop bath. The hotel group's general policy refuses tattoos in shared baths in principle, so plan on the private baths and confirm at the desk.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "official"
  },
  {
   "id": "happo-no-yu",
@@ -413,7 +460,8 @@ const FACILITIES = [
   "place": "Happo, Hakuba",
   "url": "https://hakuba-happo-onsen.jp/english/inquiry/",
   "maps": "八方の湯 白馬",
-  "note": "Public onsen in Happo whose operator's official FAQ says guests with tattoos are welcome. Indoor and open-air baths; open 10:00–21:00 (last entry 20:30) with no regular closing day; adults ¥1,000 when checked in December 2026. About 5 minutes by car from JR Hakuba Station."
+  "note": "Public onsen in Happo whose operator's official FAQ says guests with tattoos are welcome. Indoor and open-air baths; open 10:00–21:00 (last entry 20:30) with no regular closing day; adults ¥1,000 when checked in December 2026. About 5 minutes by car from JR Hakuba Station.",
+  "evidence": "official"
  },
  {
   "id": "mimizuku",
@@ -425,7 +473,8 @@ const FACILITIES = [
   "place": "Hakuba",
   "url": "https://hakuba-happo-onsen.jp/english/inquiry/",
   "maps": "みみずくの湯 白馬",
-  "note": "Indoor and open-air baths with Northern Alps views, run by the same company as Happo no Yu, whose official FAQ says guests with tattoos are welcome. About 10 minutes' walk from JR Hakuba Station; open 10:00–21:00 (last entry 20:30), adults ¥800."
+  "note": "Indoor and open-air baths with Northern Alps views, run by the same company as Happo no Yu, whose official FAQ says guests with tattoos are welcome. About 10 minutes' walk from JR Hakuba Station; open 10:00–21:00 (last entry 20:30), adults ¥800.",
+  "evidence": "official"
  },
  {
   "id": "nozawa-oyu",
@@ -437,7 +486,8 @@ const FACILITIES = [
   "place": "Nozawa Onsen village",
   "url": "https://nozawakanko.jp/hotspring/",
   "maps": "大湯 野沢温泉",
-  "note": "13 free village bathhouses maintained by locals; leave a small donation. Very hot water, so bring your own towel and soap. Guides describe them as tattoo-tolerant, but the tourism association publishes no tattoo policy — be discreet and respect any request from locals."
+  "note": "13 free village bathhouses maintained by locals; leave a small donation. Very hot water, so bring your own towel and soap. Guides describe them as tattoo-tolerant, but the tourism association publishes no tattoo policy — be discreet and respect any request from locals.",
+  "evidence": "report"
  },
  {
   "id": "shirouma-so",
@@ -450,7 +500,8 @@ const FACILITIES = [
   "url": "https://shiroumaso.com/english/spring.php",
   "maps": "しろうま荘 白馬村八方5004",
   "note": "Family-run ryokan 2 minutes' walk from Happo Bus Terminal whose official English page describes its natural Hakuba Happo hot spring bath as tattoo friendly. The bath can be reserved for one hour of private use between 11:00 and 15:00 (Monday–Saturday, with irregular closures), and non-guests can bathe if they call ahead.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "official"
  },
  {
   "id": "sierra-hakuba",
@@ -463,7 +514,8 @@ const FACILITIES = [
   "url": null,
   "maps": "ホテルシェラリゾート白馬",
   "note": "Resort hotel with indoor and outdoor hot spring baths about 10 minutes by car from JR Hakuba Station. The hotel's published FAQ says tattoos small enough to hide under one hand are fine in the shared baths; for larger ones use its guest-only private baths.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "official"
  },
  {
   "id": "takegawara",
@@ -475,7 +527,8 @@ const FACILITIES = [
   "place": "Motomachi, Beppu",
   "url": "https://www.city.beppu.oita.jp/seikatu/gaikokujinmuke/ei/detail7.html",
   "maps": "竹瓦温泉",
-  "note": "Beppu's landmark wooden bathhouse from 1938, with a regular hot bath and an indoor sand bath. Listed as tattoo-friendly on Oita Prefecture's official tourism site. About 10 minutes' walk from Beppu Station."
+  "note": "Beppu's landmark wooden bathhouse from 1938, with a regular hot bath and an indoor sand bath. Listed as tattoo-friendly on Oita Prefecture's official tourism site. About 10 minutes' walk from Beppu Station.",
+  "evidence": "tourism"
  },
  {
   "id": "hyotan",
@@ -487,7 +540,8 @@ const FACILITIES = [
   "place": "Kannawa, Beppu",
   "url": "https://www.hyotan-onsen.com/english/",
   "maps": "ひょうたん温泉 別府",
-  "note": "Founded in 1922. Waterfall baths, steam baths, sand bath and bookable private family baths, plus food steamed with onsen vapor. Listed as tattoo-friendly on Oita Prefecture's official tourism site."
+  "note": "Founded in 1922. Waterfall baths, steam baths, sand bath and bookable private family baths, plus food steamed with onsen vapor. Listed as tattoo-friendly on Oita Prefecture's official tourism site.",
+  "evidence": "tourism"
  },
  {
   "id": "tanoyu",
@@ -499,7 +553,8 @@ const FACILITIES = [
   "place": "Beppu city",
   "url": null,
   "maps": "田の湯温泉 別府",
-  "note": "Simple neighborhood bathhouse where tattoos are permitted throughout, according to Oita Prefecture's official tourism site. Cheap and authentic; expect a midday closing break."
+  "note": "Simple neighborhood bathhouse where tattoos are permitted throughout, according to Oita Prefecture's official tourism site. Cheap and authentic; expect a midday closing break.",
+  "evidence": "tourism"
  },
  {
   "id": "yamashiroya",
@@ -512,7 +567,8 @@ const FACILITIES = [
   "url": "https://www.e-yamashiroya.jp",
   "maps": "旅館 山城屋 湯平温泉",
   "note": "Small ryokan in quiet Yunohira Onsen, a separate hot spring village in Yufu City, not central Yufuin. Oita's official tourism sites list it as tattoo-friendly. Day bathing in its private baths is listed from ¥1,500, 10:00–16:00 — phone ahead to confirm.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "tourism"
  },
  {
   "id": "musouen",
@@ -525,7 +581,8 @@ const FACILITIES = [
   "url": null,
   "maps": "山のホテル夢想園",
   "note": "Famous for its huge open-air bath facing Mt. Yufu, with private baths as well. We found no published tattoo policy for the shared baths (December 2026) — use a private bath and confirm at the desk.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "none"
  },
  {
   "id": "hoheikyo",
@@ -537,7 +594,8 @@ const FACILITIES = [
   "place": "Jozankei, Sapporo",
   "url": "https://hoheikyo.co.jp/",
   "maps": "豊平峡温泉",
-  "note": "One of Japan's largest open-air baths, ~1 hr from Sapporo. Stunning in snowfall. Also known for its Indian curry restaurant. Its official site states no tattoo policy and says it is open all year; it is widely reported as tattoo-friendly — confirm at the desk."
+  "note": "One of Japan's largest open-air baths, ~1 hr from Sapporo. Stunning in snowfall. Also known for its Indian curry restaurant. Its official site states no tattoo policy and says it is open all year; it is widely reported as tattoo-friendly — confirm at the desk.",
+  "evidence": "report"
  },
  {
   "id": "takinoya",
@@ -550,7 +608,8 @@ const FACILITIES = [
   "url": "http://www.takinoya.co.jp/",
   "maps": "滝乃家 登別",
   "note": "Book a room with a private open-air bath for a zero-worry soak in Noboribetsu's mineral-rich water. We found no official tattoo policy for the shared baths, and a third-party ryokan guide says tattooed guests can't use them — plan on the room bath and confirm when booking.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "report"
  },
  {
   "id": "yuen-sapporo",
@@ -563,7 +622,8 @@ const FACILITIES = [
   "url": "https://www.uds-hotels.com/en/yuen/sapporo/",
   "maps": "温泉旅館 由縁 札幌",
   "note": "Ryokan-style hotel in central Sapporo with an open-air hot spring bath for overnight guests. Its official Q&A says tattoos are fine if covered with stickers, which are sold at reception. If yours is large, ask before booking whether stickers will be enough.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "official"
  },
  {
   "id": "goko-yu",
@@ -575,7 +635,8 @@ const FACILITIES = [
   "place": "Omiya-Gojo, Shimogyo",
   "url": "http://www.gokouyu.net/",
   "maps": "五香湯 京都市下京区",
-  "note": "Busy neighborhood sento with two saunas, a cold bath and an outdoor bath. Kyoto City's official tourist information centre lists it as tattoo OK. Closed Mondays and the 3rd Tuesday; opens early on Sundays. City bus to Omiya Gojo."
+  "note": "Busy neighborhood sento with two saunas, a cold bath and an outdoor bath. Kyoto City's official tourist information centre lists it as tattoo OK. Closed Mondays and the 3rd Tuesday; opens early on Sundays. City bus to Omiya Gojo.",
+  "evidence": "tourism"
  },
  {
   "id": "kai-okuhida",
@@ -588,7 +649,9 @@ const FACILITIES = [
   "url": "https://hoshinoresorts.com/en/hotels/kaiokuhida",
   "maps": "界 奥飛騨",
   "note": "Hoshino Resorts ryokan in Hirayu Onsen, about an hour from Takayama Station by bus or car. The group's official FAQ says it does not restrict baths based on tattoos, but staff may refuse if other guests could be uncomfortable — confirm when booking. Rooms with open-air baths are available.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "official",
+  "limits": true
  },
  {
   "id": "kai-hakone",
@@ -601,7 +664,9 @@ const FACILITIES = [
   "url": "https://hoshinoresorts.com/en/hotels/kaihakone",
   "maps": "界 箱根",
   "note": "Riverside Hoshino Resorts ryokan by the Sukumo River, reached by Hakone Tozan Bus from Hakone-Yumoto Station. The group's official FAQ says it does not restrict baths based on tattoos, though staff may refuse if other guests could be uncomfortable — confirm when booking.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "official",
+  "limits": true
  },
  {
   "id": "radium-shinsekai",
@@ -613,7 +678,8 @@ const FACILITIES = [
   "place": "Shinsekai, Naniwa",
   "url": "https://radium.co.jp/",
   "maps": "新世界ラジウム温泉",
-  "note": "Sento near Tsutenkaku whose official site says tattooed guests are not just accepted but welcome. Opens at 6 AM, with an outdoor bath facing Tsutenkaku, steam sauna and carbonated bath. A towel set is sold for travelers arriving empty-handed."
+  "note": "Sento near Tsutenkaku whose official site says tattooed guests are not just accepted but welcome. Opens at 6 AM, with an outdoor bath facing Tsutenkaku, steam sauna and carbonated bath. A towel set is sold for travelers arriving empty-handed.",
+  "evidence": "official"
  },
  {
   "id": "kamenoi-fuji",
@@ -626,7 +692,8 @@ const FACILITIES = [
   "url": "https://kamenoi-hotels.com/fuji/",
   "maps": "亀の井ホテル 富士",
   "note": "Hot spring hotel about 5 minutes by car from Kawaguchiko IC. Its official FAQ says tattoos are refused in the large bath unless fully hidden with cover stickers, so other guests can't see them. Overnight guests only (no day bathing); shuttle from Kawaguchiko Station by reservation.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "official"
  },
  {
   "id": "grandome-oshino",
@@ -638,7 +705,8 @@ const FACILITIES = [
   "place": "Oshino Village",
   "url": "https://www.glamping-oshino.com/",
   "maps": "グランドーム富士忍野",
-  "note": "Glamping resort where every unit has its own natural hot spring bath, usable any time during your stay. Its official Q&A confirms tattooed guests can use it because the bath is private. No day use."
+  "note": "Glamping resort where every unit has its own natural hot spring bath, usable any time during your stay. Its official Q&A confirms tattooed guests can use it because the bath is private. No day use.",
+  "evidence": "official"
  },
  {
   "id": "mahoroba",
@@ -651,7 +719,8 @@ const FACILITIES = [
   "url": null,
   "maps": "ホテルまほろば 登別温泉町65",
   "note": "Large Noboribetsu hotel. In a 2024 answer on a Japanese booking site, the hotel said tattooed guests can't use the large baths or shared open-air baths and should book a room with its own open-air bath (there are no reservable private baths). Confirm when booking.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "official"
  },
  {
   "id": "obinata",
@@ -663,7 +732,8 @@ const FACILITIES = [
   "place": "Happo, Hakuba",
   "url": "https://hakuba-happo-onsen.jp/dayuse/",
   "maps": "おびなたの湯 白馬",
-  "note": "Open-air bath run by the Happo onsen operator, which welcomes tattooed guests. Ordinary day bathing is for the warmer months. From 18 December 2026 to 31 March 2027 it is private hire only, by online reservation: ¥30,000 per hour for up to 5 people, closed Thursdays."
+  "note": "Open-air bath run by the Happo onsen operator, which welcomes tattooed guests. Ordinary day bathing is for the warmer months. From 18 December 2026 to 31 March 2027 it is private hire only, by online reservation: ¥30,000 per hour for up to 5 people, closed Thursdays.",
+  "evidence": "official"
  },
  {
   "id": "sato-no-yu",
@@ -675,7 +745,8 @@ const FACILITIES = [
   "place": "Happo, Hakuba",
   "url": "https://hakuba-happo-onsen.jp/dayuse/",
   "maps": "郷の湯 白馬",
-  "note": "Winter-only private hire of an indoor hot spring bath, by reservation: 18 December 2026 to 31 March 2027, 13:00–20:30, ¥25,000 per hour for up to 5 people (¥5,000 per extra person). Closed Wednesdays, including over New Year. The operator also welcomes tattooed guests."
+  "note": "Winter-only private hire of an indoor hot spring bath, by reservation: 18 December 2026 to 31 March 2027, 13:00–20:30, ¥25,000 per hour for up to 5 people (¥5,000 per extra person). Closed Wednesdays, including over New Year. The operator also welcomes tattooed guests.",
+  "evidence": "official"
  },
  {
   "id": "nageshi",
@@ -687,7 +758,8 @@ const FACILITIES = [
   "place": "Minami-machi, Beppu",
   "url": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail3.html",
   "maps": "永石温泉 別府市南町2-2",
-  "note": "City-run bathhouse, open 6:30–22:30 with a 14:00–15:00 cleaning break; adults ¥200, closed the second Tuesday of the month (dates can shift around holidays). Oita Prefecture's official tourism site says tattoos are permitted throughout."
+  "note": "City-run bathhouse, open 6:30–22:30 with a 14:00–15:00 cleaning break; adults ¥200, closed the second Tuesday of the month (dates can shift around holidays). Oita Prefecture's official tourism site says tattoos are permitted throughout.",
+  "evidence": "tourism"
  },
  {
   "id": "furosen",
@@ -699,7 +771,8 @@ const FACILITIES = [
   "place": "Chuo-machi, Beppu",
   "url": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail5.html",
   "maps": "不老泉 別府市中央町7-16",
-  "note": "City-run bathhouse, open 6:30–22:30 with a 14:00–15:00 cleaning break; adults ¥250, closed the first Monday of the month (dates can shift around holidays). Oita Prefecture's official tourism site says tattoos are permitted throughout. About 5 minutes' walk from Beppu Station."
+  "note": "City-run bathhouse, open 6:30–22:30 with a 14:00–15:00 cleaning break; adults ¥250, closed the first Monday of the month (dates can shift around holidays). Oita Prefecture's official tourism site says tattoos are permitted throughout. About 5 minutes' walk from Beppu Station.",
+  "evidence": "tourism"
  },
  {
   "id": "kaimonji",
@@ -711,7 +784,8 @@ const FACILITIES = [
   "place": "Kitahama, Beppu",
   "url": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail7.html",
   "maps": "海門寺温泉 別府市北浜2-3-2",
-  "note": "City-run bathhouse, open 6:30–22:30 with a 14:00–15:00 cleaning break; adults ¥250, closed the second Monday of the month (dates can shift around holidays). Oita Prefecture's official tourism site says tattoos are permitted throughout. About 5 minutes' walk from Beppu Station."
+  "note": "City-run bathhouse, open 6:30–22:30 with a 14:00–15:00 cleaning break; adults ¥250, closed the second Monday of the month (dates can shift around holidays). Oita Prefecture's official tourism site says tattoos are permitted throughout. About 5 minutes' walk from Beppu Station.",
+  "evidence": "tourism"
  },
  {
   "id": "kiyosen",
@@ -723,7 +797,8 @@ const FACILITIES = [
   "place": "Kamegawa, Beppu",
   "url": "https://www.city.beppu.oita.jp/sisetu/shieionsen/kiyosen.html",
   "maps": "亀陽泉 別府市亀川中央町10-26",
-  "note": "City-run bathhouse, open 6:30–22:30 with a 14:00–15:00 cleaning break; adults ¥250, closed the first Wednesday of the month (dates can shift around holidays). Oita Prefecture's official tourism site says tattoos are permitted throughout. About 8 minutes' walk from JR Kamegawa Station."
+  "note": "City-run bathhouse, open 6:30–22:30 with a 14:00–15:00 cleaning break; adults ¥250, closed the first Wednesday of the month (dates can shift around holidays). Oita Prefecture's official tourism site says tattoos are permitted throughout. About 8 minutes' walk from JR Kamegawa Station.",
+  "evidence": "tourism"
  },
  {
   "id": "chalet-ivy",
@@ -736,7 +811,8 @@ const FACILITIES = [
   "url": "https://chaletivy.com/jozankei/frequently-asked-questions/",
   "maps": "シャレーアイビー定山渓",
   "note": "Small hotel where every room has its own hot spring bath. Its official FAQ says a tattoo that a small sticker (sold at the front desk) can cover is fine in the public bath; with a larger one, use your room's bath. The public bath is for staying guests only.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "official"
  },
  {
   "id": "koganeyu",
@@ -748,7 +824,8 @@ const FACILITIES = [
   "place": "Kinshicho, Sumida",
   "url": "https://koganeyu.com/tokyo",
   "maps": "黄金湯 墨田区太平4-14-6",
-  "note": "Renovated sento with sauna, 6 minutes' walk from Kinshicho Station. Its official site says guests with tattoos may bathe. Open 6:00–9:00 and 11:00–0:30, closed the 2nd and 4th Mondays; ¥600 for 90 minutes, sauna extra."
+  "note": "Renovated sento with sauna, 6 minutes' walk from Kinshicho Station. Its official site says guests with tattoos may bathe. Open 6:00–9:00 and 11:00–0:30, closed the 2nd and 4th Mondays; ¥600 for 90 minutes, sauna extra.",
+  "evidence": "official"
  },
  {
   "id": "kosugiyu",
@@ -760,7 +837,8 @@ const FACILITIES = [
   "place": "Koenji, Suginami",
   "url": "http://kosugiyu.co.jp",
   "maps": "小杉湯 高円寺北3-32",
-  "note": "Much-loved neighborhood sento about 5 minutes' walk from the north exit of JR Koenji Station, known for its milk bath. Suginami's local tourism site says tattoos are no problem here. Closed Thursdays; opens early at weekends."
+  "note": "Much-loved neighborhood sento about 5 minutes' walk from the north exit of JR Koenji Station, known for its milk bath. Suginami's local tourism site says tattoos are no problem here. Closed Thursdays; opens early at weekends.",
+  "evidence": "tourism"
  },
  {
   "id": "thron-inari",
@@ -772,7 +850,8 @@ const FACILITIES = [
   "place": "Senbon-Sanjo, near Nijo Station",
   "url": "https://global.kyoto.travel/resource/global/download/25-pdf.pdf",
   "maps": "トロン温泉稲荷 京都",
-  "note": "Local bathhouse that Kyoto City's tourist information list (August 2026) marks as tattoo OK. Closed Fridays; opens from late afternoon, and from 9:30 on Sundays. About 10 minutes' walk from JR Nijo Station. No open-air bath."
+  "note": "Local bathhouse that Kyoto City's tourist information list (August 2026) marks as tattoo OK. Closed Fridays; opens from late afternoon, and from 9:30 on Sundays. About 10 minutes' walk from JR Nijo Station. No open-air bath.",
+  "evidence": "tourism"
  },
  {
   "id": "tensho-no-yu",
@@ -784,7 +863,8 @@ const FACILITIES = [
   "place": "Nishikyogoku, west Kyoto",
   "url": "https://global.kyoto.travel/resource/global/download/25-pdf.pdf",
   "maps": "天翔の湯 京都 西京極",
-  "note": "Sento with an open-air bath, marked tattoo OK on Kyoto City's tourist information list (August 2026). Open from 15:00 to midnight, closed Tuesdays. Use Hankyu Nishikyogoku Station."
+  "note": "Sento with an open-air bath, marked tattoo OK on Kyoto City's tourist information list (August 2026). Open from 15:00 to midnight, closed Tuesdays. Use Hankyu Nishikyogoku Station.",
+  "evidence": "tourism"
  },
  {
   "id": "sagano-tenzan",
@@ -796,7 +876,9 @@ const FACILITIES = [
   "place": "Sagano, west Kyoto",
   "url": "https://global.kyoto.travel/resource/global/download/25-pdf.pdf",
   "maps": "さがの温泉 天山の湯",
-  "note": "Larger hot spring bathhouse with open-air baths, from ¥1,200. Kyoto City's tourist information list (August 2026) marks it tattoo OK; confirm at the desk, especially with large tattoos. Closed the 3rd Monday. Near Arisugawa on the Randen tram."
+  "note": "Larger hot spring bathhouse with open-air baths, from ¥1,200. Kyoto City's tourist information list (August 2026) marks it tattoo OK; confirm at the desk, especially with large tattoos. Closed the 3rd Monday. Near Arisugawa on the Randen tram.",
+  "evidence": "tourism",
+  "limits": true
  },
  {
   "id": "yuraku-soan",
@@ -809,7 +891,8 @@ const FACILITIES = [
   "url": null,
   "maps": "定山渓 ゆらく草庵",
   "note": "Ryokan where every room has its own natural hot spring bath, plus private baths you can use without sharing. A recent Japanese guide reports that tattoos are not allowed in the large shared baths, so plan on the private ones and confirm when booking.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "report"
  },
  {
   "id": "lavista-fuji",
@@ -822,7 +905,8 @@ const FACILITIES = [
   "url": null,
   "maps": "ラビスタ富士河口湖",
   "note": "Mt. Fuji view hotel with four private baths and in-room onsen in many rooms. Guides report that tattooed guests should not use the large shared baths, so use the private or in-room baths and confirm when booking.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "report"
  },
  {
   "id": "ofuroya-wako",
@@ -834,7 +918,8 @@ const FACILITIES = [
   "place": "Nishinari, Osaka",
   "url": "https://www.ofuroya-wako.com/about/index.html",
   "maps": "おふろや和光 西成区山王1-7-6",
-  "note": "Neighborhood bathhouse about a 4-minute walk from Dobutsuen-mae Station. Its official site has a \"tattoo OK\" section saying guests with tattoos, including foreign visitors, can bathe. Open 6:00 to midnight, closed Wednesdays."
+  "note": "Neighborhood bathhouse about a 4-minute walk from Dobutsuen-mae Station. Its official site has a \"tattoo OK\" section saying guests with tattoos, including foreign visitors, can bathe. Open 6:00 to midnight, closed Wednesdays.",
+  "evidence": "official"
  },
  {
   "id": "goshiki",
@@ -846,7 +931,8 @@ const FACILITIES = [
   "place": "Shonai, Toyonaka",
   "url": "https://goshiki.co.jp/",
   "maps": "夢の公衆浴場五色 豊中市庄内栄町3-24-10",
-  "note": "Large sento in Toyonaka, just outside Osaka city, open 24 hours (closed 6:00–11:00 on Mondays for maintenance). Adults ¥600, sauna ¥200 extra. Two tattoo-guide sites list it as tattoo-friendly, but its own website says nothing about tattoos — confirm at the desk."
+  "note": "Large sento in Toyonaka, just outside Osaka city, open 24 hours (closed 6:00–11:00 on Mondays for maintenance). Adults ¥600, sauna ¥200 extra. Two tattoo-guide sites list it as tattoo-friendly, but its own website says nothing about tattoos — confirm at the desk.",
+  "evidence": "report"
  },
  {
   "id": "suehiroyu",
@@ -858,7 +944,8 @@ const FACILITIES = [
   "place": "Nihonbashi, Osaka",
   "url": null,
   "maps": "末広湯 日本橋 大阪",
-  "note": "Neighborhood sento in the Nihonbashi area. Two tattoo-guide sites list it as tattoo-friendly, but we found no official site or written policy. Hours and closing days vary, so check before you go and confirm the tattoo policy at the desk."
+  "note": "Neighborhood sento in the Nihonbashi area. Two tattoo-guide sites list it as tattoo-friendly, but we found no official site or written policy. Hours and closing days vary, so check before you go and confirm the tattoo policy at the desk.",
+  "evidence": "report"
  },
  {
   "id": "kasuitei-ooya",
@@ -871,7 +958,8 @@ const FACILITIES = [
   "url": null,
   "maps": "Kasuitei Ooya Kawaguchiko",
   "note": "Lakeside ryokan. Two tattoo-guide sites say the shared baths follow the usual tattoo restrictions, while a private bath can be reserved for guests at check-in. We found no official statement, so ask when booking.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "report"
  },
  {
   "id": "rakuyu",
@@ -884,7 +972,8 @@ const FACILITIES = [
   "url": null,
   "maps": "Rakuyu Kawaguchiko hotel",
   "note": "Hotel in the Kawaguchiko area. Two tattoo-guide sites say the shared bath follows the usual restrictions, while a private bath is available. We found no official statement, so confirm the policy and private-bath booking before you stay.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "report"
  },
  {
   "id": "omo7-osaka-yuya",
@@ -897,7 +986,9 @@ const FACILITIES = [
   "url": "https://hoshinoresorts.com/ja/hotels/omo7osaka/activities/9781/",
   "maps": "OMO7大阪 by 星野リゾート",
   "note": "Hoshino Resorts hotel with a large bath for overnight guests only (¥1,000 per night; not a natural hot spring). The hotel page says tattoos are not restricted, but it may refuse the bath if a tattoo could frighten other guests — confirm at the desk.",
-  "bookable": true
+  "bookable": true,
+  "evidence": "official",
+  "limits": true
  },
  {
   "id": "omo7-asahikawa-plateau",
@@ -909,6 +1000,8 @@ const FACILITIES = [
   "place": "Asahikawa",
   "url": "https://hoshinoresorts.com/ja/hotels/omo7asahikawa/sp/plateau/",
   "maps": "OMO7旭川 by 星野リゾート",
-  "note": "Free sauna and bath area for overnight guests of the Hoshino Resorts hotel (not a natural hot spring). Its official page says tattoos are not restricted, but entry may be refused if a tattoo could frighten other guests — confirm at the desk."
+  "note": "Free sauna and bath area for overnight guests of the Hoshino Resorts hotel (not a natural hot spring). Its official page says tattoos are not restricted, but entry may be refused if a tattoo could frighten other guests — confirm at the desk.",
+  "evidence": "official",
+  "limits": true
  }
 ];
