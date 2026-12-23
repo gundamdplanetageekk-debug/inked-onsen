@@ -157,10 +157,13 @@ GUIDES = [
   "slug": "onsen-health-safety-precautions",
   "emoji": "🩺",
   "title": "Onsen While Pregnant or With a Health Condition: Safety Rules",
-  "h1": "Onsen safety: health precautions, pregnancy and medical conditions",
+  "h1": "Onsen while pregnant or with a health condition",
   "meta": "Can you go to an onsen when pregnant? Japan's official guidance no longer lists pregnancy as a reason to avoid it, with precautions. Plus heart conditions, blood pressure, alcohol and new tattoos.",
-  "lead": "Hot springs are relaxing, but very hot water puts real strain on the body — especially after a long flight, a big dinner or a few beers. Japan's Ministry of the Environment publishes official bathing precautions that every onsen must display. Here they are in plain English, plus what they mean if you're pregnant, have a medical condition or have a new tattoo.",
+  "lead": "Pregnancy is no longer on Japan's official list of reasons to avoid an onsen, but very hot water still puts strain on the body. Here is what the Ministry of the Environment's bathing precautions say in plain English, for pregnancy, heart conditions, high blood pressure, alcohol and new tattoos.",
   "body": [
+   ("Can you go to an onsen while pregnant?",
+    "<p><strong>Short answer: official Japanese guidance does not rule it out, but ask your doctor or midwife first.</strong> Keep dips short and avoid very hot water.</p><p>Older signs often listed \"pregnancy (especially early and late stages)\" as a reason not to bathe. The 2014 revision <strong>removed pregnancy from that list</strong>. A Ministry of the Environment safety booklet now says pregnant women can use onsen, while avoiding long soaks and very hot water and taking care not to slip on wet floors.</p>"
+    "<p>Practically, that means short dips in warm (not scalding) water, getting out slowly, drinking water, and avoiding crowded, slippery baths late in pregnancy. Every pregnancy is different, so check with your doctor or midwife before you go. A <a href='/guides/private-onsen-kashikiri/' class='text-ai underline'>private onsen</a> is a comfortable option: you can control your time, bring a partner, and avoid crowded shared baths.</p>"),
    ("The official rules on the wall",
     "<p>Under Japan's Hot Springs Act, every onsen has to post its water analysis together with a list of <em>kinkisho</em> (禁忌症, conditions in which bathing is not advised) and bathing precautions. The current national standard was issued by the Ministry of the Environment in July 2014, replacing guidelines from 1982, and was rewritten to reflect more recent medical evidence. That sign — usually a framed notice near the changing room — is mostly in Japanese, so this guide summarises the key points.</p>"
     "<p>Nothing here is medical advice. If you have a health condition, are pregnant, or take regular medication, <strong>consult your doctor before your trip</strong>, and listen to your body while you bathe.</p>"),
@@ -174,9 +177,6 @@ GUIDES = [
     "<li>a sudden flare-up of a chronic illness.</li>"
     "</ul>"
     "<p>Some water types carry their own warnings. Acidic and sulfur springs — common in places like Noboribetsu, Kusatsu and parts of Beppu — can irritate sensitive skin and mucous membranes, and older people with dry skin are advised to be careful with them.</p>"),
-   ("Pregnancy and onsen",
-    "<p>Older signs often listed \"pregnancy (especially early and late stages)\" as a reason not to bathe. The 2014 revision <strong>removed pregnancy from that list</strong>. A Ministry of the Environment safety booklet now says pregnant women can use onsen, while avoiding long soaks and very hot water and taking care not to slip on wet floors.</p>"
-    "<p>Practically, that means short dips in warm (not scalding) water, getting out slowly, drinking water, and avoiding crowded, slippery baths late in pregnancy. Every pregnancy is different, so check with your doctor or midwife before you go. A <a href='/guides/private-onsen-kashikiri/' class='text-ai underline'>private onsen</a> is a comfortable option: you can control your time, bring a partner, and avoid crowded shared baths.</p>"),
    ("Heart conditions, high blood pressure and older travelers",
     "<p>The guidelines single out older people, people with high blood pressure or heart disease, and anyone who has had a stroke: they should <strong>avoid water of 42°C or hotter</strong>. People with reduced heart or lung function are advised to soak only up to the chest (half-body bathing) or to soak just their feet, rather than sitting in water up to the neck.</p>"
     "<p>Outdoor baths in winter deserve extra care. Moving from a cold changing room or snowy path into very hot water and back again makes blood pressure swing sharply. Warm up gradually, cover yourself on the way out, and don't stay in the hottest tub just because the locals do. Older travelers, children and people with disabilities are advised not to bathe alone.</p>"),
