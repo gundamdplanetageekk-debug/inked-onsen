@@ -441,6 +441,28 @@ def compile_css():
         h = re.sub(r"<script>\s*tailwind\.config = .*?</script>\n?", "", h, flags=re.S)
         open(p, "w", encoding="utf-8").write(h)
 
+def page_dates(pages, store):
+    """Real "last changed" date per URL for the sitemap. The date moves only when the page text changes,
+    not on every rebuild (Google ignores <lastmod> when it is always today). pages: {url: html}."""
+    import hashlib
+    from datetime import datetime, timedelta, timezone
+    today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+    try:
+        with open(store, encoding="utf-8") as fh: old = json.load(fh)
+    except (OSError, ValueError):
+        old = {}
+    new = {}
+    for url, h in pages.items():
+        main = re.search(r"<main.*</main>", h, re.S)
+        text = re.sub(r"<script.*?</script>|<[^>]+>", " ", main[0] if main else h, flags=re.S)
+        text = re.sub(r"\d{4}-\d\d-\d\d|(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}", "", text)
+        digest = hashlib.sha1(" ".join(text.split()).encode()).hexdigest()[:12]
+        prev = old.get(url, {})
+        new[url] = {"hash": digest, "date": prev["date"] if prev.get("hash") == digest else today}
+    with open(store, "w", encoding="utf-8") as fh: json.dump(new, fh, indent=1, sort_keys=True)
+    return {u: v["date"] for u, v in new.items()}
+
+
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, "assets"))
@@ -479,11 +501,12 @@ def main():
         page_head("Page not found", "Page not found", SITE_URL + "/", '<meta name="robots" content="noindex" />') +
         '<main class="max-w-3xl mx-auto px-5 py-24 text-center"><p class="font-serif text-3xl">Page not found</p>'
         '<a href="/" class="inline-block mt-6 px-5 py-3 rounded-full bg-sumi text-washi">Back to the finder</a></main>' + FOOT.format(year=date.today().year))
-    today = date.today().isoformat()
     urls = [SITE_URL + "/"] + [f"{SITE_URL}/{aid}/" for aid in AREAS_CONTENT] + [f"{SITE_URL}/guides/{g['slug']}/" for g in GUIDES] + [f"{SITE_URL}/places/{f['id']}/" for f in FAC if is_indexed(f)] + [f"{SITE_URL}/{s}/" for s in STATIC_PAGES]
+    dates = page_dates({u: open(os.path.join(OUT, u[len(SITE_URL):].strip("/"), "index.html"), encoding="utf-8").read() for u in urls}, os.path.join(HERE, "lastmod.json"))
+    open(os.path.join(OUT, "7f3c9a41d2e84b6fa05c1be87d60f392.txt"), "w").write("7f3c9a41d2e84b6fa05c1be87d60f392\n")  # IndexNow key (public by design)
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+        "".join(f"  <url><loc>{u}</loc><lastmod>{dates[u]}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     open(os.path.join(OUT, "ads.txt"), "w").write("google.com, pub-5430601809748856, DIRECT, f08c47fec0942fa0\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
     compile_css()
