@@ -1,5 +1,7 @@
 # Growth ideas (keep this list alive)
 
+**Paused 2026-12-23: no new pages until Google visibility recovers (see CLAUDE.md). Only do backlog items that improve an existing page.**
+
 Each weekly run: implement ONE item from "Backlog" (verified facts only), move it to "Done" with the date, and add at least one new idea you think would help travelers or search traffic.
 
 ## Backlog

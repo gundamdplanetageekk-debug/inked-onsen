@@ -367,14 +367,15 @@ ASK = {
     "private_onsen": ("貸切風呂を利用できますか？タトゥーがあります。", "Kashikiri-buro o riyō dekimasu ka? Tatū ga arimasu.", "Can I use a private bath? I have a tattoo.")}
 
 def is_indexed(f):
-    """Only pages backed by the facility or a public tourism body go to search engines; the rest stay reachable from the site."""
-    return f.get("evidence") in ("official", "tourism")
+    """Place pages repeat the area page, so search engines get only the ones with real hand-written detail.
+    Set "index": true in facilities.json after adding that detail; the rest stay reachable with noindex."""
+    return bool(f.get("index"))
 
 def place_page(f):
     url, name, aid = f"{SITE_URL}/places/{f['id']}/", f["name_en"], f["area"]
     a, b = verdict(f)
     advice = ADVICE[f["type"]]
-    if f["type"] == "fully_allowed" and not is_indexed(f):
+    if f["type"] == "fully_allowed" and f.get("evidence") not in ("official", "tourism"):
         advice = ["Bring a cover patch in case staff ask for one, and show the Japanese question below before you pay."] + ["Keep a bath with a published policy nearby as your backup."]
     ja, romaji, en = ASK[f["type"]]
     q = f"Does {name} allow tattoos?"
