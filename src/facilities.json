@@ -200,16 +200,16 @@
   {
    "id": "konansou",
    "area": "fuji",
-   "type": "private_onsen",
+   "type": "sticker_ok",
    "kind": "Ryokan",
    "name_en": "Konansou",
    "name_ja": "湖南荘",
    "place": "Lake Kawaguchi",
    "url": "https://www.konansou.com/",
    "maps": "湖南荘 河口湖",
-   "note": "Lakeside ryokan with Mt. Fuji views, rooms with open-air baths and 3 private baths for overnight guests. No official tattoo policy for the shared baths — use the private options and confirm at the desk. Closes for maintenance on some dates, so check before booking.",
+   "note": "Lakeside ryokan with Mt. Fuji views, rooms with open-air baths and 3 private baths for overnight guests. The ryokan told us by email on 24 December 2026 that, as a general rule, tattooed guests can use the shared baths if the tattoo is covered with a sticker or similar. If yours is too large to cover, ask before booking or use a private bath. Closes for maintenance on some dates, so check before booking.",
    "bookable": true,
-   "evidence": "none"
+   "evidence": "official"
   },
   {
    "id": "fuji-lake-hotel",

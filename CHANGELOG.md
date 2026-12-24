@@ -138,3 +138,4 @@
 ## 2026-12-24（公式の方針を再確認）
 - **根拠を「公式」に変更（6件）**: daikokuyu-sumida（料金表とFAQに「タトゥーOK」）, hasunuma（公式FAQ）, umeyu（運営会社ゆとなみ社の公式サイト・全店舗で可）, takanoyu（公式Instagramのプロフィール。検索結果の表示で確認）, lavista-fuji・yuraku-soan（共立リゾート公式FAQ: 大浴場は不可、客室風呂・貸切風呂を案内）
 - lavista-fuji: 客室の風呂は温泉ではなく沸かし湯（公式FAQ）のため説明を修正
+- konansou: 施設からメールで回答（2026-12-24）。「基本的にはシールなどで隠せば利用できる」→ sticker_ok・公式に変更
