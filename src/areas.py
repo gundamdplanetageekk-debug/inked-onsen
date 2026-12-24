@@ -131,11 +131,11 @@ AREAS_CONTENT = {
   "hero": "Takayama's old town by day, a forest rotenburo in the Northern Alps by night.",
   "intro": [
     "Takayama town has local bathhouses that are easy to drop into after exploring the old streets. For a real mountain onsen, the Okuhida hot spring villages (Hirayu, Shin-Hotaka and others) are roughly an hour away by bus.",
-    "Hirayu no Mori, near Hirayu Bus Terminal, is widely reported as tattoo-friendly and has many open-air baths spread through the forest — a convenient stop on the way to Kamikochi. Nearby, the KAI Okuhida ryokan belongs to Hoshino Resorts, whose official FAQ says it doesn't restrict baths based on tattoos (staff may still refuse if other guests could be uncomfortable)."
+    "Hirayu no Mori, near Hirayu Bus Terminal, confirmed to us by email in December 2026 that guests with tattoos can use its shared baths. It has many open-air baths spread through the forest — a convenient stop on the way to Kamikochi. Nearby, the KAI Okuhida ryokan belongs to Hoshino Resorts, whose official FAQ says it doesn't restrict baths based on tattoos (staff may still refuse if other guests could be uncomfortable)."
   ],
   "strategy": {
     "small": "Many ryokan here allow tattoos only in private baths — ask when booking.",
-    "large": "Hirayu no Mori is widely reported as tattoo-friendly. The town bathhouses have no published policy, so ask at the desk first.",
+    "large": "Hirayu no Mori confirmed to us in December 2026 that tattooed guests can use its shared baths. In town, Takanoyu says tattoos are OK on its official Instagram profile; at the other bathhouses, ask at the desk first.",
     "private": "Takayama ryokan with reservable private baths make it effortless."
   },
   "access": "Nohi Bus runs from Takayama Bus Center to Hirayu and Shin-Hotaka. Shirakawa-go is also reachable by bus from Takayama.",
