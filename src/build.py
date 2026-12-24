@@ -68,7 +68,9 @@ def page_head(title, meta, url, jsonld="", og="default"):
     """<head> for every generated page. The site name is dropped from long titles so search results don't cut them."""
     full = f"{title} | Inked Onsen Japan"
     if not os.path.exists(os.path.join(HERE, "og", og + ".jpg")): og = "default"
-    return (HEAD.replace("<title>{title}</title>", "<title>" + esc(full if len(full) <= 62 else title).replace("{", "{{").replace("}", "}}") + "</title>")
+    # Pages kept out of search repeat other pages, so they carry no AdSense code (owner approved 2026-12-24).
+    base = re.sub(r'<script async src="https://pagead2\.googlesyndication\.com[^>]*></script>\n?', "", HEAD) if 'content="noindex' in jsonld else HEAD
+    return (base.replace("<title>{title}</title>", "<title>" + esc(full if len(full) <= 62 else title).replace("{", "{{").replace("}", "}}") + "</title>")
             .format(title=esc(title), meta=esc(meta), url=url, jsonld=jsonld, og=f"{SITE_URL}/assets/og/{og}.jpg"))
 
 def badge(f):
