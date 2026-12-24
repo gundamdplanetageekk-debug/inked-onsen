@@ -85,10 +85,10 @@ const FACILITIES = [
   "name_en": "Daikoku-yu",
   "name_ja": "大黒湯",
   "place": "Oshiage, Sumida",
-  "url": null,
+  "url": "https://www.daikokuyu.com/services.html",
   "maps": "大黒湯 墨田区 押上",
-  "note": "A Sumida institution since 1949 near Tokyo Skytree, with a large outdoor rock bath and a sauna (extra fee). Open through the night until mid-morning on most days (closed Tuesdays) — great after Asakusa sightseeing. Its official site has no tattoo statement and its year-end hours change; widely reported as tattoo-friendly — confirm at the desk.",
-  "evidence": "report"
+  "note": "A Sumida institution since 1949 near Tokyo Skytree, with a large outdoor rock bath and a sauna (extra fee). Its official price list says \"Tattoo OK\" and its FAQ confirms that tattooed guests can bathe. Open from the afternoon until 10:00 the next morning, closed Tuesdays (Wednesday instead when Tuesday is a public holiday). Adults ¥600 for up to 90 minutes. Year-end hours change.",
+  "evidence": "official"
  },
  {
   "id": "kairyoyu",
@@ -124,10 +124,10 @@ const FACILITIES = [
   "name_en": "Hasunuma Onsen",
   "name_ja": "はすぬま温泉",
   "place": "Nishi-Kamata, Ota",
-  "url": "https://www.hasunuma-onsen.com/",
+  "url": "https://www.hasunuma-onsen.com/faq/",
   "maps": "はすぬま温泉 大田区",
-  "note": "Natural hot spring water inside a neighborhood sento, a 2-minute walk from Hasunuma Station (Tokyu Ikegami Line, one stop from Kamata). Closed Tuesdays. Reported as tattoo-friendly — confirm at the desk.",
-  "evidence": "report"
+  "note": "Natural hot spring water inside a neighborhood sento, a 2-minute walk from Hasunuma Station (Tokyu Ikegami Line, one stop from Kamata). Its official FAQ says guests with tattoos are welcome to bathe, as long as they follow normal bath manners. Open 3 PM to midnight, closed Tuesdays.",
+  "evidence": "official"
  },
  {
   "id": "kotobukiyu",
@@ -289,8 +289,8 @@ const FACILITIES = [
   "place": "Kiyamachi, Shimogyo",
   "url": "https://yutonamisha.com/sento/umeyu/",
   "maps": "サウナの梅湯 京都",
-  "note": "Retro sento near Kawaramachi-Gojo, revived in 2015 by the team that now runs bathhouses across Kansai and beyond. Open early morning until 2 AM, closed Thursdays; the dry sauna is included in the standard sento fee. Reported as tattoo-friendly, but there's no official statement — confirm at the desk.",
-  "evidence": "report"
+  "note": "Retro sento near Kawaramachi-Gojo, revived in 2015 by the team that now runs bathhouses across Kansai and beyond. The operator, Yutonamisha, says on its official site that people with tattoos can bathe at all of its bathhouses. Open early morning until 2 AM, closed Thursdays; the dry sauna is included in the standard sento fee.",
+  "evidence": "official"
  },
  {
   "id": "hakusanyu",
@@ -431,10 +431,10 @@ const FACILITIES = [
   "name_en": "Takanoyu",
   "name_ja": "鷹の湯（空町銭湯 鷹の湯パラダイス）",
   "place": "Takayama town",
-  "url": null,
+  "url": "https://www.instagram.com/yuya_takanoyu/",
   "maps": "鷹の湯 高山市宗猷寺町",
-  "note": "Neighborhood bathhouse in Takayama's eastern temple district, expanded in 2022 with a wood-fired sauna, cold plunge and outdoor area. Closed Wednesdays. No published tattoo policy — confirm at the desk.",
-  "evidence": "none"
+  "note": "Neighborhood bathhouse in Takayama's eastern temple district, expanded in 2022 with a wood-fired sauna, cold plunge and outdoor area. Its official Instagram profile says tattoos are OK. Open 1 PM to 10 PM, closed Wednesdays; shampoo and body soap are provided.",
+  "evidence": "official"
  },
  {
   "id": "takayama-ouan",
@@ -888,11 +888,11 @@ const FACILITIES = [
   "name_en": "Jozankei Yuraku Soan",
   "name_ja": "定山渓 ゆらく草庵",
   "place": "Jozankei Onsen, Sapporo",
-  "url": null,
+  "url": "https://dormy-hotels.com/resort/faq/",
   "maps": "定山渓 ゆらく草庵",
-  "note": "Ryokan where every room has its own natural hot spring bath, plus private baths you can use without sharing. A recent Japanese guide reports that tattoos are not allowed in the large shared baths, so plan on the private ones and confirm when booking.",
+  "note": "Ryokan in the Kyoritsu Resort group where every room has its own natural hot spring bath. The group's official FAQ asks guests with tattoos of any size not to use the large shared baths, and to use their room's bath or a private bath instead. The four private baths here are free to use whenever one is empty.",
   "bookable": true,
-  "evidence": "report"
+  "evidence": "official"
  },
  {
   "id": "lavista-fuji",
@@ -902,11 +902,11 @@ const FACILITIES = [
   "name_en": "La Vista Fujikawaguchiko",
   "name_ja": "ラビスタ富士河口湖",
   "place": "Kawaguchi, north of Lake Kawaguchi",
-  "url": null,
+  "url": "https://dormy-hotels.com/resort/faq/",
   "maps": "ラビスタ富士河口湖",
-  "note": "Mt. Fuji view hotel with four private baths and in-room onsen in many rooms. Guides report that tattooed guests should not use the large shared baths, so use the private or in-room baths and confirm when booking.",
+  "note": "Mt. Fuji view hotel in the Kyoritsu Resort group. The group's official FAQ asks guests with tattoos of any size not to use the large shared baths, and to use a private bath or their room's bath instead. This hotel has four private baths, free and open 24 hours with no booking: walk in when one is empty. The baths in the rooms use heated tap water, not hot spring water.",
   "bookable": true,
-  "evidence": "report"
+  "evidence": "official"
  },
  {
   "id": "ofuroya-wako",
