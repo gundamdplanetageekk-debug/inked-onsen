@@ -506,7 +506,7 @@ def main():
         '<a href="/" class="inline-block mt-6 px-5 py-3 rounded-full bg-sumi text-washi">Back to the finder</a></main>' + FOOT.format(year=date.today().year))
     urls = [SITE_URL + "/"] + [f"{SITE_URL}/{aid}/" for aid in AREAS_CONTENT] + [f"{SITE_URL}/guides/{g['slug']}/" for g in GUIDES] + [f"{SITE_URL}/places/{f['id']}/" for f in FAC if is_indexed(f)] + [f"{SITE_URL}/{s}/" for s in STATIC_PAGES]
     dates = page_dates({u: open(os.path.join(OUT, u[len(SITE_URL):].strip("/"), "index.html"), encoding="utf-8").read() for u in urls}, os.path.join(HERE, "lastmod.json"))
-    open(os.path.join(OUT, "7f3c9a41d2e84b6fa05c1be87d60f392.txt"), "w").write("7f3c9a41d2e84b6fa05c1be87d60f392\n")  # IndexNow key (public by design)
+    open(os.path.join(OUT, "ac4eb513daeef989c228078a1ab65d5a.txt"), "w").write("ac4eb513daeef989c228078a1ab65d5a\n")  # IndexNow key (public by design)
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{u}</loc><lastmod>{dates[u]}</lastmod></url>\n" for u in urls) + "</urlset>\n")

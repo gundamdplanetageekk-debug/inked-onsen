@@ -7,7 +7,7 @@ Usage: indexnow.py <site-url> <web-root-in-repo, "recent" or "-" for all> [chang
 """
 import json, re, sys, time, urllib.error, urllib.request
 
-KEY = "7f3c9a41d2e84b6fa05c1be87d60f392"
+KEY = "ac4eb513daeef989c228078a1ab65d5a"
 
 
 def get(url):
