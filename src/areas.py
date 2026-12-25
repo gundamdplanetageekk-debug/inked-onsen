@@ -157,11 +157,11 @@ AREAS_CONTENT = {
     "In winter the same operator also rents out whole baths by reservation: <strong>Sato no Yu</strong> (18 December 2026 to 31 March 2027) and <strong>Obinata no Yu</strong>, which is a regular day-use bath only in summer.",
     "The water in Hakuba Happo is strongly alkaline and feels silky on the skin, which is why it is promoted as a \"bihada\" (beautiful skin) spring. It's gentle, but very alkaline water can dry sensitive skin, so moisturise afterwards.",
     "If you'd rather stay where the bath is relaxed, family-run <strong>Shirouma-so</strong> in Happo describes its hot spring bath as tattoo friendly on its official site and lets you reserve it for private use. Bigger resort hotels set their own rules — some accept only small tattoos — so check before booking.",
-    "In <strong>Nozawa Onsen</strong>, the 13 <em>soto-yu</em> (village bathhouses) are free, maintained by locals, and widely described as tattoo-tolerant, although there is no official policy. They are simple, very hot, and part of daily village life — be quiet, respectful and leave a small donation."
+    "In <strong>Nozawa Onsen</strong>, the 13 <em>soto-yu</em> (village bathhouses) are free, maintained by locals, and open to people with tattoos: the village's tourism bureau confirmed this to us in December 2026, while adding that it doesn't actively promote it. They are simple, very hot, and part of daily village life — be quiet, respectful and leave a small donation."
   ],
   "strategy": {
     "small": "Hotel and lodge baths vary — some accept tattoos you can hide under one hand. Check, or use the public baths.",
-    "large": "Happo no Yu, Mimizuku no Yu and Shirouma-so all say tattoos are welcome; Nozawa's soto-yu are widely described as tolerant.",
+    "large": "Happo no Yu, Mimizuku no Yu and Shirouma-so all say tattoos are welcome; Nozawa's tourism bureau says people with tattoos can use the soto-yu, though it doesn't actively promote this.",
     "private": "Reserve Shirouma-so's bath or, in winter, Sato no Yu — or stay somewhere with a private onsen."
   },
   "access": "Hakuba is reachable by express bus from Nagano Station (Hokuriku Shinkansen), or by JR Oito Line to Hakuba Station; local buses run from Hakuba Station to Happo Bus Terminal in about 5 minutes. Nozawa Onsen is roughly 25 minutes by bus from Iiyama Station (Hokuriku Shinkansen). In ski season, carry a small towel in your pack.",

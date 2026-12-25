@@ -257,7 +257,7 @@ GUIDES = [
    ("Where to try it with tattoos",
     "<ul class='list-disc pl-5 space-y-2'>"
     "<li><strong>Hakuba:</strong> the operator of <strong>Happo no Yu</strong> and <strong>Mimizuku no Yu</strong> says in its official FAQ that tattooed guests are welcome, and both open daily. In winter you can also reserve <strong>Sato no Yu</strong> for private use. See the <a href='/hakuba/' class='text-ai underline'>Hakuba page</a>.</li>"
-    "<li><strong>Nozawa Onsen:</strong> a ski village with 13 free public bathhouses. They are mostly about very hot indoor soaking and village atmosphere rather than snow views, and no official tattoo policy is published.</li>"
+    "<li><strong>Nozawa Onsen:</strong> a ski village with 13 free public bathhouses. They are mostly about very hot indoor soaking and village atmosphere rather than snow views, and the village's tourism bureau told us in December 2026 that people with tattoos can use them, though it doesn't actively promote this.</li>"
     "<li><strong>Jozankei, near Sapporo:</strong> <strong>Hoheikyo Onsen</strong> is known for its large open-air baths and for welcoming tattooed bathers. Several other Jozankei baths refuse tattoos, so check the <a href='/hokkaido/' class='text-ai underline'>Sapporo page</a> before choosing.</li>"
     "<li><strong>Anywhere:</strong> a ryokan room with its own open-air tub gives you the view with no rules to worry about. Our <a href='/guides/private-onsen-kashikiri/' class='text-ai underline'>private onsen guide</a> explains how to book one.</li>"
     "</ul>"),

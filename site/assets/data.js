@@ -214,14 +214,14 @@ const FACILITIES = [
  {
   "id": "fuji-lake-hotel",
   "area": "fuji",
-  "type": "private_onsen",
+  "type": "sticker_ok",
   "kind": "Hotel",
   "name_en": "Fuji Lake Hotel",
   "name_ja": "富士レークホテル",
   "place": "Lake Kawaguchi",
   "url": "https://www.fujilake.co.jp/",
   "maps": "富士レークホテル",
-  "note": "Classic lakefront hotel with Fuji-view rooms featuring open-air baths, plus two private hot spring baths for overnight guests, booked at the front desk on the day. The hotel told us by email on 24 December 2026 that guests with tattoos are asked not to use the large shared bath, but can use the private baths and the bath in their room.",
+  "note": "Classic lakefront hotel with Fuji-view rooms featuring open-air baths, plus two private hot spring baths for overnight guests, booked at the front desk on the day. The hotel told us by email on 25 December 2026 that guests with tattoos can use the large shared bath if the tattoo is covered with a sticker. Without a cover, use a private bath or the bath in your room.",
   "bookable": true,
   "evidence": "official"
  },
@@ -486,8 +486,8 @@ const FACILITIES = [
   "place": "Nozawa Onsen village",
   "url": "https://nozawakanko.jp/hotspring/",
   "maps": "大湯 野沢温泉",
-  "note": "13 free village bathhouses maintained by locals; leave a small donation. Very hot water, so bring your own towel and soap. Guides describe them as tattoo-tolerant, but the tourism association publishes no tattoo policy — be discreet and respect any request from locals.",
-  "evidence": "report"
+  "note": "13 unstaffed village bathhouses that locals use every day and look after themselves. Entry is free, with a box for donations. Very hot water; bring your own towel and soap. The village's tourism bureau told us by email on 25 December 2026 that people with tattoos can use them, but that it doesn't actively promote this. Be discreet and respect any request from locals. It also said the village's two paid bath facilities refuse tattoos linked to organized crime.",
+  "evidence": "tourism"
  },
  {
   "id": "shirouma-so",
