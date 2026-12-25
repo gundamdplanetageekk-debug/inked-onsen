@@ -600,16 +600,16 @@
   {
    "id": "takinoya",
    "area": "hokkaido",
-   "type": "private_onsen",
+   "type": "sticker_ok",
    "kind": "Ryokan",
    "name_en": "Noboribetsu Onsen Takinoya",
    "name_ja": "登別温泉 滝乃家",
    "place": "Noboribetsu",
    "url": "http://www.takinoya.co.jp/",
    "maps": "滝乃家 登別",
-   "note": "Book a room with a private open-air bath for a zero-worry soak in Noboribetsu's mineral-rich water. We found no official tattoo policy for the shared baths, and a third-party ryokan guide says tattooed guests can't use them — plan on the room bath and confirm when booking.",
+   "note": "The ryokan told us by email on 24 December 2026 that guests with tattoos can use the large shared baths if the tattoo is covered with a sticker or similar. For one small tattoo, keeping it hidden with a hand towel is also fine. If yours is too large to cover, book a room with a private open-air bath, which also draws on Noboribetsu's mineral-rich water.",
    "bookable": true,
-   "evidence": "report"
+   "evidence": "official"
   },
   {
    "id": "yuen-sapporo",
